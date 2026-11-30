@@ -78,20 +78,18 @@ export default function DetailSubpage({ type, slug, onNavigate, onOpenRequestMod
   const renderTechnicalSpecs = () => {
     if (type === 'werkstoffe') {
       const rows = [
-        { label: 'Temperaturbereich', val: item.temp },
+        { label: 'Verarbeitungsverfahren', val: item.welding },
         { label: 'Dichte', val: item.density },
-        { label: 'Schweißverfahren', val: item.welding },
-        { label: 'Säurebeständigkeit', val: item.acids },
-        { label: 'Laugenbeständigkeit', val: item.alkalis },
-        { label: 'Lieferbare Farben', val: item.color }
+        { label: 'Lieferbare Farben', val: item.color },
+        { label: 'Besonderheit', val: item.specialFeature }
       ].filter((r) => r.val);
 
       return (
-        <div className="space-y-2.5 text-xs sm:text-sm">
+        <div className="space-y-3 text-xs sm:text-sm">
           {rows.map((r, idx) => (
-            <div key={idx} className="flex justify-between items-baseline gap-4 border-b border-white/10 pb-2">
-              <span className="text-emerald-200/70 shrink-0">{r.label}</span>
-              <span className="text-white font-bold text-right">{r.val}</span>
+            <div key={idx} className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 sm:gap-4 border-b border-white/10 pb-2.5">
+              <span className="text-emerald-200/75 shrink-0">{r.label}</span>
+              <span className="text-white font-bold sm:text-right leading-snug">{r.val}</span>
             </div>
           ))}
         </div>
@@ -159,9 +157,9 @@ export default function DetailSubpage({ type, slug, onNavigate, onOpenRequestMod
             const label = spec.slice(0, colonIdx).trim();
             const val = spec.slice(colonIdx + 1).trim();
             return (
-              <div key={idx} className="flex justify-between items-baseline gap-4 border-b border-white/10 pb-2">
+              <div key={idx} className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 sm:gap-4 border-b border-white/10 pb-2">
                 <span className="text-emerald-200/70 shrink-0 capitalize">{label}</span>
-                <span className="text-white font-bold text-right">{val}</span>
+                <span className="text-white font-bold sm:text-right leading-snug">{val}</span>
               </div>
             );
           }
@@ -205,7 +203,7 @@ export default function DetailSubpage({ type, slug, onNavigate, onOpenRequestMod
               >
                 <img 
                   src={currentImage} 
-                  alt={item.title || item.code} 
+                  alt={item.title || item.name || item.code} 
                   className="w-full h-full object-cover object-center"
                 />
               </div>
@@ -252,13 +250,13 @@ export default function DetailSubpage({ type, slug, onNavigate, onOpenRequestMod
               {type === 'anwendungsgebiete' ? 'Anwendungsgebiete' : type === 'produkte' ? 'Produkte' : 'Werkstoffe'}
             </button>
             <span className="text-emerald-500/50">/</span>
-            <span className="text-white font-semibold">{item.title || item.code}</span>
+            <span className="text-white font-semibold">{item.title || item.name || item.code}</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.12]">
-                {type === 'werkstoffe' ? `${item.code} – ${item.name}` : item.title}
+                {type === 'werkstoffe' ? item.name : item.title}
               </h1>
 
               <p className="text-base sm:text-lg text-emerald-50/90 leading-relaxed max-w-2xl">
@@ -319,7 +317,7 @@ export default function DetailSubpage({ type, slug, onNavigate, onOpenRequestMod
               >
                 <img 
                   src={currentImage} 
-                  alt={`${item.title || item.code}`} 
+                  alt={`${item.title || item.name || item.code}`} 
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                 />
                 <span className="absolute bottom-4 right-4 p-2 rounded-lg bg-black/50 backdrop-blur-sm border border-white/20 text-white opacity-0 group-hover:opacity-100 transition-opacity">
@@ -348,7 +346,7 @@ export default function DetailSubpage({ type, slug, onNavigate, onOpenRequestMod
             </div>
 
             {/* Right: Detailed Engineering Description, Features & Media */}
-            <div className="lg:col-span-5 space-y-8">
+            <div className="lg:col-span-5">
               <div className="bg-white rounded-2xl border border-neutral-200/90 p-7 sm:p-8 shadow-sm space-y-6">
                 <div>
                   <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#1c5f2e] block mb-2">
@@ -419,59 +417,63 @@ export default function DetailSubpage({ type, slug, onNavigate, onOpenRequestMod
                 )}
 
               </div>
-
-              {/* Direct Engineering Contact Card (Vibrant Green + Hatched Dashed Accent) */}
-              <div
-                className="text-white rounded-2xl p-6 sm:p-7 border border-[#1c5f2e]/60 space-y-4 relative overflow-hidden shadow-lg"
-                style={{
-                  background: 'linear-gradient(135deg, #389e54 0%, #2c8945 55%, #217036 100%)'
-                }}
-              >
-                <div
-                  className="absolute inset-0 pointer-events-none select-none z-0"
-                  style={{
-                    backgroundImage: `repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.085) 0px, rgba(255, 255, 255, 0.085) 1.5px, transparent 1.5px, transparent 10px)`
-                  }}
-                />
-                <div className="relative z-10 space-y-3 border border-dashed border-white/35 rounded-xl p-5 bg-[#071a0c]/10">
-                  <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#071a0c] font-extrabold">
-                    <span className="w-5 h-[2px] bg-[#071a0c]" />
-                    <span>Projektberatung & Statik:</span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-extrabold leading-snug">
-                    <span className="text-white">Sie planen ein Vorhaben im Bereich </span>
-                    <span className="text-[#071a0c]">{item.title || item.code}?</span>
-                  </h3>
-                  <p className="text-xs sm:text-sm text-white/95 leading-relaxed">
-                    Unsere Projektingenieure in Minden unterstützen Sie bei{' '}
-                    <strong className="font-extrabold text-white">Werkstoffwahl, Aufstellungsplanung und statischer Vorbemessung</strong>.
-                  </p>
-                  <div className="pt-2 flex flex-wrap gap-3">
-                    <button
-                      onClick={() => {
-                        if (onOpenRequestModal) {
-                          onOpenRequestModal(item);
-                        } else {
-                          document.getElementById('anfrage')?.scrollIntoView({ behavior: 'smooth' });
-                        }
-                      }}
-                      className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#FBF9F5] text-[#071a0c] font-extrabold text-xs transition-colors shadow-sm cursor-pointer"
-                    >
-                      Jetzt Spezifikation senden
-                    </button>
-                    <button
-                      onClick={() => onNavigate('/downloads')}
-                      className="px-4 py-2.5 rounded-xl bg-[#071a0c]/25 hover:bg-[#071a0c]/40 border border-dashed border-white/40 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <FileText className="w-3.5 h-3.5" />
-                      <span>Zertifikate & Prospekte</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
             </div>
 
           </div>
+
+          {/* Wide Rectangular Direct Engineering Contact Banner across full content width (Screenshot 3) */}
+          <div
+            className="mt-12 text-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-[#1c5f2e]/60 relative overflow-hidden shadow-lg"
+            style={{
+              background: 'linear-gradient(135deg, #389e54 0%, #2c8945 55%, #217036 100%)'
+            }}
+          >
+            <div
+              className="absolute inset-0 pointer-events-none select-none z-0"
+              style={{
+                backgroundImage: `repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.085) 0px, rgba(255, 255, 255, 0.085) 1.5px, transparent 1.5px, transparent 10px)`
+              }}
+            />
+            <div className="relative z-10 border border-dashed border-white/35 rounded-xl sm:rounded-2xl p-6 sm:p-8 bg-[#071a0c]/10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-2.5 max-w-3xl">
+                <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#071a0c] font-extrabold">
+                  <span className="w-5 h-[2px] bg-[#071a0c]" />
+                  <span>Projektberatung & Statik:</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold leading-snug">
+                  <span className="text-white">Sie planen ein Vorhaben im Bereich </span>
+                  <span className="text-[#071a0c]">{item.title || item.name || item.code}?</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-white/95 leading-relaxed">
+                  Unsere Projektingenieure in Minden unterstützen Sie bei{' '}
+                  <strong className="font-extrabold text-white">Werkstoffwahl, Aufstellungsplanung und statischer Vorbemessung</strong>.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <button
+                  onClick={() => {
+                    if (onOpenRequestModal) {
+                      onOpenRequestModal(item);
+                    } else {
+                      document.getElementById('anfrage')?.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }}
+                  className="px-5 py-3 rounded-xl bg-white hover:bg-[#FBF9F5] text-[#071a0c] font-extrabold text-xs sm:text-sm transition-colors shadow-sm cursor-pointer"
+                >
+                  Jetzt Spezifikation senden
+                </button>
+                <button
+                  onClick={() => onNavigate('/downloads')}
+                  className="px-5 py-3 rounded-xl bg-[#071a0c]/25 hover:bg-[#071a0c]/40 border border-dashed border-white/40 text-white font-semibold text-xs sm:text-sm transition-colors flex items-center gap-2 cursor-pointer"
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>Zertifikate & Prospekte</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
         </div>
       </section>
 
@@ -511,15 +513,15 @@ export default function DetailSubpage({ type, slug, onNavigate, onOpenRequestMod
                 >
                   <img
                     src={rel.image || rel.gallery?.[0]}
-                    alt={rel.title || rel.code}
+                    alt={rel.title || rel.name || rel.code}
                     className="w-12 h-12 rounded-lg object-cover shrink-0 border border-black/10"
                   />
                   <div className="min-w-0 flex-1">
                     <div className={`text-xs font-bold truncate ${isCurrent ? 'text-white' : 'text-slate-900'}`}>
-                      {rel.code ? `${rel.code} – ${rel.name}` : rel.title}
+                      {rel.name || rel.title}
                     </div>
                     <div className={`text-[11px] truncate mt-0.5 ${isCurrent ? 'text-emerald-300' : 'text-slate-500'}`}>
-                      {rel.norm || rel.temp || 'Details ansehen →'}
+                      Details ansehen →
                     </div>
                   </div>
                 </button>

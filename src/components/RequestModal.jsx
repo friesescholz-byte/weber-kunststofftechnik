@@ -174,42 +174,42 @@ export default function RequestModal({ isOpen, onClose, prefill }) {
   };
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-4">
       {/* Backdrop: Stark abgedunkelt & Weichzeichner für maximalen Fokus auf das Formular */}
       <div
         className="fixed inset-0 bg-slate-950/85 backdrop-blur-md transition-opacity"
         onClick={onClose}
       />
 
-      {/* Clean, Spacious High-End Modal Card */}
+      {/* Clean, Responsive High-End Modal Card that fits any laptop screen */}
       <div
-        className="relative w-full max-w-2xl bg-white rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.5)] border border-neutral-200/90 overflow-hidden z-10 my-auto"
+        className="relative w-full max-w-2xl max-h-[92vh] flex flex-col bg-white rounded-2xl sm:rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.5)] border border-neutral-200/90 overflow-hidden z-10"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Clean Header */}
-        <div className="flex items-center justify-between px-7 sm:px-9 py-6 sm:py-7 border-b border-neutral-200 bg-[#0d2a14] text-white">
+        {/* Clean Header (Fixed at top of modal) */}
+        <div className="flex items-start justify-between gap-4 px-6 sm:px-8 py-4 sm:py-5 border-b border-neutral-200 bg-[#0d2a14] text-white shrink-0">
           <div>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+            <h2 className="text-lg sm:text-xl font-extrabold text-white tracking-tight">
               Projekt anfragen
             </h2>
-            <p className="text-xs sm:text-sm text-emerald-100/90 mt-1">
-              Unverbindliche Auslegung & Angebot direkt aus unserem Werk in Minden
+            <p className="text-xs text-emerald-100/90 mt-1 leading-relaxed">
+              Unverbindliche Auslegung & Angebotserstellung – Beschreiben Sie Ihr Projekt und unsere Projektingenieure erarbeiten für Sie einen konkreten Lösungsvorschlag.
             </p>
           </div>
 
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0 mt-0.5"
             aria-label="Schließen"
           >
             <X className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
         </div>
 
-        {/* Spacious Form Body */}
-        <div className="p-7 sm:p-9">
+        {/* Scrollable Form Body */}
+        <div className="p-5 sm:p-7 overflow-y-auto">
           {submitted ? (
-            <div className="py-8 text-center space-y-4">
+            <div className="py-6 text-center space-y-4">
               <div className="w-14 h-14 rounded-2xl bg-emerald-100 text-[#1c5f2e] flex items-center justify-center mx-auto shadow-inner">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
@@ -230,10 +230,10 @@ export default function RequestModal({ isOpen, onClose, prefill }) {
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
               {/* 1. Prefilled Topic */}
               <div>
-                <label className="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
+                <label className="block text-xs font-bold text-slate-800 mb-1">
                   Anfrage-Thema / Produktbereich
                 </label>
                 <input
@@ -242,14 +242,14 @@ export default function RequestModal({ isOpen, onClose, prefill }) {
                   placeholder="z. B. Rundbehälter 25 m³, Werkstoffberatung..."
                   value={formData.project}
                   onChange={(e) => setFormData({ ...formData, project: e.target.value })}
-                  className="w-full px-4 py-2.5 sm:py-3 bg-[#FBF9F5] border border-neutral-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-[#1c5f2e] focus:ring-2 focus:ring-[#1c5f2e]/20 transition-all"
+                  className="w-full px-3.5 py-2 sm:py-2.5 bg-[#FBF9F5] border border-neutral-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-[#1c5f2e] focus:ring-2 focus:ring-[#1c5f2e]/20 transition-all"
                 />
               </div>
 
               {/* 2. Company & Name */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     Unternehmen *
                   </label>
                   <input
@@ -258,12 +258,12 @@ export default function RequestModal({ isOpen, onClose, prefill }) {
                     placeholder="Firma / Organisation"
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    className="w-full px-4 py-2.5 sm:py-3 bg-[#FBF9F5] border border-neutral-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-[#1c5f2e] focus:ring-2 focus:ring-[#1c5f2e]/20 transition-all"
+                    className="w-full px-3.5 py-2 sm:py-2.5 bg-[#FBF9F5] border border-neutral-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-[#1c5f2e] focus:ring-2 focus:ring-[#1c5f2e]/20 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     Ihr Name *
                   </label>
                   <input
@@ -272,15 +272,15 @@ export default function RequestModal({ isOpen, onClose, prefill }) {
                     placeholder="Vor- und Nachname"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-2.5 sm:py-3 bg-[#FBF9F5] border border-neutral-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-[#1c5f2e] focus:ring-2 focus:ring-[#1c5f2e]/20 transition-all"
+                    className="w-full px-3.5 py-2 sm:py-2.5 bg-[#FBF9F5] border border-neutral-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-[#1c5f2e] focus:ring-2 focus:ring-[#1c5f2e]/20 transition-all"
                   />
                 </div>
               </div>
 
               {/* 3. Email & Phone */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     E-Mail-Adresse *
                   </label>
                   <input
@@ -289,12 +289,12 @@ export default function RequestModal({ isOpen, onClose, prefill }) {
                     placeholder="name@firma.de"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-2.5 sm:py-3 bg-[#FBF9F5] border border-neutral-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-[#1c5f2e] focus:ring-2 focus:ring-[#1c5f2e]/20 transition-all"
+                    className="w-full px-3.5 py-2 sm:py-2.5 bg-[#FBF9F5] border border-neutral-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-[#1c5f2e] focus:ring-2 focus:ring-[#1c5f2e]/20 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     Telefonnummer *
                   </label>
                   <input
@@ -303,39 +303,39 @@ export default function RequestModal({ isOpen, onClose, prefill }) {
                     placeholder="+49 ..."
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-4 py-2.5 sm:py-3 bg-[#FBF9F5] border border-neutral-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-[#1c5f2e] focus:ring-2 focus:ring-[#1c5f2e]/20 transition-all"
+                    className="w-full px-3.5 py-2 sm:py-2.5 bg-[#FBF9F5] border border-neutral-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-[#1c5f2e] focus:ring-2 focus:ring-[#1c5f2e]/20 transition-all"
                   />
                 </div>
               </div>
 
-              {/* 4. Short Message (Deutlich größer & komfortabler) */}
+              {/* 4. Short Message */}
               <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs sm:text-sm font-bold text-slate-800">
+                <div className="flex items-center justify-between mb-1">
+                  <label className="block text-xs font-bold text-slate-800">
                     Kurze Eckdaten / Projektbeschreibung
                   </label>
                   <span className="text-[11px] text-slate-400 font-medium">Optional</span>
                 </div>
                 <textarea
-                  rows={5}
-                  placeholder="Beschreiben Sie kurz Ihr geplantes Vorhaben (z. B. gewünschtes Volumen in m³ oder Liter, gelagertes Medium & Konzentration, Betriebstemperatur, Maße, gewünschter Aufstellort innen/außen oder statische Besonderheiten)..."
+                  rows={3}
+                  placeholder="Beschreiben Sie Ihr geplantes Bauvorhaben: Thermisch, mechanisch, chemisch"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full min-h-[140px] sm:min-h-[160px] px-4 py-3 bg-[#FBF9F5] border border-neutral-300 rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#1c5f2e] focus:ring-2 focus:ring-[#1c5f2e]/20 transition-all leading-relaxed"
+                  className="w-full min-h-[88px] sm:min-h-[104px] px-3.5 py-2.5 bg-[#FBF9F5] border border-neutral-300 rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#1c5f2e] focus:ring-2 focus:ring-[#1c5f2e]/20 transition-all leading-relaxed"
                 />
               </div>
 
               {/* 5. Optional File Upload */}
               <div>
-                <label className="flex items-center gap-3 px-4 py-3 bg-[#FBF9F5] border border-dashed border-neutral-300 rounded-xl cursor-pointer hover:bg-neutral-100/80 text-xs sm:text-sm text-slate-600 transition-colors">
+                <label className="flex items-center gap-3 px-3.5 py-2.5 bg-[#FBF9F5] border border-dashed border-neutral-300 rounded-xl cursor-pointer hover:bg-neutral-100/80 text-xs text-slate-600 transition-colors">
                   {formData.fileName ? (
                     <span className="font-semibold text-slate-900 flex items-center gap-2">
-                      <FileCheck className="w-5 h-5 text-[#1c5f2e]" />
+                      <FileCheck className="w-4 h-4 text-[#1c5f2e]" />
                       <span>{formData.fileName}</span>
                     </span>
                   ) : (
                     <>
-                      <UploadCloud className="w-5 h-5 text-slate-400 shrink-0" />
+                      <UploadCloud className="w-4 h-4 text-slate-400 shrink-0" />
                       <span>Optional: Zeichnung, Skizze oder Sicherheitsdatenblatt anhängen (PDF, STEP, DWG, PNG)</span>
                     </>
                   )}
@@ -345,28 +345,28 @@ export default function RequestModal({ isOpen, onClose, prefill }) {
 
               {/* Fehlermeldung bei Validierung / Turnstile */}
               {submitError && (
-                <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
+                <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
                   {submitError}
                 </div>
               )}
 
               {/* Cloudflare Turnstile Sicherheitsüberprüfung (Explicit Container) */}
-              <div className="py-1 flex justify-center" id="request-modal-turnstile">
+              <div className="flex justify-center" id="request-modal-turnstile">
                 <div
                   ref={turnstileRef}
-                  className="min-h-[65px] flex items-center justify-center"
+                  className="min-h-[55px] flex items-center justify-center"
                 />
               </div>
 
               {/* Submit */}
-              <div className="pt-1">
+              <div>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 sm:py-4 bg-[#0d2a14] hover:bg-[#1c5f2e] text-white font-extrabold text-sm sm:text-base rounded-xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] disabled:opacity-60"
+                  className="w-full py-3 sm:py-3.5 bg-[#0d2a14] hover:bg-[#1c5f2e] text-white font-extrabold text-sm rounded-xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] disabled:opacity-60"
                 >
                   <span>{isSubmitting ? 'Wird geprüft & übermittelt...' : 'Projektanfrage absenden'}</span>
-                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </form>

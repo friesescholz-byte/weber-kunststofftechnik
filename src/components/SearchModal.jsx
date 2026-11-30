@@ -245,7 +245,7 @@ export default function SearchModal({ isOpen, onClose, onSelectResult }) {
                         {m.code}
                       </span>
                       <span className="text-[10px] font-mono text-neutral-500 bg-neutral-100 px-1.5 py-0.5 rounded">
-                        {m.temp}
+                        {m.density || 'Thermoplast'}
                       </span>
                     </div>
                     <div className="text-[11px] text-neutral-500 mt-1 line-clamp-1">

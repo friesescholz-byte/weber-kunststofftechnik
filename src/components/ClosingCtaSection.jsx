@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, ShieldCheck } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { COMPANY_FACTS, IMAGES } from '../data/weberData';
 import SpecialCtaButton from './SpecialCtaButton';
 
@@ -51,8 +51,8 @@ export default function ClosingCtaSection({ onOpenRequestModal, showImage = true
 
           <div className="lg:col-span-5">
             <p className="text-sm sm:text-base text-white/95 leading-relaxed">
-              Sprechen Sie direkt mit unseren Projektingenieuren in Minden – wir prüfen{' '}
-              <strong className="font-extrabold text-white">Werkstoff, Statik nach DVS 2205 und Einbringung</strong> und erstellen ein fundiertes Angebot.
+              Sprechen Sie direkt mit unseren Projektingenieuren – wir prüfen{' '}
+              <strong className="font-extrabold text-white">Werkstoff, chemische Beständigkeit und statische Auslegung. Kostenlos!</strong>
             </p>
           </div>
         </div>
@@ -101,11 +101,6 @@ export default function ClosingCtaSection({ onOpenRequestModal, showImage = true
               <Phone className="w-4 h-4 text-[#1c5f2e]" />
               <span>{COMPANY_FACTS.phone}</span>
             </a>
-          </div>
-
-          <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#071a0c]/20 border border-dashed border-white/30 text-xs text-white font-semibold">
-            <ShieldCheck className="w-4 h-4 text-white shrink-0" />
-            <span>Kostenlose Vorbemessung & statische Prüfung nach DVS 2205</span>
           </div>
         </div>
       </div>

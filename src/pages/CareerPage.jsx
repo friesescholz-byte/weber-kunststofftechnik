@@ -16,29 +16,25 @@ import {
   UploadCloud, 
   FileCheck,
   Search,
-  Filter,
   ShieldCheck,
   Factory,
   HeartHandshake,
   Award,
   Users,
   Quote,
-  Wrench,
-  UserCheck
+  Utensils,
+  Building2,
+  BookOpen
 } from 'lucide-react';
 import { useCms } from '../data/cmsStore';
 import { 
   EMPLOYER_BENEFITS, 
   TEAM_TESTIMONIALS, 
-  PRODUCTION_GALLERY, 
-  GALLERY_ROW_1, 
-  GALLERY_ROW_2, 
   COMPANY_FACTS, 
   IMAGES 
 } from '../data/weberData';
-import SpecialCtaButton from '../components/SpecialCtaButton';
 
-export default function CareerPage({ onNavigate }) {
+export default function CareerPage({ subView = '', onNavigate }) {
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -46,11 +42,62 @@ export default function CareerPage({ onNavigate }) {
   });
   const backgroundY = useTransform(scrollYProgress, [0, 1], ["-4%", "28%"]);
   const { jobs, ausbildungen } = useCms();
+
+  // Determine active career subpage: 'arbeitgeber' (default), 'jobs', or 'ausbildung'
+  const resolveView = (sv, hash) => {
+    const cleanSub = (sv || '').toLowerCase();
+    const cleanHash = (hash || '').replace('#', '').toLowerCase();
+    if (cleanSub === 'jobs' || cleanSub === 'jobportal' || cleanHash === 'jobs') return 'jobs';
+    if (cleanSub === 'ausbildung' || cleanSub === 'ausbildungsangebote' || cleanHash === 'ausbildung') return 'ausbildung';
+    return 'arbeitgeber';
+  };
+
+  const [activeView, setActiveView] = useState(() =>
+    resolveView(subView, typeof window !== 'undefined' ? window.location.hash : '')
+  );
+
+  useEffect(() => {
+    const nextView = resolveView(subView, window.location.hash);
+    setActiveView(nextView);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [subView]);
+
+  useEffect(() => {
+    const onHashOrPop = () => {
+      const pathParts = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/');
+      const sv = pathParts[0] === 'karriere' ? pathParts[1] || '' : '';
+      setActiveView(resolveView(sv, window.location.hash));
+    };
+    window.addEventListener('hashchange', onHashOrPop);
+    window.addEventListener('popstate', onHashOrPop);
+    return () => {
+      window.removeEventListener('hashchange', onHashOrPop);
+      window.removeEventListener('popstate', onHashOrPop);
+    };
+  }, []);
+
+  const switchCareerView = (viewName) => {
+    setActiveView(viewName);
+    const targetRoute =
+      viewName === 'jobs'
+        ? '/karriere/jobs'
+        : viewName === 'ausbildung'
+        ? '/karriere/ausbildung'
+        : '/karriere';
+    if (onNavigate) {
+      onNavigate(targetRoute);
+    } else {
+      window.history.pushState({}, '', targetRoute);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const [selectedCluster, setSelectedCluster] = useState('all');
   const [selectedLocation, setSelectedLocation] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('default');
   const [activeJob, setActiveJob] = useState(null);
+  const [activeAusbildung, setActiveAusbildung] = useState(null);
   const [applyModalJob, setApplyModalJob] = useState(null);
   const [appForm, setAppForm] = useState({
     name: '',
@@ -61,17 +108,6 @@ export default function CareerPage({ onNavigate }) {
     cvFile: ''
   });
   const [appSubmitted, setAppSubmitted] = useState(false);
-
-  useEffect(() => {
-    if (window.location.hash) {
-      const id = window.location.hash.replace('#', '');
-      setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }, []);
 
   const LOCATIONS = useMemo(() => [
     { id: 'all', label: 'Alle Standorte (6)' },
@@ -100,14 +136,12 @@ export default function CareerPage({ onNavigate }) {
 
   const filteredJobs = useMemo(() => {
     return jobs.filter((job) => {
-      // Cluster Filter
       if (selectedCluster !== 'all') {
         const activeCluster = CLUSTERS.find(c => c.id === selectedCluster);
         if (activeCluster && !activeCluster.departments.includes(job.department)) {
           return false;
         }
       }
-      // Location Filter (Support all 6 European Weber Locations)
       if (selectedLocation !== 'all') {
         if (selectedLocation === 'minden') {
           const isMinden = job.location?.toLowerCase().includes('minden');
@@ -118,7 +152,6 @@ export default function CareerPage({ onNavigate }) {
           if (!matches) return false;
         }
       }
-      // Search Query Filter
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const matchTitle = job.title?.toLowerCase().includes(q);
@@ -138,10 +171,30 @@ export default function CareerPage({ onNavigate }) {
     });
   }, [jobs, selectedCluster, selectedLocation, searchQuery, sortBy, CLUSTERS]);
 
-  const handleApplicationSubmit = (e) => {
+  const handleApplicationSubmit = async (e) => {
     e.preventDefault();
+    try {
+      await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'bewerbung',
+          recipient: COMPANY_FACTS.hrEmail,
+          position: applyModalJob?.title || 'Schnellbewerbung',
+          name: appForm.name,
+          email: appForm.email,
+          phone: appForm.phone,
+          message: appForm.message,
+          fileName: appForm.cvFile
+        })
+      });
+    } catch (_) {
+      // Graceful fallback
+    }
     setAppSubmitted(true);
   };
+
+  const benefitIcons = [Clock, Award, MapPin, ShieldCheck, Users, Factory, Briefcase, Sparkles, Utensils];
 
   return (
     <div className="bg-[#FBF9F5] min-h-screen">
@@ -189,13 +242,23 @@ export default function CareerPage({ onNavigate }) {
         </div>
 
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 mb-8">
-            <button onClick={() => onNavigate('/')} className="hover:text-white flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-emerald-300 mb-8">
+            <button onClick={() => onNavigate('/')} className="hover:text-white flex items-center gap-1.5 cursor-pointer">
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Startseite</span>
             </button>
             <span className="text-emerald-500/50">/</span>
-            <span className="text-white font-semibold">Karriere & Jobportal</span>
+            <button onClick={() => switchCareerView('arbeitgeber')} className="hover:text-white cursor-pointer">
+              Karriere
+            </button>
+            <span className="text-emerald-500/50">/</span>
+            <span className="text-white font-semibold">
+              {activeView === 'jobs'
+                ? 'Jobportal'
+                : activeView === 'ausbildung'
+                ? 'Ausbildungsangebote'
+                : 'Wir als Arbeitgeber'}
+            </span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -209,27 +272,50 @@ export default function CareerPage({ onNavigate }) {
                 Werden Sie Teil eines krisensicheren Familienunternehmens mit geregelten Arbeitszeiten und echter Wertschätzung.
               </p>
 
+              {/* Action Buttons in Hero: 'Vorteile & Benefits' removed as requested on Page 6 */}
               <div className="pt-2 flex flex-wrap gap-3">
-                <a href="#benefits" className="px-5 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#071a0c] font-bold text-xs sm:text-sm transition-colors">
-                  Vorteile & Benefits &darr;
-                </a>
-                <a href="#jobs" className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm transition-colors">
+                {activeView !== 'arbeitgeber' && (
+                  <button
+                    type="button"
+                    onClick={() => switchCareerView('arbeitgeber')}
+                    className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm transition-colors cursor-pointer"
+                  >
+                    Wir als Arbeitgeber
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => switchCareerView('jobs')}
+                  className={`px-5 py-3 rounded-xl font-bold text-xs sm:text-sm transition-colors cursor-pointer ${
+                    activeView === 'jobs'
+                      ? 'bg-emerald-400 text-[#071a0c] shadow-md'
+                      : 'bg-emerald-400 hover:bg-emerald-300 text-[#071a0c]'
+                  }`}
+                >
                   Offene Stellen ({jobs.length})
-                </a>
-                <a href="#ausbildung" className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm transition-colors">
+                </button>
+                <button
+                  type="button"
+                  onClick={() => switchCareerView('ausbildung')}
+                  className={`px-5 py-3 rounded-xl font-bold text-xs sm:text-sm transition-colors cursor-pointer ${
+                    activeView === 'ausbildung'
+                      ? 'bg-emerald-400 text-[#071a0c] shadow-md'
+                      : 'bg-white/10 hover:bg-white/20 text-white border border-white/20'
+                  }`}
+                >
                   Ausbildungsangebote ({ausbildungen.length})
-                </a>
+                </button>
               </div>
             </div>
 
-            {/* HR Contact Card (Charline Ahnefeld - Echte persönliche Ansprechpartnerin) */}
+            {/* HR Contact Card (Charline Ahnefeld - Personalleiterin, neues Foto) */}
             <div className="lg:col-span-5">
               <div className="bg-[#09200f]/90 border border-emerald-400/25 rounded-2xl p-6 sm:p-7 space-y-4 shadow-xl">
                 <div className="flex items-center gap-4">
                   <img
                     src={IMAGES.hrAnsprechpartnerin}
                     alt={COMPANY_FACTS.hrContact}
-                    className="w-16 h-16 rounded-2xl object-cover border-2 border-emerald-400/40 shrink-0 shadow-md"
+                    className="w-16 h-16 rounded-2xl object-cover object-top border-2 border-emerald-400/40 shrink-0 shadow-md"
                   />
                   <div>
                     <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-300 block">
@@ -238,7 +324,7 @@ export default function CareerPage({ onNavigate }) {
                     <h3 className="text-lg font-extrabold text-white">
                       {COMPANY_FACTS.hrContact}
                     </h3>
-                    <span className="text-xs text-emerald-200/80">Personalabteilung · Standort Minden</span>
+                    <span className="text-xs text-emerald-200/80">Personalleiterin · Standort Minden</span>
                   </div>
                 </div>
                 <p className="text-xs text-emerald-100/80 leading-relaxed">
@@ -299,236 +385,524 @@ export default function CareerPage({ onNavigate }) {
         <div className="absolute inset-y-0 right-0 w-28 sm:w-40 bg-gradient-to-l from-[#092211] to-transparent pointer-events-none" />
       </div>
 
-      {/* 2. Section: Wir als Arbeitgeber & Benefits (Directly after Hero, compact & clear) */}
-      <section id="benefits" className="py-14 sm:py-20 bg-[#FBF9F5] border-b border-neutral-200/90 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10 pb-6 border-b border-neutral-200/80">
-            <div>
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#1c5f2e] mb-2">
-                <span className="w-6 h-[2px] bg-[#1c5f2e]" />
-                <span>Weber als Arbeitgeber · Standort Minden</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Was wir bieten: Verlässlichkeit statt Floskeln.
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">
-              Geregelte Arbeitszeiten in Tagschicht, ein fester Arbeitsort in Minden und jahrzehntelange Arbeitsplatzsicherheit im Handwerk.
-            </p>
-          </div>
-
-          {/* Premium 6-Item Grid in Dark Forest-Green Style with Smooth Hover */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {EMPLOYER_BENEFITS.map((b, idx) => {
-              const icons = [Clock, Award, MapPin, ShieldCheck, Users, Factory];
-              const BenefitIcon = icons[idx % icons.length];
-              return (
-                <div
-                  key={idx}
-                  className="relative group rounded-2xl bg-gradient-to-b from-[#0b2413] to-[#07190d] p-6 border border-[#1c5f2e]/45 hover:border-emerald-400/80 shadow-md hover:shadow-xl hover:shadow-[#07190d]/35 hover:-translate-y-1.5 transition-all duration-300 flex items-start gap-4 overflow-hidden cursor-default"
-                >
-                  {/* Subtle Top Hover Accent Line */}
-                  <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400/0 group-hover:via-emerald-400 to-transparent transition-all duration-500" />
-                  
-                  {/* Ambient Subtle Radial Glow */}
-                  <div className="absolute -top-10 -right-10 w-28 h-28 rounded-full bg-emerald-500/10 group-hover:bg-emerald-400/20 blur-2xl transition-all duration-500 pointer-events-none" />
-
-                  {/* Icon Container with Hover Glow */}
-                  <div className="w-12 h-12 rounded-xl bg-[#143d1f] border border-emerald-400/35 text-emerald-300 group-hover:bg-emerald-400 group-hover:text-[#071a0c] group-hover:scale-105 group-hover:border-emerald-300 transition-all duration-300 flex items-center justify-center shrink-0 shadow-inner relative z-10">
-                    <BenefitIcon className="w-5 h-5 stroke-[2]" />
+      {/* =================================================================== */}
+      {/* VIEW 1: WIR ALS ARBEITGEBER (Benefits + Echte Mitarbeiter-Videos)   */}
+      {/* =================================================================== */}
+      {activeView === 'arbeitgeber' && (
+        <>
+          {/* Section 1: 9 Benefits Boxes (Produktion & Verwaltung, Corporate Benefits, Kantine) */}
+          <section id="benefits" className="py-14 sm:py-20 bg-[#FBF9F5] border-b border-neutral-200/90 relative overflow-hidden">
+            <div className="max-w-7xl mx-auto px-6 lg:px-8">
+              
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10 pb-6 border-b border-neutral-200/80">
+                <div>
+                  <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#1c5f2e] mb-2">
+                    <span className="w-6 h-[2px] bg-[#1c5f2e]" />
+                    <span>Weber als Arbeitgeber · Standort Minden</span>
                   </div>
+                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                    Was wir bieten: Verlässlichkeit statt Floskeln.
+                  </h2>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">
+                  Geregelte Arbeitszeiten in Tagschicht, ein fester Arbeitsort in Minden und jahrzehntelange Arbeitsplatzsicherheit im Handwerk.
+                </p>
+              </div>
 
-                  {/* Content */}
-                  <div className="space-y-1.5 relative z-10">
-                    <h3 className="text-sm sm:text-base font-extrabold text-white group-hover:text-emerald-300 transition-colors leading-snug">
-                      {b.title}
-                    </h3>
-                    <p className="text-xs sm:text-[13px] text-emerald-100/80 group-hover:text-emerald-50 leading-relaxed transition-colors">
-                      {b.desc}
-                    </p>
+              {/* 9-Item Grid (3x3) in Dark Forest-Green Style */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {EMPLOYER_BENEFITS.map((b, idx) => {
+                  const BenefitIcon = benefitIcons[idx % benefitIcons.length];
+                  return (
+                    <div
+                      key={idx}
+                      className="relative group rounded-2xl bg-gradient-to-b from-[#0b2413] to-[#07190d] p-6 border border-[#1c5f2e]/45 hover:border-emerald-400/80 shadow-md hover:shadow-xl hover:shadow-[#07190d]/35 hover:-translate-y-1.5 transition-all duration-300 flex items-start gap-4 overflow-hidden cursor-default"
+                    >
+                      <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400/0 group-hover:via-emerald-400 to-transparent transition-all duration-500" />
+                      <div className="absolute -top-10 -right-10 w-28 h-28 rounded-full bg-emerald-500/10 group-hover:bg-emerald-400/20 blur-2xl transition-all duration-500 pointer-events-none" />
+
+                      <div className="w-12 h-12 rounded-xl bg-[#143d1f] border border-emerald-400/35 text-emerald-300 group-hover:bg-emerald-400 group-hover:text-[#071a0c] group-hover:scale-105 group-hover:border-emerald-300 transition-all duration-300 flex items-center justify-center shrink-0 shadow-inner relative z-10">
+                        <BenefitIcon className="w-5 h-5 stroke-[2]" />
+                      </div>
+
+                      <div className="space-y-1.5 relative z-10">
+                        <h3 className="text-sm sm:text-base font-extrabold text-white group-hover:text-emerald-300 transition-colors leading-snug">
+                          {b.title}
+                        </h3>
+                        <p className="text-xs sm:text-[13px] text-emerald-100/80 group-hover:text-emerald-50 leading-relaxed transition-colors">
+                          {b.desc}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+            </div>
+          </section>
+
+          {/* Section 2: Stimmen aus der Werkshalle (Echte Gesichter, Namen & Videos von Stevens Landingpage) */}
+          <section className="py-16 sm:py-24 bg-[#FBF9F5] border-b border-neutral-200/90">
+            <div className="max-w-7xl mx-auto px-6 lg:px-8">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div className="max-w-2xl">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#1c5f2e] mb-2">
+                    <span className="w-6 h-[2px] bg-[#1c5f2e]" />
+                    <span>Stimmen aus der Werkshalle</span>
                   </div>
-                </div>
-              );
-            })}
-          </div>
-
-        </div>
-      </section>
-
-      {/* 3. Section: Jobportal (All 12 Open Positions with Search & Categorization) */}
-      <section id="jobs" className="py-20 sm:py-28 border-b border-neutral-200/90 bg-[#FBF9F5] relative overflow-hidden">
-        {/* Subtle Green Background Pattern (Bespoke Technical Grid & Ambient Glow) */}
-        <div 
-          className="absolute inset-0 pointer-events-none select-none z-0"
-          style={{
-            backgroundImage: `
-              radial-gradient(circle at 10% 15%, rgba(28, 95, 46, 0.05) 0%, transparent 40%),
-              radial-gradient(circle at 90% 85%, rgba(16, 185, 129, 0.04) 0%, transparent 45%),
-              linear-gradient(to right, rgba(28, 95, 46, 0.035) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(28, 95, 46, 0.035) 1px, transparent 1px)
-            `,
-            backgroundSize: `100% 100%, 100% 100%, 36px 36px, 36px 36px`
-          }}
-        />
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          
-          <div className="max-w-3xl mb-10">
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#1c5f2e] mb-3">
-              <span className="w-6 h-[2px] bg-[#1c5f2e]" />
-              <span>Karriere bei Kunststofftechnik Weber · Minden</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-              Offene Stellenangebote ({filteredJobs.length})
-            </h2>
-            <p className="text-base sm:text-lg text-slate-600 mt-4 leading-relaxed">
-              Finden Sie Ihre passende Position in unserer High-Tech-Fertigung, der Montage, im Engineering oder in der Logistik am Standort Minden.
-            </p>
-          </div>
-
-          {/* Integrated Search, Location & Sort Toolbar */}
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-neutral-200/90 shadow-sm mb-10 space-y-4">
-            <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
-              {/* Search Bar */}
-              <div className="relative flex-1">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Stelle oder Stichwort suchen (z. B. Schweißer, CAD, Montage)..."
-                  className="w-full pl-10 pr-16 py-2.5 rounded-xl border border-neutral-200 bg-[#FBF9F5] focus:bg-white focus:outline-none focus:border-[#1c5f2e] text-xs sm:text-sm text-slate-900 transition-colors"
-                />
-                {searchQuery && (
-                  <button 
-                    onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold"
-                  >
-                    Löschen
-                  </button>
-                )}
-              </div>
-
-              {/* Controls: Location Filter & Sort Selector */}
-              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
-                {/* Location Filter Dropdown (6 European Locations) */}
-                <div className="flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#1c5f2e] shrink-0" />
-                  <select
-                    value={selectedLocation}
-                    onChange={(e) => setSelectedLocation(e.target.value)}
-                    aria-label="Standort auswählen"
-                    className="px-3 py-2.5 rounded-xl border border-neutral-200 bg-[#FBF9F5] focus:bg-white focus:outline-none focus:border-[#1c5f2e] text-xs font-bold text-slate-800 cursor-pointer"
-                  >
-                    {LOCATIONS.map((loc) => (
-                      <option key={loc.id} value={loc.id}>
-                        {loc.label}
-                      </option>
-                    ))}
-                  </select>
+                  <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    Frag nicht uns. Frag die, die hier arbeiten.
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+                    Wie ist es wirklich bei Weber? Ungeschnittene Video-Antworten aus der Fertigung und Montage – ohne Skripte und ohne PR-Floskeln.
+                  </p>
                 </div>
 
-                {/* Sort Selector */}
-                <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-medium text-slate-500 whitespace-nowrap">Sortierung:</span>
-                  <select
-                    value={sortBy}
-                    onChange={(e) => setSortBy(e.target.value)}
-                    className="px-3 py-2.5 rounded-xl border border-neutral-200 bg-[#FBF9F5] focus:bg-white focus:outline-none focus:border-[#1c5f2e] text-xs font-bold text-slate-800 cursor-pointer"
-                  >
-                    <option value="default">Empfohlen</option>
-                    <option value="az">Alphabetisch (A-Z)</option>
-                    <option value="department">Nach Fachbereich</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            {/* Category Cluster Tabs */}
-            <div className="flex flex-wrap gap-2 pt-2 border-t border-neutral-100">
-              {CLUSTERS.map((cluster) => {
-                const count = getClusterCount(cluster.id);
-                const isActive = selectedCluster === cluster.id;
-                return (
+                <div className="flex flex-wrap gap-2.5 shrink-0">
                   <button
-                    key={cluster.id}
-                    onClick={() => setSelectedCluster(cluster.id)}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
-                      isActive
-                        ? 'bg-[#0d2a14] text-white shadow-xs'
-                        : 'bg-[#FBF9F5] text-slate-700 hover:bg-neutral-100 border border-neutral-200/80'
-                    }`}
+                    type="button"
+                    onClick={() => switchCareerView('jobs')}
+                    className="px-4 py-2.5 rounded-xl bg-[#0d2a14] hover:bg-[#1c5f2e] text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    <span>{cluster.label}</span>
-                    <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md ${
-                      isActive ? 'bg-white/20 text-white' : 'bg-neutral-200/70 text-slate-600'
-                    }`}>
-                      {count}
-                    </span>
+                    <span>Zum Jobportal ({jobs.length})</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => switchCareerView('ausbildung')}
+                    className="px-4 py-2.5 rounded-xl bg-white hover:bg-neutral-100 text-slate-800 border border-neutral-200 font-bold text-xs transition-colors cursor-pointer"
+                  >
+                    Ausbildungsangebote ({ausbildungen.length})
+                  </button>
+                </div>
+              </div>
+
+              {/* 5 Real Employee Video & Quote Cards from Stevens Landingpage */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {TEAM_TESTIMONIALS.map((t, idx) => (
+                  <div 
+                    key={idx}
+                    className="bg-white rounded-2xl border border-neutral-200/90 overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-[#1c5f2e]/60 transition-all duration-300"
+                  >
+                    {/* Embedded Wistia Video from Stevens Landingpage */}
+                    {t.wistiaId && (
+                      <div className="aspect-video w-full bg-slate-950 border-b border-neutral-200 overflow-hidden relative">
+                        <iframe
+                          src={`https://fast.wistia.net/embed/iframe/${t.wistiaId}?playerColor=3DA357&videoFoam=false&fitStrategy=cover`}
+                          title={`${t.name} – Video`}
+                          allow="autoplay; fullscreen"
+                          allowFullScreen
+                          className="w-full h-full border-0"
+                        />
+                      </div>
+                    )}
+
+                    <div className="p-5 sm:p-6 space-y-4 flex-1 flex flex-col justify-between">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-full overflow-hidden bg-[#e8f2eb] border-2 border-[#1c5f2e]/20 shadow-xs shrink-0">
+                          <img 
+                            src={t.image} 
+                            alt={t.name} 
+                            className="w-full h-full object-cover object-center"
+                            loading="lazy"
+                          />
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <h3 className="text-base font-extrabold text-slate-900 leading-tight">
+                              {t.name}
+                            </h3>
+                            <span className="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[11px] font-mono font-bold text-[#1c5f2e]">
+                              {t.years}
+                            </span>
+                          </div>
+                          <span className="text-xs text-slate-500 block mt-0.5">
+                            {t.role}
+                          </span>
+                        </div>
+                      </div>
+
+                      {t.quote && (
+                        <div className="relative pt-2 border-t border-neutral-100">
+                          <Quote className="w-4 h-4 text-[#1c5f2e]/25 absolute top-2.5 left-0" />
+                          <p className="text-xs sm:text-sm text-slate-700 italic pl-5 leading-relaxed">
+                            „{t.quote}“
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+
+                {/* 6th Card: Weber Werkshallen Vlog Video (1qg304uscj from Stevens Landingpage) */}
+                <div className="bg-gradient-to-b from-[#0b2413] to-[#07190d] text-white rounded-2xl border border-[#1c5f2e]/60 overflow-hidden flex flex-col justify-between shadow-md">
+                  <div className="aspect-video w-full bg-slate-950 border-b border-[#1c5f2e]/40 overflow-hidden relative">
+                    <iframe
+                      src="https://fast.wistia.net/embed/iframe/1qg304uscj?playerColor=3DA357&videoFoam=false&fitStrategy=cover"
+                      title="Einblick in die Werkshallen Minden – Video"
+                      allow="autoplay; fullscreen"
+                      allowFullScreen
+                      className="w-full h-full border-0"
+                    />
+                  </div>
+                  <div className="p-5 sm:p-6 space-y-3 flex-1 flex flex-col justify-between">
+                    <div>
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-bold block">
+                        Einblick in die Fertigung · Minden
+                      </span>
+                      <h3 className="text-base sm:text-lg font-extrabold text-white mt-1">
+                        Rundgang durch unsere Werkshallen
+                      </h3>
+                      <p className="text-xs text-emerald-100/80 mt-1.5 leading-relaxed">
+                        Erleben Sie unseren Maschinenpark, den Großbehälterbau und das Team am Standort Minden im Video.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => switchCareerView('jobs')}
+                      className="w-full py-2.5 px-4 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#071a0c] font-extrabold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      <span>Passende Stelle im Jobportal finden</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
+      {/* =================================================================== */}
+      {/* VIEW 2: UNTERSEITE JOBPORTAL (Alle offenen Stellenangebote)         */}
+      {/* =================================================================== */}
+      {activeView === 'jobs' && (
+        <section id="jobs" className="py-16 sm:py-24 border-b border-neutral-200/90 bg-[#FBF9F5] relative overflow-hidden">
+          <div 
+            className="absolute inset-0 pointer-events-none select-none z-0"
+            style={{
+              backgroundImage: `
+                radial-gradient(circle at 10% 15%, rgba(28, 95, 46, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 85%, rgba(16, 185, 129, 0.04) 0%, transparent 45%),
+                linear-gradient(to right, rgba(28, 95, 46, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(28, 95, 46, 0.035) 1px, transparent 1px)
+              `,
+              backgroundSize: `100% 100%, 100% 100%, 36px 36px, 36px 36px`
+            }}
+          />
+
+          <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            
+            <div className="max-w-3xl mb-10">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#1c5f2e] mb-3">
+                <span className="w-6 h-[2px] bg-[#1c5f2e]" />
+                <span>Karriere bei Kunststofftechnik Weber · Minden</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                Offene Stellenangebote ({filteredJobs.length})
+              </h2>
+              <p className="text-base sm:text-lg text-slate-600 mt-4 leading-relaxed">
+                Finden Sie Ihre passende Position in unserer High-Tech-Fertigung, der Montage, im Engineering oder in der Logistik am Standort Minden.
+              </p>
+            </div>
+
+            {/* Integrated Search, Location & Sort Toolbar */}
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-neutral-200/90 shadow-sm mb-10 space-y-4">
+              <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+                <div className="relative flex-1">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Stelle oder Stichwort suchen (z. B. Schweißer, CAD, Montage)..."
+                    className="w-full pl-10 pr-16 py-2.5 rounded-xl border border-neutral-200 bg-[#FBF9F5] focus:bg-white focus:outline-none focus:border-[#1c5f2e] text-xs sm:text-sm text-slate-900 transition-colors"
+                  />
+                  {searchQuery && (
+                    <button 
+                      onClick={() => setSearchQuery('')}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold"
+                    >
+                      Löschen
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+                  <div className="flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#1c5f2e] shrink-0" />
+                    <select
+                      value={selectedLocation}
+                      onChange={(e) => setSelectedLocation(e.target.value)}
+                      aria-label="Standort auswählen"
+                      className="px-3 py-2.5 rounded-xl border border-neutral-200 bg-[#FBF9F5] focus:bg-white focus:outline-none focus:border-[#1c5f2e] text-xs font-bold text-slate-800 cursor-pointer"
+                    >
+                      {LOCATIONS.map((loc) => (
+                        <option key={loc.id} value={loc.id}>
+                          {loc.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-medium text-slate-500 whitespace-nowrap">Sortierung:</span>
+                    <select
+                      value={sortBy}
+                      onChange={(e) => setSortBy(e.target.value)}
+                      className="px-3 py-2.5 rounded-xl border border-neutral-200 bg-[#FBF9F5] focus:bg-white focus:outline-none focus:border-[#1c5f2e] text-xs font-bold text-slate-800 cursor-pointer"
+                    >
+                      <option value="default">Empfohlen</option>
+                      <option value="az">Alphabetisch (A-Z)</option>
+                      <option value="department">Nach Fachbereich</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-neutral-100">
+                {CLUSTERS.map((cluster) => {
+                  const count = getClusterCount(cluster.id);
+                  const isActive = selectedCluster === cluster.id;
+                  return (
+                    <button
+                      key={cluster.id}
+                      onClick={() => setSelectedCluster(cluster.id)}
+                      className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+                        isActive
+                          ? 'bg-[#0d2a14] text-white shadow-xs'
+                          : 'bg-[#FBF9F5] text-slate-700 hover:bg-neutral-100 border border-neutral-200/80'
+                      }`}
+                    >
+                      <span>{cluster.label}</span>
+                      <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md ${
+                        isActive ? 'bg-white/20 text-white' : 'bg-neutral-200/70 text-slate-600'
+                      }`}>
+                        {count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {filteredJobs.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {filteredJobs.map((job) => (
+                  <div
+                    key={job.id}
+                    className="bg-white rounded-2xl border border-neutral-200/90 overflow-hidden flex flex-col justify-between hover:border-[#1c5f2e]/60 hover:shadow-lg transition-all group"
+                  >
+                    <div className="p-6 sm:p-7 space-y-4">
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <span className="px-2.5 py-1 rounded-md bg-[#1c5f2e]/10 text-[#1c5f2e] font-mono text-[11px] font-bold">
+                          {job.department}
+                        </span>
+                        <span className="flex items-center gap-1 text-slate-500 text-[11px]">
+                          <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                          {job.location}
+                        </span>
+                        <span className="text-slate-300">·</span>
+                        <span className="text-slate-500 text-[11px] font-medium">
+                          {job.type}
+                        </span>
+                      </div>
+
+                      <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-[#1c5f2e] transition-colors leading-snug">
+                        {job.title}
+                      </h3>
+                      
+                      <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                        {job.summary || job.intro}
+                      </p>
+
+                      {job.schedule && (
+                        <div className="pt-2 flex items-center gap-1.5 text-[11px] font-mono text-slate-500 border-t border-neutral-100">
+                          <Clock className="w-3.5 h-3.5 text-[#1c5f2e] shrink-0" />
+                          <span className="truncate">{job.schedule}</span>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="px-6 pb-6 pt-3 border-t border-neutral-100 flex items-center gap-2.5 bg-[#FBF9F5]/40">
+                      <button
+                        onClick={() => setActiveJob(job)}
+                        className="flex-1 py-2.5 px-3 rounded-xl bg-white hover:bg-neutral-100 text-slate-900 border border-neutral-200 font-bold text-xs transition-colors shadow-2xs cursor-pointer"
+                      >
+                        Stellendetails
+                      </button>
+                      <button
+                        onClick={() => {
+                          setApplyModalJob(job);
+                          setAppSubmitted(false);
+                        }}
+                        className="flex-1 py-2.5 px-3 rounded-xl bg-[#0d2a14] hover:bg-[#1c5f2e] text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+                      >
+                        <span>Jetzt bewerben</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="bg-white rounded-2xl p-10 sm:p-14 text-center border border-neutral-200/90 shadow-sm space-y-4">
+                <div className="w-12 h-12 rounded-full bg-[#1c5f2e]/10 text-[#1c5f2e] flex items-center justify-center mx-auto">
+                  <Search className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-extrabold text-slate-900">
+                  Keine passenden Stellen gefunden
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+                  Für Ihre aktuelle Filterauswahl oder Ihren Suchbegriff wurden keine offenen Stellen gefunden.
+                </p>
+                <button
+                  onClick={() => {
+                    setSelectedCluster('all');
+                    setSelectedLocation('all');
+                    setSearchQuery('');
+                  }}
+                  className="px-4 py-2 rounded-xl bg-[#0d2a14] text-white font-bold text-xs cursor-pointer"
+                >
+                  Filter zurücksetzen
+                </button>
+              </div>
+            )}
+
+          </div>
+        </section>
+      )}
+
+      {/* =================================================================== */}
+      {/* VIEW 3: UNTERSEITE AUSBILDUNGSANGEBOTE (Neues modernes Design!)     */}
+      {/* =================================================================== */}
+      {activeView === 'ausbildung' && (
+        <section
+          id="ausbildung"
+          className="py-16 sm:py-24 border-b border-neutral-200/90 bg-[#FBF9F5] relative overflow-hidden"
+        >
+          {/* Modern Technical Grid & Ambient Glow matching Jobportal */}
+          <div 
+            className="absolute inset-0 pointer-events-none select-none z-0"
+            style={{
+              backgroundImage: `
+                radial-gradient(circle at 10% 15%, rgba(28, 95, 46, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 85%, rgba(16, 185, 129, 0.04) 0%, transparent 45%),
+                linear-gradient(to right, rgba(28, 95, 46, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(28, 95, 46, 0.035) 1px, transparent 1px)
+              `,
+              backgroundSize: `100% 100%, 100% 100%, 36px 36px, 36px 36px`
+            }}
+          />
+
+          <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+              <div className="max-w-3xl">
+                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#1c5f2e] mb-3">
+                  <span className="w-6 h-[2px] bg-[#1c5f2e]" />
+                  <span>Ausbildung & Nachwuchsförderung</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+                  Ausbildungsangebote am Standort Minden ({ausbildungen.length})
+                </h2>
+                <p className="text-base sm:text-lg text-slate-600 mt-4 leading-relaxed">
+                  Wir bilden unseren Fachkräftenachwuchs selbst aus – mit engmaschiger Betreuung durch erfahrene Ausbilder, 
+                  attraktiver Ausbildungsvergütung und besten Übernahmechancen nach erfolgreichem Abschluss.
+                </p>
+              </div>
+            </div>
+
+            {/* 3 Azubi-Vorteile Highlight Bar */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+              {[
+                {
+                  icon: Users,
+                  title: 'Persönliche Ausbilder & Paten',
+                  desc: 'Vom ersten Tag an begleiten Dich feste Ansprechpartner in unseren Werkhallen und der Verwaltung.'
+                },
+                {
+                  icon: Award,
+                  title: 'Beste Übernahmechancen',
+                  desc: 'Wir bilden für unseren eigenen Bedarf aus – mit dem klaren Ziel einer unbefristeten Übernahme.'
+                },
+                {
+                  icon: Utensils,
+                  title: 'Kantine, Azubi-Benefits & Top-Ausstattung',
+                  desc: 'Hauseigene Kantine, Corporate Benefits, moderne Maschinen und voll gestellte Arbeitskleidung.'
+                }
+              ].map((adv, idx) => {
+                const IconComp = adv.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="bg-gradient-to-b from-[#0b2413] to-[#07190d] text-white rounded-2xl p-5 sm:p-6 border border-[#1c5f2e]/50 shadow-md flex items-start gap-4"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-[#143d1f] border border-emerald-400/35 text-emerald-300 flex items-center justify-center shrink-0">
+                      <IconComp className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm sm:text-base font-extrabold text-white">{adv.title}</h3>
+                      <p className="text-xs text-emerald-100/80 mt-1 leading-relaxed">{adv.desc}</p>
+                    </div>
+                  </div>
                 );
               })}
             </div>
-          </div>
 
-          {/* Job Cards Grid (Clean, Bild-frei für maximale Übersichtlichkeit) */}
-          {filteredJobs.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredJobs.map((job) => (
+            {/* Modern Ausbildungs Cards Grid (im identischen klaren 2-Spalten-Design wie Stellenangebote) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {ausbildungen.map((ausb) => (
                 <div
-                  key={job.id}
+                  key={ausb.id}
                   className="bg-white rounded-2xl border border-neutral-200/90 overflow-hidden flex flex-col justify-between hover:border-[#1c5f2e]/60 hover:shadow-lg transition-all group"
                 >
                   <div className="p-6 sm:p-7 space-y-4">
-                    {/* Meta Tags */}
                     <div className="flex flex-wrap items-center gap-2 text-xs">
                       <span className="px-2.5 py-1 rounded-md bg-[#1c5f2e]/10 text-[#1c5f2e] font-mono text-[11px] font-bold">
-                        {job.department}
+                        Ausbildung
                       </span>
                       <span className="flex items-center gap-1 text-slate-500 text-[11px]">
                         <MapPin className="w-3.5 h-3.5 text-slate-400" />
-                        {job.location}
+                        Minden (Hauptsitz)
                       </span>
                       <span className="text-slate-300">·</span>
                       <span className="text-slate-500 text-[11px] font-medium">
-                        {job.type}
+                        Dauer: {ausb.duration}
                       </span>
                     </div>
 
-                    {/* Job Title */}
                     <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-[#1c5f2e] transition-colors leading-snug">
-                      {job.title}
+                      {ausb.title}
                     </h3>
-                    
-                    {/* Summary */}
+
                     <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
-                      {job.summary}
+                      {ausb.summary || ausb.desc}
                     </p>
 
-                    {/* Schedule / Arbeitszeit */}
-                    {job.schedule && (
-                      <div className="pt-2 flex items-center gap-1.5 text-[11px] font-mono text-slate-500 border-t border-neutral-100">
-                        <Clock className="w-3.5 h-3.5 text-[#1c5f2e] shrink-0" />
-                        <span className="truncate">{job.schedule}</span>
-                      </div>
-                    )}
+                    <div className="pt-2 flex items-center gap-1.5 text-[11px] font-mono text-slate-500 border-t border-neutral-100">
+                      <Clock className="w-3.5 h-3.5 text-[#1c5f2e] shrink-0" />
+                      <span className="truncate">
+                        Start: {ausb.startDate || ausb.start}
+                        {ausb.school ? ` · ${ausb.school}` : ''}
+                      </span>
+                    </div>
                   </div>
 
-                  {/* Actions */}
                   <div className="px-6 pb-6 pt-3 border-t border-neutral-100 flex items-center gap-2.5 bg-[#FBF9F5]/40">
                     <button
-                      onClick={() => setActiveJob(job)}
-                      className="flex-1 py-2.5 px-3 rounded-xl bg-white hover:bg-neutral-100 text-slate-900 border border-neutral-200 font-bold text-xs transition-colors shadow-2xs"
+                      type="button"
+                      onClick={() => setActiveAusbildung(ausb)}
+                      className="flex-1 py-2.5 px-3 rounded-xl bg-white hover:bg-neutral-100 text-slate-900 border border-neutral-200 font-bold text-xs transition-colors shadow-2xs cursor-pointer"
                     >
-                      Stellendetails
+                      Ausbildungsdetails
                     </button>
                     <button
+                      type="button"
                       onClick={() => {
-                        setApplyModalJob(job);
+                        setApplyModalJob(ausb);
                         setAppSubmitted(false);
                       }}
-                      className="flex-1 py-2.5 px-3 rounded-xl bg-[#0d2a14] hover:bg-[#1c5f2e] text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-xs"
+                      className="flex-1 py-2.5 px-3 rounded-xl bg-[#0d2a14] hover:bg-[#1c5f2e] text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
                     >
                       <span>Jetzt bewerben</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -537,304 +911,15 @@ export default function CareerPage({ onNavigate }) {
                 </div>
               ))}
             </div>
-          ) : (
-            <div className="bg-white rounded-2xl p-10 sm:p-14 text-center border border-neutral-200/90 shadow-sm space-y-4">
-              {selectedLocation !== 'all' ? (
-                <>
-                  <div className="w-12 h-12 rounded-full bg-[#1c5f2e]/10 text-[#1c5f2e] flex items-center justify-center mx-auto">
-                    <MapPin className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                    Aktuell keine offenen Vakanzen an diesem Standort
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
-                    Für den ausgewählten Standort ({LOCATIONS.find(l => l.id === selectedLocation)?.label}) sind zurzeit alle Stellen besetzt. 
-                    Wir freuen uns jedoch jederzeit über Ihre Initiativbewerbung für unsere europäischen Standorte!
-                  </p>
-                  <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-                    <button
-                      onClick={() => setSelectedLocation('all')}
-                      className="px-4 py-2.5 rounded-xl border border-neutral-300 text-slate-700 font-bold text-xs hover:bg-neutral-100 transition-colors"
-                    >
-                      Alle Standorte anzeigen
-                    </button>
-                    <button
-                      onClick={() => {
-                        setApplyModalJob({ 
-                          title: `Initiativbewerbung (${LOCATIONS.find(l => l.id === selectedLocation)?.label || 'International'})`, 
-                          department: "International / Europäische Standorte", 
-                          location: LOCATIONS.find(l => l.id === selectedLocation)?.label || "Europa" 
-                        });
-                        setAppSubmitted(false);
-                      }}
-                      className="px-5 py-2.5 rounded-xl bg-[#0d2a14] hover:bg-[#1c5f2e] text-white font-bold text-xs transition-colors flex items-center gap-1.5 shadow-xs"
-                    >
-                      <span>Initiativ bewerben</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="w-12 h-12 rounded-full bg-[#1c5f2e]/10 text-[#1c5f2e] flex items-center justify-center mx-auto">
-                    <Search className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-lg font-extrabold text-slate-900">
-                    Keine passenden Stellen gefunden
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
-                    Für Ihre aktuelle Filterauswahl oder Ihren Suchbegriff wurden keine offenen Stellen gefunden.
-                  </p>
-                  <button
-                    onClick={() => {
-                      setSelectedCluster('all');
-                      setSelectedLocation('all');
-                      setSearchQuery('');
-                    }}
-                    className="px-4 py-2 rounded-xl bg-[#0d2a14] text-white font-bold text-xs"
-                  >
-                    Filter zurücksetzen
-                  </button>
-                </>
-              )}
-            </div>
-          )}
-
-        </div>
-      </section>
-
-      {/* 3. Section: Ausbildungsangebote in Minden (Special Green Background wie beim CTA) */}
-      <section
-        id="ausbildung"
-        className="py-20 sm:py-28 border-t border-b border-[#1c5f2e]/60 relative overflow-hidden"
-        style={{
-          background: 'linear-gradient(135deg, #389e54 0%, #2c8945 55%, #217036 100%)'
-        }}
-      >
-        {/* Dezent gestrichelter / schraffierter Diagonal-Akzent im Hintergrund */}
-        <div
-          className="absolute inset-0 pointer-events-none select-none z-0"
-          style={{
-            backgroundImage: `
-              repeating-linear-gradient(
-                135deg,
-                rgba(255, 255, 255, 0.085) 0px,
-                rgba(255, 255, 255, 0.085) 1.5px,
-                transparent 1.5px,
-                transparent 10px
-              )
-            `
-          }}
-        />
-        <div className="absolute top-4 inset-x-6 lg:inset-x-12 border-t border-dashed border-white/30 pointer-events-none z-0" />
-        <div className="absolute bottom-4 inset-x-6 lg:inset-x-12 border-b border-dashed border-white/30 pointer-events-none z-0" />
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl mb-12">
-            <div className="inline-flex items-center gap-2.5 text-[11px] font-mono font-extrabold uppercase tracking-[0.2em] text-[#071a0c] mb-3">
-              <span className="w-6 h-[2.5px] bg-[#071a0c]" />
-              <span>Ausbildung & Nachwuchsförderung</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1]">
-              <span className="text-white block">Ausbildungsangebote</span>
-              <span className="text-[#071a0c] block mt-0.5">am Standort Minden</span>
-            </h2>
-            <p className="text-base sm:text-lg text-white/95 mt-4 leading-relaxed">
-              Wir bilden unseren Fachkräftenachwuchs selbst aus – mit engmaschiger Betreuung durch erfahrene Ausbilder, 
-              attraktiver Ausbildungsvergütung und besten Übernahmechancen nach erfolgreichem Abschluss.
-            </p>
           </div>
+        </section>
+      )}
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {ausbildungen.map((ausb) => (
-              <div
-                key={ausb.id}
-                className="bg-white rounded-2xl border-2 border-white/95 shadow-[0_20px_50px_rgba(7,26,12,0.22)] overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition-all duration-300"
-              >
-                <div>
-                  {/* Clean Ausbildungs Image: STRICTLY NO TAGS INSIDE IMAGE */}
-                  <div className="aspect-[16/10] bg-slate-900 overflow-hidden">
-                    <img
-                      src={ausb.image}
-                      alt={ausb.title}
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                    />
-                  </div>
-
-                  <div className="p-6 space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="px-2.5 py-1 rounded-md bg-[#1c5f2e]/10 text-[#1c5f2e] font-mono text-[11px] font-bold">
-                        Dauer: {ausb.duration}
-                      </span>
-                      <span className="text-xs font-mono font-bold text-slate-500">
-                        {ausb.startDate || ausb.start}
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg font-extrabold text-slate-900 leading-snug">
-                      {ausb.title}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {ausb.summary || ausb.desc}
-                    </p>
-
-                    {ausb.tasks && (
-                      <div className="pt-2 space-y-2">
-                        <div className="text-xs font-bold text-slate-800">Ausbildungsinhalte:</div>
-                        <ul className="space-y-1.5">
-                          {ausb.tasks.slice(0, 4).map((t, i) => (
-                            <li key={i} className="flex items-start gap-2 text-xs text-slate-600">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#1c5f2e] shrink-0 mt-0.5" />
-                              <span>{t}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    <div className="pt-2 text-xs text-slate-500 border-t border-neutral-200/70">
-                      <strong>Berufsschule:</strong> {ausb.school}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="px-6 pb-6">
-                  <button
-                    onClick={() => {
-                      setApplyModalJob(ausb);
-                      setAppSubmitted(false);
-                    }}
-                    className="w-full py-3 rounded-xl bg-[#0d2a14] hover:bg-[#1c5f2e] text-white font-bold text-xs transition-colors flex items-center justify-center gap-2 shadow-xs cursor-pointer"
-                  >
-                    <span>Auf Ausbildungsplatz bewerben</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Section: Echte Einblicke & Fotogalerie Stammwerk Minden */}
-      <section id="werkstatt" className="py-20 sm:py-28 bg-[#FBF9F5] border-t border-neutral-200/90 overflow-hidden">
+      {/* =================================================================== */}
+      {/* BOTTOM EXPRESS APPLICATION BANNER (Auf allen Karriere-Unterseiten)  */}
+      {/* =================================================================== */}
+      <section className="py-14 sm:py-20 bg-[#FBF9F5]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          {/* Header */}
-          <div className="max-w-3xl mb-12 sm:mb-14">
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#1c5f2e] mb-3">
-              <span className="w-6 h-[2px] bg-[#1c5f2e]" />
-              <span>Echte Einblicke · Stammwerk Minden</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
-              Wo Handwerk auf industrielle Spitzentechnologie trifft.
-            </h2>
-            <p className="text-base sm:text-lg text-slate-600 mt-4 leading-relaxed">
-              Über 25.000 m² Werksfläche, eigene Schwerlastkrane bis 20 Tonnen und ein starkes Team aus 270 Fachkräften am Mitteldamm 65a.
-            </p>
-          </div>
-        </div>
-
-        {/* 1. Doppelte Bilder Slider Galerie: Full-Screen über die gesamte Bildschirmbreite ohne Abschneiden */}
-        <div className="relative w-full overflow-hidden py-3 space-y-5 mb-20 sm:mb-24">
-          {/* Reihe 1: Gleitet sanft nach links */}
-          <div className="flex overflow-hidden">
-            <div className="animate-marquee-left flex gap-4 sm:gap-6 py-1">
-              {[...GALLERY_ROW_1, ...GALLERY_ROW_1].map((img, idx) => (
-                <div 
-                  key={`r1-${idx}`}
-                  className="w-[290px] sm:w-[390px] lg:w-[440px] h-[195px] sm:h-[250px] lg:h-[280px] shrink-0 rounded-2xl overflow-hidden border border-neutral-200/90 shadow-xs hover:shadow-md hover:border-[#1c5f2e]/60 transition-all duration-300 bg-slate-900 group"
-                >
-                  <img 
-                    src={img.src} 
-                    alt={img.alt} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none"
-                    loading="lazy"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Reihe 2: Gleitet in die gleiche Richtung (leicht versetzt) */}
-          <div className="flex overflow-hidden">
-            <div className="animate-marquee-left flex gap-4 sm:gap-6 py-1 -ml-[155px] sm:-ml-[205px] lg:-ml-[230px]">
-              {[...GALLERY_ROW_2, ...GALLERY_ROW_2].map((img, idx) => (
-                <div 
-                  key={`r2-${idx}`}
-                  className="w-[290px] sm:w-[390px] lg:w-[440px] h-[195px] sm:h-[250px] lg:h-[280px] shrink-0 rounded-2xl overflow-hidden border border-neutral-200/90 shadow-xs hover:shadow-md hover:border-[#1c5f2e]/60 transition-all duration-300 bg-slate-900 group"
-                >
-                  <img 
-                    src={img.src} 
-                    alt={img.alt} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none"
-                    loading="lazy"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          {/* 2. Stimmen aus der Werkshalle (Real Employee Testimonials) */}
-          <div className="pt-12 sm:pt-16 border-t border-neutral-200/80 mb-16 sm:mb-20">
-            <div className="max-w-3xl mb-10">
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#1c5f2e] mb-2">
-                <span className="w-6 h-[2px] bg-[#1c5f2e]" />
-                <span>Stimmen aus der Werkshalle</span>
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                Frag nicht uns. Frag die, die hier arbeiten.
-              </h3>
-              <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                Echte Antworten aus der Fertigung und Montage – ohne Skripte und ohne PR-Floskeln.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {TEAM_TESTIMONIALS.map((t, idx) => (
-                <div 
-                  key={idx}
-                  className="bg-white rounded-2xl border border-neutral-200/90 p-5 sm:p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#1c5f2e]/60 hover:-translate-y-1 transition-all duration-300"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-14 h-14 rounded-full overflow-hidden bg-[#e8f2eb] border-2 border-white shadow-xs shrink-0 flex items-center justify-center">
-                        <img 
-                          src={t.image} 
-                          alt={t.name} 
-                          className="w-full h-full object-cover object-top"
-                          loading="lazy"
-                        />
-                      </div>
-                      <div>
-                        <h4 className="text-base font-extrabold text-slate-900 leading-tight">
-                          {t.name}
-                        </h4>
-                        <span className="text-xs font-bold text-[#1c5f2e] block mt-0.5">
-                          {t.years}
-                        </span>
-                        <span className="text-[11px] text-slate-500 block">
-                          {t.role}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="relative pt-2">
-                      <Quote className="w-5 h-5 text-[#1c5f2e]/25 absolute -top-1 left-0" />
-                      <p className="text-xs sm:text-sm text-slate-700 italic pl-5 leading-relaxed">
-                        „{t.quote}“
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* 3. Unkomplizierter Express-Kontakt (Vibrant Green + Hatched Dashed Accent) */}
           <div
             className="rounded-3xl p-8 sm:p-12 text-white border border-[#1c5f2e]/60 shadow-xl relative overflow-hidden"
             style={{
@@ -861,7 +946,7 @@ export default function CareerPage({ onNavigate }) {
                   <span className="text-[#071a0c] block mt-1">Dann melden Sie sich.</span>
                 </h3>
                 <p className="text-sm sm:text-base text-white/95 max-w-2xl leading-relaxed">
-                  Sie brauchen keinen formellen Lebenslauf und kein Anschreiben. Rufen Sie unsere Personalabteilung einfach kurz an oder senden Sie Ihre Kontaktdaten. Wir melden uns{' '}
+                  Sie brauchen keinen formellen Lebenslauf und kein Anschreiben. Rufen Sie unsere Personalleiterin einfach kurz an oder senden Sie Ihre Kontaktdaten. Wir melden uns{' '}
                   <strong className="font-extrabold text-white">verlässlich innerhalb von 48 Stunden</strong>.
                 </p>
 
@@ -895,11 +980,11 @@ export default function CareerPage({ onNavigate }) {
                   <img
                     src={IMAGES.hrAnsprechpartnerin}
                     alt={COMPANY_FACTS.hrContact}
-                    className="w-12 h-12 rounded-xl object-cover border border-[#1c5f2e]/30 shrink-0 shadow-xs"
+                    className="w-12 h-12 rounded-xl object-cover object-top border border-[#1c5f2e]/30 shrink-0 shadow-xs"
                   />
                   <div>
                     <div className="font-extrabold text-slate-900 text-sm">{COMPANY_FACTS.hrContact}</div>
-                    <div className="text-[#1c5f2e] font-bold text-[11px]">Personalwesen · Standort Minden</div>
+                    <div className="text-[#1c5f2e] font-bold text-[11px]">Personalleiterin · Standort Minden</div>
                   </div>
                 </div>
                 <div className="space-y-1 text-slate-600 font-medium">
@@ -910,7 +995,6 @@ export default function CareerPage({ onNavigate }) {
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
@@ -918,7 +1002,6 @@ export default function CareerPage({ onNavigate }) {
       {activeJob && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
           <div className="relative w-full max-w-3xl bg-white rounded-2xl border border-neutral-200 shadow-2xl overflow-hidden my-8 max-h-[90vh] flex flex-col">
-            {/* Modal Header */}
             <div className="bg-[#0d2a14] text-white p-6 sm:p-8 flex items-start justify-between gap-4">
               <div>
                 <span className="inline-block px-2.5 py-1 rounded bg-emerald-400/20 text-emerald-300 font-mono text-xs font-bold mb-2">
@@ -929,13 +1012,12 @@ export default function CareerPage({ onNavigate }) {
               </div>
               <button
                 onClick={() => setActiveJob(null)}
-                className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
+                className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Authentic Job Image Banner in Modal (STRICTLY NO TAGS INSIDE IMAGE) */}
             <div className="w-full aspect-[21/9] sm:aspect-[24/9] bg-slate-900 overflow-hidden border-b border-neutral-200 shrink-0">
               <img
                 src={activeJob.image || IMAGES.jobSchweisser}
@@ -944,10 +1026,9 @@ export default function CareerPage({ onNavigate }) {
               />
             </div>
 
-            {/* Modal Content */}
             <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-slate-700 text-xs sm:text-sm">
               <p className="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
-                {activeJob.summary}
+                {activeJob.summary || activeJob.intro}
               </p>
 
               {activeJob.tasks && activeJob.tasks.length > 0 && (
@@ -983,16 +1064,15 @@ export default function CareerPage({ onNavigate }) {
               )}
 
               <div className="bg-[#FBF9F5] p-4 rounded-xl border border-neutral-200 text-xs space-y-1">
-                <div className="font-bold text-slate-900">Direktkontakt Personalabteilung:</div>
+                <div className="font-bold text-slate-900">Direktkontakt Personalleiterin:</div>
                 <div>{COMPANY_FACTS.hrContact} · Tel. {COMPANY_FACTS.hrPhone} · E-Mail: {COMPANY_FACTS.hrEmail}</div>
               </div>
             </div>
 
-            {/* Modal Footer */}
             <div className="p-5 sm:p-6 bg-[#FBF9F5] border-t border-neutral-200 flex flex-wrap items-center justify-between gap-3">
               <button
                 onClick={() => setActiveJob(null)}
-                className="px-4 py-2.5 rounded-xl border border-neutral-300 text-slate-700 font-bold text-xs"
+                className="px-4 py-2.5 rounded-xl border border-neutral-300 text-slate-700 font-bold text-xs cursor-pointer"
               >
                 Schließen
               </button>
@@ -1003,9 +1083,95 @@ export default function CareerPage({ onNavigate }) {
                   setApplyModalJob(j);
                   setAppSubmitted(false);
                 }}
-                className="px-6 py-2.5 rounded-xl bg-[#0d2a14] hover:bg-[#1c5f2e] text-white font-bold text-xs flex items-center gap-2 transition-colors"
+                className="px-6 py-2.5 rounded-xl bg-[#0d2a14] hover:bg-[#1c5f2e] text-white font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <span>Jetzt online auf diese Stelle bewerben</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal 1b: Full Ausbildungs Details View */}
+      {activeAusbildung && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
+          <div className="relative w-full max-w-3xl bg-white rounded-2xl border border-neutral-200 shadow-2xl overflow-hidden my-8 max-h-[90vh] flex flex-col">
+            <div className="bg-[#0d2a14] text-white p-6 sm:p-8 flex items-start justify-between gap-4">
+              <div>
+                <span className="inline-block px-2.5 py-1 rounded bg-emerald-400/20 text-emerald-300 font-mono text-xs font-bold mb-2">
+                  Ausbildung · Dauer: {activeAusbildung.duration} · Start: {activeAusbildung.startDate || activeAusbildung.start}
+                </span>
+                <h3 className="text-xl sm:text-2xl font-extrabold">{activeAusbildung.title}</h3>
+                <div className="text-xs text-emerald-200/80 mt-1">Berufsschule: {activeAusbildung.school}</div>
+              </div>
+              <button
+                onClick={() => setActiveAusbildung(null)}
+                className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="w-full aspect-[21/9] sm:aspect-[24/9] bg-slate-900 overflow-hidden border-b border-neutral-200 shrink-0">
+              <img
+                src={activeAusbildung.image}
+                alt={activeAusbildung.title}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-slate-700 text-xs sm:text-sm">
+              <p className="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
+                {activeAusbildung.summary || activeAusbildung.desc}
+              </p>
+
+              {activeAusbildung.tasks && activeAusbildung.tasks.length > 0 && (
+                <div>
+                  <h4 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider font-mono mb-3">
+                    Ausbildungsinhalte
+                  </h4>
+                  <ul className="space-y-2">
+                    {activeAusbildung.tasks.map((t, i) => (
+                      <li key={i} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 text-[#1c5f2e] shrink-0 mt-0.5" />
+                        <span>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {activeAusbildung.perspective && (
+                <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80 text-xs sm:text-sm text-slate-800">
+                  <strong className="text-[#1c5f2e] block mb-1">Deine Perspektive nach der Ausbildung:</strong>
+                  <span>{activeAusbildung.perspective}</span>
+                </div>
+              )}
+
+              <div className="bg-[#FBF9F5] p-4 rounded-xl border border-neutral-200 text-xs space-y-1">
+                <div className="font-bold text-slate-900">Direktkontakt Personalleiterin:</div>
+                <div>{COMPANY_FACTS.hrContact} · Tel. {COMPANY_FACTS.hrPhone} · E-Mail: {COMPANY_FACTS.hrEmail}</div>
+              </div>
+            </div>
+
+            <div className="p-5 sm:p-6 bg-[#FBF9F5] border-t border-neutral-200 flex flex-wrap items-center justify-between gap-3">
+              <button
+                onClick={() => setActiveAusbildung(null)}
+                className="px-4 py-2.5 rounded-xl border border-neutral-300 text-slate-700 font-bold text-xs cursor-pointer"
+              >
+                Schließen
+              </button>
+              <button
+                onClick={() => {
+                  const a = activeAusbildung;
+                  setActiveAusbildung(null);
+                  setApplyModalJob(a);
+                  setAppSubmitted(false);
+                }}
+                className="px-6 py-2.5 rounded-xl bg-[#0d2a14] hover:bg-[#1c5f2e] text-white font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer"
+              >
+                <span>Jetzt auf Ausbildungsplatz bewerben</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -1028,7 +1194,7 @@ export default function CareerPage({ onNavigate }) {
               </div>
               <button
                 onClick={() => setApplyModalJob(null)}
-                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white"
+                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1044,11 +1210,11 @@ export default function CareerPage({ onNavigate }) {
                     Vielen Dank für Ihre Bewerbung!
                   </h4>
                   <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                    Ihre Angaben für die Position <strong>{applyModalJob.title}</strong> wurden an unsere Personalabteilung ({COMPANY_FACTS.hrContact}) übermittelt. Wir melden uns kurzfristig bei Ihnen.
+                    Ihre Angaben für die Position <strong>{applyModalJob.title}</strong> wurden an unsere Personalleiterin ({COMPANY_FACTS.hrContact} · {COMPANY_FACTS.hrEmail}) übermittelt. Wir melden uns kurzfristig bei Ihnen.
                   </p>
                   <button
                     onClick={() => setApplyModalJob(null)}
-                    className="px-6 py-2.5 rounded-xl bg-[#0d2a14] text-white font-bold text-xs"
+                    className="px-6 py-2.5 rounded-xl bg-[#0d2a14] text-white font-bold text-xs cursor-pointer"
                   >
                     Fenster schließen
                   </button>
@@ -1133,13 +1299,13 @@ export default function CareerPage({ onNavigate }) {
                     <button
                       type="button"
                       onClick={() => setApplyModalJob(null)}
-                      className="px-4 py-2.5 rounded-xl border border-neutral-300 text-slate-700 font-bold text-xs"
+                      className="px-4 py-2.5 rounded-xl border border-neutral-300 text-slate-700 font-bold text-xs cursor-pointer"
                     >
                       Abbrechen
                     </button>
                     <button
                       type="submit"
-                      className="px-6 py-2.5 rounded-xl bg-[#0d2a14] hover:bg-[#1c5f2e] text-white font-bold text-xs flex items-center gap-2"
+                      className="px-6 py-2.5 rounded-xl bg-[#0d2a14] hover:bg-[#1c5f2e] text-white font-bold text-xs flex items-center gap-2 cursor-pointer"
                     >
                       <Send className="w-3.5 h-3.5" />
                       <span>Bewerbung absenden</span>

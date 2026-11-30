@@ -73,8 +73,7 @@ export default function Footer({ onNavigate, onOpenRequestModal }) {
             </div>
 
             <p className="text-neutral-400 text-xs leading-relaxed max-w-sm pt-1">
-              Seit 1967 Ihr internationaler Partner für thermoplastischen Behälter-, Apparate-, 
-              Anlagen- und Rohrleitungsbau. Zertifizierter Fachbetrieb nach WHG/AwSV, DIN EN ISO 9001:2015 und SCC** am Hauptsitz Minden.
+              Gegründet 1967 als Handwerksbetrieb im Bereich der Thermoplast- und Verbundbehälterfertigung am Hauptsitz Minden – heute: europäischer Marktführer für thermoplastischen Behälter- und Apparatebau.
             </p>
           </div>
 
@@ -171,7 +170,7 @@ export default function Footer({ onNavigate, onOpenRequestModal }) {
             <div className="text-white font-semibold">{COMPANY_FACTS.name}</div>
             <div>{COMPANY_FACTS.address}</div>
             <div className="text-neutral-400 pt-1">
-              Zweigwerk: Verdener Landstraße, 31582 Nienburg / Weser
+              Versandlager: Harkortdamm 53b, 32429 Minden
             </div>
             <div className="pt-2">
               <a 
@@ -179,12 +178,12 @@ export default function Footer({ onNavigate, onOpenRequestModal }) {
                 onClick={(e) => handleNav(e, '/ueber-uns#standorte')}
                 className="text-emerald-400 hover:text-emerald-300 font-semibold underline underline-offset-4"
               >
-                Alle 6 Standorte weltweit ansehen &rarr;
+                Standorte und Niederlassungen &rarr;
               </a>
             </div>
           </div>
 
-          {/* Col 4: Contact & Google Reviews Button */}
+          {/* Col 4: Contact & Social Media Links */}
           <div className="md:col-span-3 space-y-4 text-xs">
             <div>
               <div className="text-white font-bold mb-3 uppercase tracking-wider text-[11px] text-emerald-400 font-mono">
@@ -201,49 +200,62 @@ export default function Footer({ onNavigate, onOpenRequestModal }) {
               </div>
             </div>
 
-            {/* Schicker Google Bewertungs-Button */}
-            <div className="pt-1">
-              <a
-                href="https://search.google.com/local/writereview?placeid=ChIJsaT-jXh0ukcRY1WQhK6mTYY"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-emerald-400/40 transition-all duration-300 shadow-lg shadow-black/20"
-              >
-                {/* Google "G" Icon */}
-                <div className="w-8 h-8 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-sm">
-                  <svg className="w-4 h-4" viewBox="0 0 24 24">
-                    <path
-                      fill="#4285F4"
-                      d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.66v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.15z"
-                    />
-                    <path
-                      fill="#34A853"
-                      d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"
-                    />
-                    <path
-                      fill="#FBBC05"
-                      d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"
-                    />
-                    <path
-                      fill="#EA4335"
-                      d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
-                    />
+            {/* Social Media Verlinkung (LinkedIn, Instagram, Facebook, Xing) */}
+            <div className="pt-1 space-y-2">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-400">
+                Folgen Sie uns
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href="https://de.linkedin.com/company/kunststofftechnik-weber-gmbh"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-emerald-600/30 border border-white/15 hover:border-emerald-400/50 text-white font-semibold text-xs transition-all"
+                  title="Kunststofftechnik Weber auf LinkedIn"
+                >
+                  <svg className="w-3.5 h-3.5 fill-current text-emerald-400" viewBox="0 0 24 24">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
                   </svg>
-                </div>
+                  <span>LinkedIn</span>
+                </a>
 
-                <div className="text-left">
-                  <div className="flex items-center gap-1 text-amber-400 text-xs font-bold leading-none mb-0.5">
-                    <span>★★★★★</span>
-                  </div>
-                  <div className="text-xs font-extrabold text-white group-hover:text-emerald-300 transition-colors">
-                    Auf Google bewerten
-                  </div>
-                </div>
+                <a
+                  href="https://www.instagram.com/webertalente/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-emerald-600/30 border border-white/15 hover:border-emerald-400/50 text-white font-semibold text-xs transition-all"
+                  title="Weber Talente auf Instagram"
+                >
+                  <svg className="w-3.5 h-3.5 fill-current text-emerald-400" viewBox="0 0 24 24">
+                    <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+                  </svg>
+                  <span>Instagram</span>
+                </a>
 
-                <div className="ml-auto text-neutral-400 group-hover:text-white transition-colors">
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </div>
-              </a>
+                <a
+                  href="https://www.facebook.com/p/Kunststofftechnik-Weber-GmbH-100089426387678/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-emerald-600/30 border border-white/15 hover:border-emerald-400/50 text-white font-semibold text-xs transition-all"
+                  title="Kunststofftechnik Weber auf Facebook"
+                >
+                  <svg className="w-3.5 h-3.5 fill-current text-emerald-400" viewBox="0 0 24 24">
+                    <path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z" />
+                  </svg>
+                  <span>Facebook</span>
+                </a>
+
+                <a
+                  href="https://www.xing.com/pages/kunststofftechnik-weber-gmbh"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-emerald-600/30 border border-white/15 hover:border-emerald-400/50 text-white font-semibold text-xs transition-all"
+                  title="Kunststofftechnik Weber auf XING"
+                >
+                  <ExternalLink className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>XING</span>
+                </a>
+              </div>
             </div>
           </div>
 

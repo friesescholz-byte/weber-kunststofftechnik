@@ -145,7 +145,7 @@ export default function Header({ currentPath, onNavigate, onSearchQuery, onSelec
         matches.push({
           type: 'Werkstoff',
           title: `${w.code} – ${w.name}`,
-          sub: `Temperaturbereich: ${w.temp}`,
+          sub: w.density ? `Dichte: ${w.density} · ${w.welding || ''}` : w.desc,
           route: `/werkstoffe/${w.id}`,
         });
       }
@@ -269,20 +269,20 @@ export default function Header({ currentPath, onNavigate, onSearchQuery, onSelec
             </button>
 
             {activeDropdown === 'produkte' && (
-              <div className="absolute top-full left-1/2 -translate-x-1/2 w-[480px] bg-white border border-neutral-200/90 rounded-2xl shadow-2xl p-4 grid grid-cols-2 gap-x-2 gap-y-0.5 animate-in fade-in duration-150 z-50 text-slate-900">
+              <div className="absolute top-full left-0 xl:left-1/2 xl:-translate-x-1/2 w-[640px] xl:w-[740px] max-w-[92vw] bg-white border border-neutral-200/90 rounded-2xl shadow-2xl p-5 grid grid-cols-2 gap-x-4 gap-y-1 animate-in fade-in duration-150 z-50 text-slate-900">
                 {(produkte || []).map((p) => (
                   <a
                     key={p.id}
                     href={`/produkte/${p.id}`}
                     onClick={(e) => handleRoute(e, `/produkte/${p.id}`, p)}
-                    className="text-xs text-slate-700 hover:text-[#1c5f2e] hover:bg-emerald-50/70 px-2.5 py-1.5 rounded-lg transition-colors font-semibold flex items-center justify-between group"
+                    className="text-xs text-slate-700 hover:text-[#1c5f2e] hover:bg-emerald-50/70 px-3 py-2 rounded-lg transition-colors font-semibold flex items-center justify-between gap-2 group"
                   >
-                    <span className="truncate pr-2">{p.title}</span>
-                    <ArrowRight className="w-3 h-3 text-[#1c5f2e] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
+                    <span className="leading-snug">{p.title}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#1c5f2e] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
                   </a>
                 ))}
 
-                <div className="col-span-2 pt-2 mt-1.5 border-t border-neutral-100 px-2.5 flex justify-between items-center text-xs">
+                <div className="col-span-2 pt-2.5 mt-1.5 border-t border-neutral-100 px-3 flex justify-between items-center text-xs">
                   <a 
                     href="/produkte" 
                     onClick={(e) => handleRoute(e, '/produkte')} 
@@ -310,7 +310,7 @@ export default function Header({ currentPath, onNavigate, onSearchQuery, onSelec
             </button>
 
             {activeDropdown === 'werkstoffe' && (
-              <div className="absolute top-full left-1/2 -translate-x-1/2 w-[300px] bg-white border border-neutral-200/90 rounded-2xl shadow-2xl p-3.5 flex flex-col space-y-0.5 animate-in fade-in duration-150 z-50 text-slate-900">
+              <div className="absolute top-full left-1/2 -translate-x-1/2 w-[340px] bg-white border border-neutral-200/90 rounded-2xl shadow-2xl p-4 flex flex-col space-y-0.5 animate-in fade-in duration-150 z-50 text-slate-900">
                 {(werkstoffe || []).map((w) => {
                   const cleanName = w.name || w.code;
                   return (
@@ -318,15 +318,15 @@ export default function Header({ currentPath, onNavigate, onSearchQuery, onSelec
                       key={w.id}
                       href={`/werkstoffe/${w.id}`}
                       onClick={(e) => handleRoute(e, `/werkstoffe/${w.id}`, w)}
-                      className="text-xs text-slate-700 hover:text-[#1c5f2e] hover:bg-emerald-50/70 px-2.5 py-1.5 rounded-lg transition-colors font-semibold flex items-center justify-between group"
+                      className="text-xs text-slate-700 hover:text-[#1c5f2e] hover:bg-emerald-50/70 px-3 py-2 rounded-lg transition-colors font-semibold flex items-center justify-between gap-2 group"
                     >
-                      <span className="truncate pr-2">{cleanName}</span>
-                      <ArrowRight className="w-3 h-3 text-[#1c5f2e] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
+                      <span className="leading-snug">{cleanName}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#1c5f2e] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
                     </a>
                   );
                 })}
 
-                <div className="pt-2 mt-1.5 border-t border-neutral-100 px-2.5 flex justify-between items-center text-xs">
+                <div className="pt-2.5 mt-1.5 border-t border-neutral-100 px-3 flex justify-between items-center text-xs">
                   <a 
                     href="/werkstoffe" 
                     onClick={(e) => handleRoute(e, '/werkstoffe')} 
@@ -354,20 +354,20 @@ export default function Header({ currentPath, onNavigate, onSearchQuery, onSelec
             </button>
 
             {activeDropdown === 'anwendungen' && (
-              <div className="absolute top-full left-1/2 -translate-x-1/2 w-[500px] bg-white border border-neutral-200/90 rounded-2xl shadow-2xl p-4 grid grid-cols-2 gap-x-2 gap-y-0.5 animate-in fade-in duration-150 z-50 text-slate-900">
+              <div className="absolute top-full left-1/2 -translate-x-1/2 w-[600px] xl:w-[660px] max-w-[92vw] bg-white border border-neutral-200/90 rounded-2xl shadow-2xl p-5 grid grid-cols-2 gap-x-4 gap-y-1 animate-in fade-in duration-150 z-50 text-slate-900">
                 {(anwendungsgebiete || []).map((item) => (
                   <a
                     key={item.id}
                     href={`/anwendungsgebiete/${item.id}`}
                     onClick={(e) => handleRoute(e, `/anwendungsgebiete/${item.id}`, item)}
-                    className="text-xs text-slate-700 hover:text-[#1c5f2e] hover:bg-emerald-50/70 px-2.5 py-1.5 rounded-lg transition-colors font-semibold flex items-center justify-between group"
+                    className="text-xs text-slate-700 hover:text-[#1c5f2e] hover:bg-emerald-50/70 px-3 py-2 rounded-lg transition-colors font-semibold flex items-center justify-between gap-2 group"
                   >
-                    <span className="truncate pr-2">{item.title}</span>
-                    <ArrowRight className="w-3 h-3 text-[#1c5f2e] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
+                    <span className="leading-snug">{item.title}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#1c5f2e] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
                   </a>
                 ))}
 
-                <div className="col-span-2 pt-2 mt-1.5 border-t border-neutral-100 px-2.5 flex justify-between items-center text-xs">
+                <div className="col-span-2 pt-2.5 mt-1.5 border-t border-neutral-100 px-3 flex justify-between items-center text-xs">
                   <a 
                     href="/anwendungsgebiete" 
                     onClick={(e) => handleRoute(e, '/anwendungsgebiete')} 
@@ -426,7 +426,7 @@ export default function Header({ currentPath, onNavigate, onSearchQuery, onSelec
                   onClick={(e) => handleRoute(e, '/ueber-uns#standorte')}
                   className="text-xs text-slate-700 hover:text-weber-700 hover:bg-neutral-50 px-3 py-2 rounded-lg font-medium flex items-center justify-between group"
                 >
-                  <span>Standorte weltweit</span>
+                  <span>Standorte</span>
                   <ArrowRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-weber-700" />
                 </a>
               </div>
@@ -461,27 +461,27 @@ export default function Header({ currentPath, onNavigate, onSearchQuery, onSelec
             {activeDropdown === 'karriere' && (
               <div className="absolute top-full right-0 w-64 bg-white border border-neutral-200/90 rounded-2xl shadow-2xl p-4 flex flex-col space-y-1 animate-in fade-in duration-150 z-50 text-slate-900">
                 <a
-                  href="/karriere#jobs"
-                  onClick={(e) => handleRoute(e, '/karriere#jobs')}
+                  href="/karriere"
+                  onClick={(e) => handleRoute(e, '/karriere')}
                   className="text-xs text-slate-700 hover:text-weber-700 hover:bg-neutral-50 px-3 py-2 rounded-lg font-semibold flex items-center justify-between group"
+                >
+                  <span>Wir als Arbeitgeber</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-weber-700" />
+                </a>
+                <a
+                  href="/karriere/jobs"
+                  onClick={(e) => handleRoute(e, '/karriere/jobs')}
+                  className="text-xs text-slate-700 hover:text-weber-700 hover:bg-neutral-50 px-3 py-2 rounded-lg font-medium flex items-center justify-between group"
                 >
                   <span>Jobportal ({jobs.filter(j => j.active !== false).length} Stellen)</span>
                   <ArrowRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-weber-700" />
                 </a>
                 <a
-                  href="/karriere#ausbildung"
-                  onClick={(e) => handleRoute(e, '/karriere#ausbildung')}
+                  href="/karriere/ausbildung"
+                  onClick={(e) => handleRoute(e, '/karriere/ausbildung')}
                   className="text-xs text-slate-700 hover:text-weber-700 hover:bg-neutral-50 px-3 py-2 rounded-lg font-medium flex items-center justify-between group"
                 >
                   <span>Ausbildungsangebote</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-weber-700" />
-                </a>
-                <a
-                  href="/karriere#arbeitgeber"
-                  onClick={(e) => handleRoute(e, '/karriere#arbeitgeber')}
-                  className="text-xs text-slate-700 hover:text-weber-700 hover:bg-neutral-50 px-3 py-2 rounded-lg font-medium flex items-center justify-between group"
-                >
-                  <span>Wir als Arbeitgeber</span>
                   <ArrowRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-weber-700" />
                 </a>
               </div>
@@ -509,7 +509,7 @@ export default function Header({ currentPath, onNavigate, onSearchQuery, onSelec
                       onFocus={() => setSearchFocused(true)}
                       onBlur={() => setTimeout(() => setSearchFocused(false), 250)}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      placeholder="z.B. Salzsäure, Tank, PVDF..."
+                      placeholder="z.B. PE-100 RC"
                       className="w-full text-xs text-white placeholder:text-white/60 bg-transparent outline-none"
                     />
                     <button

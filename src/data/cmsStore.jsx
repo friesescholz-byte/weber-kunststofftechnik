@@ -9,7 +9,7 @@ import {
   INITIAL_DOWNLOADS,
 } from './weberData';
 
-const STORAGE_KEY = 'weber_cms_state_v2';
+const STORAGE_KEY = 'weber_cms_state_v3';
 
 const CmsContext = createContext(null);
 

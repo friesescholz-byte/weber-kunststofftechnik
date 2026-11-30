@@ -79,11 +79,12 @@ export const IMAGES = {
   fertigungEndkontrolle7: `${R2_BASE}/weber-fertigung-endkontrolle-7.webp`,
 
   // Echte Mitarbeiter-Porträts (Minden)
-  mitarbeiterDominik: `${R2_BASE}/weber-mitarbeiter-dominik.webp`,
-  mitarbeiterIvan: `${R2_BASE}/weber-mitarbeiter-ivan.webp`,
-  mitarbeiterUwe: `${R2_BASE}/weber-mitarbeiter-uwe.webp`,
-  mitarbeiterConstantin: `${R2_BASE}/weber-mitarbeiter-constantin.webp`,
-  hrAnsprechpartnerin: `${R2_BASE}/weber-hr-ansprechpartnerin.webp`,
+  mitarbeiterDominik: `${R2_BASE}/testimonial-dominik-real.webp`,
+  mitarbeiterIvan: `${R2_BASE}/testimonial-ivan-real.webp`,
+  mitarbeiterUwe: `${R2_BASE}/testimonial-uwe-real.webp`,
+  mitarbeiterConstantin: `${R2_BASE}/testimonial-constantin-real.webp`,
+  mitarbeiterPatrick: `${R2_BASE}/testimonial-patrick-real.webp`,
+  hrAnsprechpartnerin: `${R2_BASE}/charline-ahnefeld-personalleiterin.webp`,
 };
 
 // ============================================================================
@@ -203,14 +204,14 @@ export const ANWENDUNGSGEBIETE = [
   {
     id: "hochreine-chemie",
     title: "Hochreine Chemie",
-    subtitle: "High-Purity Behälter- und Rohrleitungssysteme aus PVDF, ECTFE, PFA und MFA",
+    subtitle: "High-Purity Behälter- und Rohrleitungssysteme aus PVDF, ECTFE und PFA",
     desc: "Fluorpolymer-Auskleidungen und hochreine PVDF/PFA-Systeme für Halbleiter-, Batterie-, Solar- und Pharmaindustrie.",
-    longDesc: "Wo metallische Werkstoffe oder Standard-Kunststoffe durch Auslaugung (Leaching) oder chemische Angriffe versagen, setzen wir Hochleistungs-Fluorpolymere wie PVDF, ECTFE (Halar®), PFA und MFA ein. Unsere Schweißfachkräfte verarbeiten diese anspruchsvollen Werkstoffe unter strengsten Sauberkeitsbedingungen für hochreine Säuren, Oxidationsmittel und Reinstwasser.",
+    longDesc: "Wo metallische Werkstoffe oder Standard-Kunststoffe durch Auslaugung (Leaching) oder chemische Angriffe versagen, setzen wir Hochleistungs-Fluorpolymere wie PVDF, ECTFE (Halar®) und PFA ein. Unsere Schweißfachkräfte verarbeiten diese anspruchsvollen Werkstoffe unter strengsten Sauberkeitsbedingungen für hochreine Säuren, Oxidationsmittel und Reinstwasser.",
     tag: "High Purity",
     specs: "Partikelfreie Schweißnähte · PVDF / ECTFE / PFA · Höchste Reinheit",
     norms: ["DVS 2207-15 (PVDF)", "SEMI / High-Purity Standards", "DIN EN 12573", "AwSV"],
     mediaExamples: ["Flusssäure (HF)", "Hochreine Salpetersäure", "Schwefelsäure 96–98 %", "Wasserstoffperoxid (Electronic Grade)", "Reinstwasser (UPW)", "Halogene & Brom"],
-    materialsUsed: ["PVDF", "ECTFE (Halar®)", "PFA", "MFA", "Dual-Laminate Verbundbau"],
+    materialsUsed: ["PVDF", "ECTFE (Halar®)", "PFA", "Dual-Laminate Verbundbau"],
     highlights: [
       "Keine Metallionen-Abgabe und extrem glatte, anti-adhäsive Oberflächen",
       "Wulst- und kerbfreie Infrarot- (IR) und WNF-Schweißverbindungen im Rohrleitungsbau",
@@ -428,25 +429,25 @@ export const ANWENDUNGSGEBIETE = [
 ];
 
 // ============================================================================
-// 11x PRODUKTE (laut Verkaufsanalyse + Zusatz-Anker aus dem Header)
+// 11x PRODUKTE (aktualisiert gemäß Kunden-Excel PR-037 bis PR-253)
 // ============================================================================
 export const PRODUKTE = [
   {
     id: "lager-prozessbehaelter-rund",
     aliases: ["silos-schuettgut", "lagertanks"],
-    title: "Lager- & Prozessbehälter Rund",
-    subtitle: "Bauartzugelassen nach DIBt Z-40.21 sowie nach DIN EN 12573 bis 100 m³ Volumen",
-    desc: "Zylindrische Flachboden-, Schrägboden-, Kegelboden- und Standzargenbehälter aus PE 100, PP-H oder PVDF für die sichere Lagerung aggressiver Chemikalien und Schüttgüter.",
-    longDesc: "Jeder Produktionsvorgang unserer Kunststoff-Rundbehälter ist präzise auf Ihr Medium, Ihre Betriebstemperatur und den Aufstellort abgestimmt. Wir fertigen einwandige und doppelwandige Rundbehälter (sowie Behälter mit integraler Auffangwanne), Rührwerksbehälter und Silos bis 4.000 mm Durchmesser und 100 m³ Fassungsvermögen. Durch allgemeine bauaufsichtliche Zulassungen (DIBt Z-40.21-7 und Z-40.21-11) sowie TÜV-geprüfte Statik bieten unsere Tanks höchste Rechtssicherheit nach AwSV.",
+    title: "Lager- & Prozessbehälter in zylindrischer Bauform",
+    subtitle: "Nach Auslegungs- und Fertigungsstandards der DVS 2205 – mit Bauartzulassung des Deutschen Instituts für Bautechnik oder mit sachverständiger Einzelabnahme",
+    desc: "Zylindrische Behälter mit Flachboden, Schrägboden, Kegelboden, Klöpperboden (wahlweise mit Standzarge) können gefertigt werden aus PE 100 RC, PP, PVC, PVDF, ECTFE und PFA – für die sichere Lagerung aggressiver Chemikalien.",
+    longDesc: "Auslegung und Fertigung unserer Kunststoff-Rundbehälter ist präzise auf Ihr Medium, Ihre Betriebstemperatur und den Aufstellort abgestimmt. Wir fertigen einwandige und doppelwandige Rundbehälter (sowie Behälter mit integraler Auffangwanne), Rührwerksbehälter und Silos bis hin zu über 4.000 mm Durchmesser und mehreren hundert Kubikmetern Fassungsvermögen. Durch Übereinstimmung mit den Auslegungs- und Fertigungsstandards des DVS (Deutscher Verband für Schweißtechnik) sowie allgemeine bauaufsichtliche Zulassungen (DIBt Z-40.21-7 und Z-40.21-11) und Prüfungen durch externe Sachverständige bieten unsere Tanks höchste Rechtssicherheit.",
     specs: [
-      "Volumen: 0,5 m³ bis 100 m³",
-      "Durchmesser: bis 4.000 mm",
-      "Zulassung: DIBt Z-40.21-7 & Z-40.21-11",
-      "Werkstoffe: PE 100, PP-H, PVDF, ECTFE"
+      "Volumen: wenige Liter bis mehrere hundert Kubikmeter",
+      "Durchmesser: ab 300 mm bis hin zu über 4.000 mm (in Anlehnung an Transportbedingungen)",
+      "Zulassungen und Normen: DVS 2205, EN 12573, EN 13121, DIBt Z-40.21-7, DIBt Z-40.21-11",
+      "Werkstoffe: PE 100 RC, PP, PVC, PVDF, ECTFE, PFA"
     ],
     features: [
       "Nahtlose bzw. spannungsarme Zylinderschweißung auf modernsten Stumpfschweiß- und Wickelanlagen",
-      "Prüffähige statische Berechnung nach DIN EN 12573 und DVS 2205 (inkl. Wind-, Schnee- und Erdbebenlast)",
+      "Prüffähige statische Berechnung nach DIN EN 12573 und DVS 2205",
       "Bauformen: Flachboden, Schrägboden, Kegelboden auf Standzarge oder im Stahltraggestell",
       "Komplettausstattung mit Mannloch, Flanschstutzen, Füllstandsmessung, Überfüllsicherung, Begleitheizung & Isolierung"
     ],
@@ -465,21 +466,21 @@ export const PRODUKTE = [
   {
     id: "lager-prozessbehaelter-rechteck",
     aliases: ["galvanik-prozessbecken"],
-    title: "Lager- & Prozessbehälter Rechteck",
+    title: "Lager- & Prozessbehälter in rechteckiger Bauform",
     subtitle: "Maßgefertigte Rechteckbehälter, Beizbecken und Galvanikbäder mit Stahlrohrarmierung",
-    desc: "Rechteckbehälter und Kaskadenbäder für Galvanik, Beizanlagen, Feuerverzinkung und industrielle Prozessbäder mit optimaler Raumausnutzung.",
-    longDesc: "Rechteckbehälter aus thermoplastischen Kunststoffen fertigen wir individuell in nahezu jeder Abmessung. Sie nutzen vorhandene Aufstellflächen optimal aus und sind der Standard in der Oberflächentechnik, Galvanik und Feuerverzinkung. Je nach statischer Anforderung werden die Becken freistehend mit reinem Kunststoff-Verstärkungsrahmen oder mit umlaufender, kunststoffummantelter Stahlrohrarmierung gefertigt.",
+    desc: "Rechteckbehälter für Galvanikanlagen und Feuerverzinkungen – industrielle Prozessbäder mit optimaler Raumausnutzung.",
+    longDesc: "Rechteckbehälter aus thermoplastischen Kunststoffen fertigen wir individuell in nahezu jeder Abmessung. Sie nutzen vorhandene Aufstellflächen optimal aus und sind der Standard in der Eloxal- und Galvanotechnik sowie in Vorbehandlungsanlagen von Feuerverzinkungen. Je nach statischer Anforderung werden die Becken mit und ohne statische Verstärkung gebaut. Außenliegende Verstärkungen können durch außenliegende Stahlrahmen, senkrechte Joche oder kreuzverrippte Strukturen gebaut werden. Die Auslegung und Fertigung erfolgt dabei inhouse.",
     specs: [
-      "Individuelle Abmessungen bis > 15 m Länge",
-      "Stahlarmierung komplett kunststoffummantelt",
-      "Thermische Belastbarkeit bis +100 °C (PP) / +140 °C (PVDF)",
-      "Bauartzulassung DIBt & Berechnung nach DVS 2205"
+      "Individuelle Abmessungen – in Länge, Breite und Tiefe",
+      "Äußere Verstärkung: in Faserverbund, mit senkrechten Stahljochen, Kreuzverrippung oder umlaufender Verstärkung – Auslegung nach DVS und finiten Elementen",
+      "Hohe Materialvielfalt: PE 100 RC, PP, PVC, PVDF, ECTFE, PFA",
+      "Auslegung nach Konstruktions- und Fertigungsstandards des DVS (Deutscher Verband für Schweißtechnik)"
     ],
     features: [
-      "Optimal für Vorbehandlungs-, Beiz-, Eloxal- und Galvaniklinien",
-      "Vollständige, gasdichte Umhüllung der Stahlverstärkungsprofile zum Schutz vor Säurekorrosion",
+      "Optimal für Vorbehandlungslinien im Feuerverzinken sowie Eloxal- und Galvaniklinien",
+      "Äußerer Korrosionsschutz – durch thermoplastische Ummantelung oder aufgetragene Beschichtungen",
       "Einbau von Trennwänden, Überlaufrinnen, Schrägböden, Randabsaugungen und Heizregistern",
-      "Herstelleranweisung und statischer Nachweis für höchste Betriebssicherheit"
+      "Statische Auslegung auf Basis finiter Elemente – für höchste Anforderungen an die Standsicherheit"
     ],
     image: IMAGES.rechteckbehaelter,
     gallery: [
@@ -496,21 +497,21 @@ export const PRODUKTE = [
   {
     id: "verbundbehaelter",
     aliases: [],
-    title: "Verbundbehälter (GFK / Dual-Laminate)",
-    subtitle: "Thermoplastischer Inliner (PE, PP, PVC, PVDF, ECTFE) mit hochfestem GFK-Tragmantel",
+    title: "Verbundbehälter (GFK / Dual-Laminate – in Verbindung mit thermoplastischem Liner)",
+    subtitle: "Eine Verbindung aus Thermoplast und Duroplast – das Beste aus zwei Welten",
     desc: "Kombiniert die überlegene chemische Beständigkeit thermoplastischer Liner mit der hohen mechanischen und thermischen Festigkeit von GFK.",
-    longDesc: "Schon seit der Unternehmensgründung 1967 zählt die Herstellung von Kunststoffbehältern in Verbundbauweise (GFK mit Thermoplast-Inliner) zu den Kernkompetenzen von Weber. Der innere Liner aus PE, PP, PVC, PVDF oder ECTFE übernimmt den direkten chemischen Korrosionsschutz gegenüber dem Medium, während der außen aufgebrachte glasfaserverstärkte Kunststoff (GFK) für außergewöhnliche Druck-, Vakuum- und Temperaturfestigkeit sorgt.",
+    longDesc: "Schon seit der Unternehmensgründung 1967 zählt die Herstellung von Kunststoffbehältern in Verbundbauweise (GFK mit Thermoplast-Inliner) zu den Kernkompetenzen von Weber. Der innere Liner kann dabei aus gängigen Polyolefinen wie PE oder PP gefertigt werden, jedoch auch aus besonders widerstandsfähigem PVC. Ebenso stehen Fluorkunststoffe wie PVDF, ECTFE oder PFA zur Verfügung und sorgen für exzellente Chemikalienbeständigkeit bei gleichzeitiger hoher Temperaturbeständigkeit. Der innenliegende Chemieschutz-Liner aus Thermoplast übernimmt den direkten chemischen Korrosionsschutz gegenüber dem Medium, während der außen aufgebrachte glasfaserverstärkte Kunststoff (GFK) für außergewöhnliche mechanische Stabilität gegen besondere Druck- und Vakuum-Lasten sorgt.",
     specs: [
-      "Für hohe Drücke, Vakuum & Temperaturen bis +140 °C",
-      "Inliner: PE, PP, PVC, PVDF, ECTFE, PFA, MFA",
-      "Außenmantel: GFK mit UV- & Chemieschutzschicht",
+      "Geeignet für hohe mechanische Belastungen sowie starke chemische Einflüsse",
+      "Materialien: PE 100 RC, PP, PVC, PVDF, ECTFE, PFA",
+      "Außenmantel: GFK mit UV-Schutzschicht",
       "Rund- und Rechteckbauweise verfügbar"
     ],
     features: [
       "Höchste Betriebssicherheit bei extremen chemischen und thermischen Prozessbedingungen",
       "Geringes Eigengewicht bei gleichzeitig sehr hoher mechanischer Tragfähigkeit",
       "Offizielle Weber-Herstelleranweisungen für Transport, Aufstellung, Betrieb und Reinigung verfügbar",
-      "Auch mit Wärmedämmung und Begleitheizung für kristallisierende Medien lieferbar"
+      "Auch mit Wärmedämmung und Begleitheizung"
     ],
     image: `${R2_BASE}/weber-kunststofftechnik-tanklager04.webp`,
     gallery: [
@@ -525,18 +526,17 @@ export const PRODUKTE = [
   {
     id: "abluftwaescher",
     aliases: ["abluftwaescher-kolonnen", "lueftung-schalldaempfer"],
-    title: "Abluftwäscher, Einhausungen & Rohrleitungen",
-    subtitle: "Absorptive Nasswäscher, Tropfenabscheider, Einhausungen und Abluftkanäle nach TA-Luft",
-    desc: "Chemische Gegenstrom- und Kreuzstromwäscher, Tropfenabscheider und komplette Anlagen-Einhausungen zur Abscheidung saurer, alkalischer oder toxischer Abluft.",
-    longDesc: "Zur zuverlässigen Unterschreitung der Emissionsgrenzwerte nach TA-Luft plant und fertigt Weber komplette Abluftreinigungsanlagen. Während unsere absorptiven Nasswäscher (Gegenstrom- und Kreuzstromwäscher mit Füllkörperkolonnen) gasförmige Schadstoffe wie HCl, NH3 oder SO2 neutralisieren, scheiden unsere mechanischen Tropfenabscheider feinste Flüssigkeitstropfen und Aerosole ab. Ergänzt wird das System durch komplette Bad-Einhausungen, Schalldämpfer und Lüftungsformteile.",
+    title: "Abluftwäscher, Einhausungen & Abluftrohrleitungen",
+    subtitle: "Absorptive Nasswäscher, Tropfenabscheider, Einhausungen und Abluftkanäle",
+    desc: "Chemische Absorber und Abluftwäscher sowie komplette Anlagen mit Einhausungen zur sicheren Begrenzung und Reinigung von chemisch belasteter Abluft.",
+    longDesc: "Zur zuverlässigen Unterschreitung der Emissionsgrenzwerte nach TA-Luft plant und fertigt Weber Abluftreinigungssysteme sowie zugehörige Abluftrohrleitungen. Neben kleinen Absorber- und Waschabsorberlösungen für etwa verdrängte Abluft in Chemikalienlagertanks, welche während des Befüllvorgangs verdrängt wird, fertigt Kunststofftechnik Weber ebenfalls vollständige Lösungen für die effektive chemische Reinigung großer Prozessabluftströme in Form von chemischen Nasswäschern. Ergänzt werden die Systeme durch komplette Pumpen- und Steuerungsanlagen sowie Einhausungen und Vor-Ort-Rohrleitungsmontagen.",
     specs: [
-      "Volumenstrom: individuell bis > 60.000 m³/h",
-      "Bauarten: Gegenstrom-, Kreuzstromwäscher & Tropfenabscheider",
-      "Werkstoffe: PP-s (schwerentflammbar), PE 100, PVC-U, PVDF",
-      "Abluftrohrleitungen & Formteile bis DN 1200"
+      "Volumenstrom: individuell nach Kundenvorgabe",
+      "Bauarten: Absorber, Wasch-Absorber und chemische Nasswäscher",
+      "Materialien: PE 100 RC, PP, PVC, PVDF, ECTFE, PFA"
     ],
     features: [
-      "Hoher Abscheidegrad (> 98 %) durch optimal berechnete Füllkörperschüttungen und Düsenstöcke",
+      "Hohe Abscheidegrade – entsprechend der technischen Standards der TA-Luft",
       "Revisionsfreundliche Bauweise mit Schaugläsern, Mannlöchern und herausnehmbaren Tropfenabscheiderpaketen",
       "Maßgefertigte Einhausungen für Beiz- und Vorbehandlungsanlagen",
       "Inklusive Vorlagebehälter, Umwälzpumpen, Dosiertechnik und pH-/Redox-Überwachung"
@@ -555,20 +555,19 @@ export const PRODUKTE = [
   {
     id: "dosierstationen",
     aliases: ["dosierstationen-mischanlagen", "armaturen-pumpen-zubehoer", "sonderbauteile-formteile"],
-    title: "Dosierstationen, Befülleinrichtungen & Handelsware",
-    subtitle: "Schlüsselfertige Dosierschränke, Abtankplatz WK-Flexline sowie Armaturen, Pumpen & Halbzeuge",
-    desc: "Kompakte Dosierkabinette, TÜV-geprüfte Abtankplätze (WK-Flexline) sowie unser großes Handelsware-Sortiment für Armaturen, Fittings und Messtechnik.",
-    longDesc: "Für das präzise Dosieren, Mischen und Befüllen von Chemikalien liefern wir anschlussfertige Dosierschränke, Tankwagen-Befüllschränke und unseren patentierten klappbaren Abtankplatz WK-Flexline. Darüber hinaus verfügt Weber am Standort Minden über ein großzügiges Handelsware-Zentrum mit Produkten führender Markenhersteller (Georg Fischer, Gemü, Simona, Röchling, Aliaxis, Endress+Hauser, Vega, Iwaki, Sikla, Hoka, Frank).",
+    title: "Befüll- und Dosierstationen für flüssige Chemie",
+    subtitle: "Vorgefertigte Stationen für Befüllung und Dosierung für die sichere Befüllung, Entleerung und Dosierung von aggressiven Chemikalien",
+    desc: "Kompakte Dosierkabinette, sichere Befüllstationen und TÜV-geprüfte Abtankplätze.",
+    longDesc: "Für das präzise und sichere Dosieren, Mischen und Befüllen von Chemikalien liefern wir anschlussfertige Dosierschränke, Tankwagen-Befüllschränke und unseren patentierten klappbaren Abtankplatz: WK-Flexline. Alle Systeme werden inhouse geplant und gefertigt. Für die Mess- und Regeltechnik sowie für die Medienförderung durch Förder- und Dosierpumpen stehen eine Vielzahl qualifizierter Fachlieferanten zur Auswahl.",
     specs: [
-      "Dosierschränke & Befüllstationen mit Auffangwanne",
-      "Klappbarer Abtankplatz WK-Flexline (TÜV-geprüft)",
-      "Handelsware: Armaturen, Fittings, Flansche, Halbzeuge",
-      "Mess- & Regeltechnik, Pumpen, Kleber & Befestigungstechnik"
+      "Kompakte Dosierkabinette, sichere Befüllstationen und TÜV-geprüfte Abtankplätze",
+      "Inklusive Mess- und Regeltechnik",
+      "Inklusive Förder- und Dosierpumpen zahlreicher Hersteller",
+      "Materialien: PE 100 RC, PP, PVC, PVDF, ECTFE, PFA"
     ],
     features: [
       "Anschlussfertig verrohrte und druckgeprüfte Dosier- und Pumpstationen",
       "WK-Flexline Abtankplatz: Platzsparend klappbar, für Innen- und Außeneinsatz, 1-Personen-Bedienung",
-      "Sofort ab Lager Minden verfügbare Handelsware für Rohrleitungs- und Anlagenbau",
       "Kompetente Fachberatung zur Werkstoff- und Dichtungswahl (EPDM, FPM/Viton, PTFE)"
     ],
     image: IMAGES.armaturen,
@@ -587,12 +586,12 @@ export const PRODUKTE = [
     id: "auffangwannen",
     aliases: ["auffangwannen-sicherheit"],
     title: "Auffangwannen & Sicherheitspaletten",
-    subtitle: "DIBt-zugelassene Auffangsysteme (Z-40.22-254) nach WHG / AwSV für Gefahrstoffe",
-    desc: "Bauartzugelassene Thermoplast-Auffangwannen und Sicherheitspaletten für IBC-Container, Fässer, Dosierbehälter und Lagerräume.",
-    longDesc: "Als zertifizierter Fachbetrieb nach WHG unterstützen wir Sie dabei, wassergefährdende Stoffe rechtskonform und dauerhaft sicher zu lagern. Unsere Auffangwannen und Sicherheitspaletten aus schlagzähem Polyethylen (PE) besitzen die allgemeine bauaufsichtliche Zulassung des DIBt (Z-40.22-254) und werden regelmäßig durch den TÜV Nord überwacht. Neben unserem umfangreichen Katalogprogramm fertigen wir jede gewünschte Sonderabmessung.",
+    subtitle: "Zugelassene Auffangsysteme für Gefahrstoffe – nach WHG und DIBt Standard",
+    desc: "Bauartzugelassene Thermoplast-Auffangwannen und Sicherheitspaletten für IBC-Container, Fässer, Kleinstgebinde und Lagerräume.",
+    longDesc: "Als zertifizierter Fachbetrieb nach WHG unterstützen wir Sie dabei, wassergefährdende Stoffe rechtskonform und dauerhaft sicher zu lagern. Unsere Auffangwannen und Sicherheitspaletten aus schlagzähem Polyethylen (PE) besitzen die allgemeine bauaufsichtliche Zulassung des DIBt (Z-40.22-254) und unterliegen der Fremdüberwachung durch den TÜV Nord. Neben unserem umfangreichen Katalogprogramm fertigen wir ebenfalls Sonderabmessungen.",
     specs: [
       "Bauartzulassung: DIBt Z-40.22-254 (mit Ü-Zeichen)",
-      "Volumen: von Kleingebindewannen bis > 10.000 Liter",
+      "Volumen: von Kleinstgebinden bis IBC-Größe",
       "Stellflächen mit PE-Lochplatten oder Gitterrost",
       "Staplerunterfahrbare Sicherheitspaletten für IBC & Fässer"
     ],
@@ -618,10 +617,10 @@ export const PRODUKTE = [
     aliases: [],
     title: "Schwimmbecken & Sonderbecken",
     subtitle: "Langlebige Thermoplast- und GFK-Beckenkonstruktionen nach Maß",
-    desc: "Maßgefertigte Schwimmbecken, Therapiebecken, Tauchbecken und Beschichtungen aus UV- und chlorbeständigen Kunststoffen.",
+    desc: "Maßgefertigte Schwimmbecken, Therapiebecken, Tauchbecken aus dicht verschweißten Thermoplasten mit außenliegender Verstärkung.",
     longDesc: "Durch unsere jahrzehntelange Expertise im Bau großformatiger, absolut wasserdichter Rechteckbehälter und GFK-Beschichtungen fertigen wir hochwertige Schwimm-, Reha- und Tauchbecken nach individuellen Architekten- und Kundenvorgaben. Die porenfreien, durchgefärbten Kunststoffoberflächen sind absolut unempfindlich gegenüber Chlor, Sole, Ozon und UV-Strahlung.",
     specs: [
-      "Individuelle Beckenmaße, Treppenanlagen & Überlaufrinnen",
+      "Maßgefertigte Schwimmbecken, Therapiebecken, Tauchbecken aus dicht verschweißten Thermoplasten mit außenliegender Verstärkung",
       "100 % UV-, chlor- und solebeständig",
       "Porenfreie, leicht zu reinigende Oberfläche",
       "Werkseitige Vorfertigung für kurze Einbauzeiten"
@@ -644,13 +643,13 @@ export const PRODUKTE = [
     id: "leitern-begehungen",
     aliases: [],
     title: "Leitern, Bühnen & Begehungen",
-    subtitle: "Sicherer Aufstieg und Wartungszugang nach DIN EN ISO 14122 aus Stahl, Edelstahl oder GFK",
+    subtitle: "Sicherer Aufstieg und Wartungszugang durch Begehungen aus Stahl und Edelstahl",
     desc: "Steigleitern mit Rückenschutz, Arbeitsbühnen, Laufstege, Treppentürme und Geländer für den sicheren Zugang zu Behälteranlagen.",
-    longDesc: "Für die sichere Bedienung, Befüllung, Probenahme und Wartung von Großbehältern und verfahrenstechnischen Anlagen konstruieren und fertigen wir im eigenen Haus komplette Begehungsanlagen. Je nach Umgebungsatmosphäre führen wir Steigleitern, Podeste und Bühnen in feuerverzinktem Stahl, Edelstahl, kunststoffbeschichtetem Stahl oder korrosionsfreiem GFK aus.",
+    longDesc: "Für die sichere Bedienung, Befüllung, Probenahme und Wartung von Großbehältern und verfahrenstechnischen Anlagen konstruieren und fertigen wir im eigenen Haus komplette Begehungsanlagen. Je nach Umgebungsatmosphäre führen wir Steigleitern, Podeste und Bühnen in feuerverzinktem Stahl, Edelstahl, beschichtetem Stahl oder korrosionsfreiem GFK aus.",
     specs: [
-      "Normgerecht nach DIN EN ISO 14122 (Teile 1–4)",
-      "Rutschhemmende Gitterroste (R11 bis R13)",
-      "Steigleitern mit Rückenschutzkorb & Überstiegsbühne",
+      "Normgerecht nach DIN / EN - Standard",
+      "Rutschhemmende Gitterroste",
+      "Steigleitern mit Rückenschutz & Überstiegsbühne",
       "Freistehende Bühnen oder behälterintegrierte Konsolen"
     ],
     features: [
@@ -674,12 +673,12 @@ export const PRODUKTE = [
     id: "montage",
     aliases: ["industrierohrleitungsbau"],
     title: "Montage & Anlagenservice vor Ort",
-    subtitle: "Über 25 eigene, zertifizierte Monteure für Behältereinbringung, Rohrleitungsbau und Service",
+    subtitle: "Über 30 eigene, zertifizierte Monteure für Behältereinbringung, Rohrleitungsbau und Service",
     desc: "Montageplanung, Einbringung, Vor-Ort-Schweißung, Rohrleitungsverlegung und After-Sales-Service aus einer Hand.",
-    longDesc: "Auch in der entscheidenden letzten Phase Ihres Projekts steht Ihnen unser geschultes Fachpersonal zur Seite: Unsere eigene Montageabteilung besteht aus über 25 festangestellten Monteuren und DVS-geprüften Kunststoffschweißern. Von der Kraneinbringung über die Montage von Stahl- und Kunststoffbaugruppen bis zur kompletten Verrohrung, Druckprüfung und Inbetriebnahme realisieren wir Ihre Anlage bundesweit und international.",
+    longDesc: "Auch in der entscheidenden letzten Phase Ihres Projekts steht Ihnen unser geschultes Fachpersonal zur Seite: Unsere eigene Montageabteilung besteht aus über 30 festangestellten Monteuren und DVS-geprüften Kunststoffschweißern. Von der Kraneinbringung über die Montage von Stahl- und Kunststoffbaugruppen bis zur kompletten Verrohrung, Druckprüfung und Inbetriebnahme realisieren wir Ihre Anlage bundesweit und international.",
     specs: [
-      "Über 25 eigene, festangestellte Fachmonteure",
-      "Geprüfte Kunststoffschweißer nach DVS 2212",
+      "Über 30 eigene, festangestellte Fachmonteure",
+      "Geprüfte Kunststoffschweißer nach DVS - Standard",
       "Fachbetrieb nach WHG / AwSV & höchste Arbeitssicherheit",
       "Inklusive After-Sales-Service, Wartung & Reparatur"
     ],
@@ -704,18 +703,18 @@ export const PRODUKTE = [
   {
     id: "transport",
     aliases: [],
-    title: "Werkslogistik & Schwerlasttransport",
-    subtitle: "Eigene LKW- und Tieflader-Flotte für Großbehälter bis 4.000 mm Durchmesser",
-    desc: "Große Behälter, enge Straßen und anspruchsvolle Baustellenzufahrten: Eigene LKW-Flotte und Spezialtransporte direkt ab Werk Minden.",
-    longDesc: "Der Weg ist das Ziel: Große Behälter mit Überbreite oder Überhöhe sicher und termingerecht zur Baustelle zu bringen, erfordert spezialisierte Logistik. Weber Kunststofftechnik verfügt über eine eigene LKW- und Tieflader-Flotte sowie speziell für den Transport sensibler Kunststoffgroßbehälter geschulte Fahrer. Unsere eigene Dispositionsabteilung übernimmt die komplette Routenplanung, Transportgenehmigungen, Zollabwicklung und Kranabstimmung.",
+    title: "Logistik & Schwerlasttransport",
+    subtitle: "Eigene LKW- und Tieflader-Flotte für Großbehälter bis hin zu über 4.000 mm Durchmesser",
+    desc: "Große Behälter, enge Straßen und anspruchsvolle Baustellenzufahrten: Eigene LKW-Flotte und Spezialtransporte direkt ab Werk.",
+    longDesc: "Der Weg ist das Ziel: Große Behälter mit Überbreite oder Überhöhe sicher und termingerecht zur Baustelle zu bringen, erfordert spezialisierte Logistik. Weber Kunststofftechnik verfügt über eine eigene LKW- und Tieflader-Flotte und ein eigenes Logistikzentrum sowie speziell für den Transport sensibler Kunststoffgroßbehälter geschulte Fahrer. Unsere Dispositionsabteilung übernimmt die komplette Routenplanung, Beantragung von Transportgenehmigungen, Bereitstellung von Begleitfahrzeugen sowie die Zollabwicklung.",
     specs: [
-      "Eigene LKW- & Tieflader-Flotte am Standort Minden",
-      "Schwerlast- & Übermaßtransporte bis 4.000 mm Durchmesser",
+      "Eigene LKW- & Tieflader-Flotte",
+      "Schwerlast- & Übermaßtransporte bis hin zu über 4.000 mm Durchmesser",
       "Komplette Genehmigungs- & Zollabwicklung im Haus",
       "Termingerechte Just-in-Time Anlieferung zur Baustelle"
     ],
     features: [
-      "Speziell ausgerüstete Fahrzeuge zur schonenden, spannungsfreien Lagerung von Kunststoffbehältern",
+      "Beheizte Transporte auf Anfrage möglich",
       "Direkter Werkstransport ohne Umladen – minimales Schadensrisiko auf dem Transportweg",
       "Nahtlose Abstimmung zwischen unserer Logistik und unseren Montageteams vor Ort",
       "Nationale und internationale Auslieferung in ganz Europa"
@@ -736,18 +735,16 @@ export const PRODUKTE = [
     id: "engineering",
     aliases: [],
     title: "Engineering & Projektplanung",
-    subtitle: "3D-CAD Konstruktion (SolidWorks), prüffähige Statik nach DIN EN 12573 & Projektsteuerung",
+    subtitle: "3D-CAD Konstruktion (SolidWorks), prüffähige Statiken und Machbarkeitsstudien",
     desc: "Präzises Engineering von der Machbarkeitsanalyse über 3D-Anlagenplanung und Statik bis zur vollständigen Anlagendokumentation.",
-    longDesc: "Präzises Engineering und sorgfältige Planung sind essenziell für das Gelingen jedes Industrieprojekts. Unsere hauseigene Engineering-Abteilung deckt das gesamte Spektrum der Ingenieurdienstleistungen ab: Von der ersten Konzept- und Werkstoffberatung über die 3D-CAD-Konstruktion (SolidWorks) und statische Berechnung nach DVS 2205 / DIN EN 12573 bis hin zur Projektsteuerung, Werksabnahme mit Prüfinstitutionen (TÜV) und der technischen Dokumentation.",
+    longDesc: "Präzises Engineering und sorgfältige Planung sind essenziell für das Gelingen jedes Industrieprojekts. Unsere hauseigene Engineering-Abteilung deckt das gesamte Spektrum der Ingenieurdienstleistungen ab: Von der ersten Konzept- und Werkstoffberatung über die 3D-CAD-Konstruktion (SolidWorks) und statische Berechnung nach DVS bis hin zur Projektsteuerung, Werksabnahme mit Prüfinstitutionen (TÜV) und der technischen Dokumentation.",
     specs: [
       "3D-CAD Konstruktion & Aufstellungsplanung (SolidWorks)",
-      "Prüffähige Statik nach DIN EN 12573, DVS 2205 & DIBt",
-      "5 Kernphasen: Planung · Steuerung · Konstruktion · Inbetriebnahme · Doku",
+      "Prüffähige Statik nach DVS und mit finiten Elementen",
       "Vollständige Werksprüfzeugnisse & Betriebsanleitungen"
     ],
     features: [
       "Komplettservice aus einer Hand über die gesamte Projektlaufzeit",
-      "Direkter Abgleich zwischen 3D-Zeichnung und CNC-/Wickelfertigung im eigenen Werk",
       "Berechnung von Wind-, Schnee-, Flüssigkeits-, Druck-, Temperatur- und Erdbebenlasten",
       "Eigene Technische Redaktion für normgerechte Betriebsanleitungen und Prüfdokumentationen"
     ],
@@ -765,27 +762,24 @@ export const PRODUKTE = [
 ];
 
 // ============================================================================
-// 7x WERKSTOFFE (mit ausführlichen technischen Daten & Galeriebildern)
+// 6x WERKSTOFFE (MFA entfernt, aktualisiert gemäß Kunden-Excel WS-036 bis WS-355)
 // ============================================================================
 export const WERKSTOFFE = [
   {
     id: "pe-polyethylen",
-    code: "PE 100 / PE-HD / PE-el",
+    code: "PE 100 RC",
     name: "Polyethylen (PE)",
-    temp: "-40 °C bis +60 °C",
     density: "0,95 – 0,96 g/cm³",
-    welding: "Heizelement-Stumpfschweißen, Extruderschweißen, Heizwendelschweißen",
-    acids: "Sehr gut",
-    alkalis: "Hervorragend",
-    solvents: "Bedingt",
-    color: "Schwarz (UV-stabilisiert) / Natur (Weiß)",
-    desc: "Der wirtschaftliche und universelle Industriestandard für Lagerbehälter, Auffangwannen, Erdleitungen und Abwasseranlagen. Hohe Zähigkeit auch bei tiefen Temperaturen.",
-    longDesc: "Polyethylen (insbesondere PE 100 und PE-HD) zählt zu den weltweit wichtigsten Konstruktionswerkstoffen im chemischen Behälter- und Rohrleitungsbau. Durch seine hohe Kerbschlagzähigkeit, Spannungsrissbeständigkeit und hervorragende Schweißbarkeit eignet sich PE ideal für bauartzugelassene DIBt-Lagertanks bis 100 m³, Sicherheitsauffangwannen, Schüttgutsilos und erdverlegte Rohrleitungen. In der Ausführung PE-el (elektrisch leitfähig) ist der Werkstoff zudem in explosionsgefährdeten Bereichen (ATEX) einsetzbar.",
+    welding: "Heizelementstumpfschweißen, Handextrusionsschweißen, Warmgasziehschweißen",
+    color: "Schwarz, weiß, blau",
+    specialFeature: "Verfügbar in RC Konfiguration (Resistant to Crack) zur Vermeidung von Spannungsrissfortpflanzung",
+    desc: "Der wirtschaftliche und technische Allrounder – Industriestandard für Lagerbehälter und Auffangwannen. Hohe Zähigkeit auch bei tiefen Temperaturen.",
+    longDesc: "Polyethylen zählt zu den weltweit wichtigsten Konstruktionswerkstoffen im chemischen Behälter- und Rohrleitungsbau. Durch seine hohe Kerbschlagzähigkeit und hervorragende Schweißbarkeit eignet sich PE ideal für den chemischen Behälterbau. Die Modifikation von PE zu PE 100 RC (RC – resistant to crack) stellt einen Meilenstein der Materialevolution von PE dar. Das Material wurde eigens gegen langsame Rissfortpflanzung modifiziert und erreicht in zerstörenden Prüfmethoden Standzeiten verlängert um ein Hundertfaches – verglichen mit unmodifizierten Polyethylen-Typen.",
     highlights: [
       "Allgemeine bauaufsichtliche DIBt-Zulassung für Lagerbehälter und Auffangwannen",
-      "Hervorragende Kälteschlagzähigkeit bis -40 °C und 100 % Witterungs-/UV-Beständigkeit (Schwarz)",
-      "Physiologisch unbedenklich und lebensmittelecht (in PE-Natur)",
-      "Ausgezeichnete Beständigkeit gegen Salzsäure, Schwefelsäure (bis 70 %), Natronlauge und Salzlösungen"
+      "Hervorragende Schlagzähigkeit auch bei niedrigen Temperaturen – Wintertransporte sind unbedenklich",
+      "Physiologisch unbedenklich nach EU-Verordnung 10/2011",
+      "Ausgezeichnete Beständigkeit gegen diverse Laugen und Säuren"
     ],
     applications: ["Chemie-Lagertanks (DIBt)", "Auffangwannen & Sicherheitspaletten", "Lebensmittel- & Futtermittelsilos", "Abwasser-Pumpstationen", "Industrierohrleitungen"],
     image: `${R2_BASE}/weber-kunststofftechnik-lagertank07.webp`,
@@ -798,24 +792,20 @@ export const WERKSTOFFE = [
   },
   {
     id: "pp-polypropylen",
-    code: "PP-H / PP-B / PP-s / PP-el",
+    code: "PP",
     name: "Polypropylen (PP)",
-    temp: "0 °C bis +100 °C",
     density: "0,90 – 0,92 g/cm³",
-    welding: "Heizelement-Stumpfschweißen, Extruderschweißen, Warmgasziehschweißen, IR-Schweißen",
-    acids: "Hervorragend",
-    alkalis: "Hervorragend",
-    solvents: "Gut",
-    color: "Lichtgrau (RAL 7032) / Natur",
-    desc: "Höhere mechanische Steifigkeit und Wärmeformbeständigkeit bis +100 °C. Der bevorzugte Werkstoff für heiße Prozessbäder, Beizanlagen, Galvanik und Abluftwäscher.",
-    longDesc: "Polypropylen (als Homopolymer PP-H oder Blockcopolymer PP-B) zeichnet sich gegenüber PE durch eine höhere Festigkeit, Oberflächenhärte und vor allem eine deutlich höhere obere Gebrauchstemperatur von bis zu +100 °C aus. Damit ist PP der Werkstoff der ersten Wahl für thermisch belastete Beizbecken in Feuerverzinkereien, Galvanik- und Eloxalbäder sowie Prozessbehälter. Als schwerentflammbares PP-s wird es bevorzugt im Bau von Abluftwäschern und Lüftungsanlagen eingesetzt.",
+    welding: "Heizelementstumpfschweißen, Handextrusionsschweißen, Warmgasziehschweißen",
+    color: "Grau",
+    specialFeature: "PP verfügt über Materialkonfigurationen PP-H, PP-C und PP-R",
+    desc: "Höhere mechanische Steifigkeit und Wärmeformbeständigkeit. Der bevorzugte Werkstoff für heiße Prozessbäder, Eloxal- und Galvanikbehälter.",
+    longDesc: "Polypropylen (als Homopolymer PP-H oder Random-Polymer PP-R) zeichnet sich gegenüber PE durch eine höhere Festigkeit, Oberflächenhärte und vor allem eine deutlich höhere obere Gebrauchstemperatur aus. Damit ist PP der Werkstoff der ersten Wahl für thermisch belastete Anwendungsfelder und findet häufig Anwendung in Galvanik- und Eloxalbädern sowie Prozessbehältern mit thermischem Potential. Als schwerentflammbares PP-s wird es bevorzugt im Bau von Abluftwäschern und Lüftungsanlagen eingesetzt.",
     highlights: [
-      "Hohe Dauergebrauchstemperatur bis +100 °C bei exzellenter chemischer Beständigkeit",
-      "Sehr hohe Steifigkeit für großformatige Rechteckbecken und Prozessbehälter",
-      "Als PP-s (schwerentflammbar nach DIN 4102 B1) ideal für Abluftreinigungsanlagen und Kanäle",
-      "Sehr gute Beständigkeit gegen anorganische Säuren, Laugen und wässrige Elektrolyte"
+      "Hohe Dauergebrauchstemperatur – ideal bei erhöhten Prozesstemperaturen",
+      "Hohe Steifigkeit",
+      "Als PP-s (schwerentflammbar) ideal für Abluftreinigungsanlagen und Kanäle"
     ],
-    applications: ["Feuerverzinkungs-Beizbecken", "Galvanik- & Eloxalbäder", "Abluftwäscher & Tropfenabscheider", "Temperierte Rührwerksbehälter", "Chemie-Rohrleitungen"],
+    applications: ["Galvanikbehälter", "Eloxalbäder", "Abluftwäscher", "Thermisch beanspruchte Behälter", "Chemie-Rohrleitungen"],
     image: `${R2_BASE}/weber-kunststofftechnik-oberflaechentechnik11.webp`,
     gallery: [
       `${R2_BASE}/weber-kunststofftechnik-oberflaechentechnik11.webp`,
@@ -828,22 +818,19 @@ export const WERKSTOFFE = [
     id: "pvc-polyvinylchlorid",
     code: "PVC-U / PVC-C",
     name: "Polyvinylchlorid (PVC)",
-    temp: "0 °C bis +60 °C (PVC-U) / +80 °C (PVC-C)",
     density: "1,38 – 1,55 g/cm³",
-    welding: "Warmgas-Schweißen, Quellschweißen / Klebeverbindung, Stumpfschweißen",
-    acids: "Hervorragend (auch oxidierend)",
-    alkalis: "Hervorragend",
-    solvents: "Mäßig",
-    color: "Dunkelgrau (RAL 7011) / Transparent",
-    desc: "Sehr hoher chemischer Widerstand gegenüber oxidierenden Säuren, Chlorbleichlauge, Chromsäure und Halogenen. Von Natur aus schwerentflammbar und klebbar.",
-    longDesc: "Hart-PVC (PVC-U) und nachchloriertes PVC (PVC-C) bieten eine außergewöhnliche Beständigkeit gegenüber stark oxidierenden Medien wie Natriumhypochlorit (Chlorbleichlauge), Chromsäure, Salpetersäure und feuchtem Chlorgas, bei denen Polyolefine (PE/PP) an ihre Grenzen stoßen. Zudem verfügt PVC über einen sehr hohen Elastizitätsmodul, ist inhärent schwerentflammbar und lässt sich im Rohrleitungs- und Schrankbau sowohl schweißen als auch hochfest verkleben.",
+    welding: "Heizelementstumpfschweißen, Warmgasziehschweißen, Verklebung",
+    color: "Grau",
+    specialFeature: "Auf Grund extrem hoher Steifigkeit im Behälterbau nur im Faserverbund (GFK) verarbeitbar",
+    desc: "Sehr hoher chemischer Widerstand gegenüber kritischen Medien wie hochkonzentrierte Schwefelsäure, Chlorbleichlauge und Salpetersäure. PVC kann auch durch Verkleben langfristig verbunden werden.",
+    longDesc: "Hart-PVC (PVC-U) und nachchloriertes PVC (PVC-C) bieten eine außergewöhnliche Beständigkeit gegenüber kritischen Medien wie hochkonzentrierter Schwefelsäure (96 % und 98 %) sowie Chlorbleichlauge und Salpetersäure – Anwendungen bei denen Polyolefine an ihre Grenzen stoßen. Zudem verfügt PVC über einen sehr hohen Elastizitätsmodul, ist inhärent schwerentflammbar und lässt sich im Rohrleitungs- und Schrankbau sowohl schweißen als auch hochfest verkleben.",
     highlights: [
-      "Überlegene Beständigkeit gegen oxidierende Medien, Chlorbleichlauge und Chromsäure",
-      "Inhärent selbstverlöschend und schwerentflammbar (Brandschutzklasse B1)",
+      "Überlegene Beständigkeit gegenüber kritischen Medien (Schwefelsäure, Chlorbleichlauge, Salpetersäure)",
+      "Im Rohrleitungsbau: Zeitersparnis in der Verarbeitung durch Kleben statt Schweißen",
       "Auch als glasklares Transparent-PVC für Sichtfenster und Schutzverglasungen an Dosierschränken",
-      "Bewährt als Inliner-Werkstoff in GFK-Verbundbehältern und im Dosierstationenbau"
+      "Bewährt als Inliner-Werkstoff in GFK-Verbundbehältern"
     ],
-    applications: ["Bleichlauge- & Chlor-Anlagen", "Dosierschränke & Einhausungen", "Galvanik-Chrombäder", "Säure- & Abluftrohrleitungen", "GFK-Verbundbehälter mit PVC-Inliner"],
+    applications: ["Lagerbehälter für kritische Medien", "Chemischer Rohrleitungsbau", "GFK-Verbundbehälter mit PVC-Inliner"],
     image: `${R2_BASE}/weber-kunststofftechnik-rohrleitungsbau04.webp`,
     gallery: [
       `${R2_BASE}/weber-kunststofftechnik-rohrleitungsbau04.webp`,
@@ -854,24 +841,20 @@ export const WERKSTOFFE = [
   },
   {
     id: "pvdf",
-    code: "PVDF (Polyvinylidenfluorid)",
-    name: "Fluorpolymer PVDF",
-    temp: "-30 °C bis +140 °C",
+    code: "PVDF",
+    name: "Polyvinylidenfluorid (PVDF)",
     density: "1,78 g/cm³",
-    welding: "Infrarot-Schweißen (IR), WNF-Schweißen, Heizelement-Stumpfschweißen, Extruderschweißen",
-    acids: "Exzellent",
-    alkalis: "Sehr gut (bis pH 12)",
-    solvents: "Exzellent",
-    color: "Natur (Transluzent-Weiß)",
-    desc: "High-Performance-Fluorpolymer für hochkonzentrierte Säuren (H2SO4 98 %, HF, HNO3), Halogene, hohe Temperaturen bis +140 °C und Reinstmedien.",
-    longDesc: "Polyvinylidenfluorid (PVDF) verbindet höchste chemische Beständigkeit gegenüber konzentrierten Mineralsäuren, Halogenen (Chlor, Brom), Oxidationsmitteln und organischen Lösemitteln mit herausragenden mechanischen Festigkeitswerten bis +140 °C. Da PVDF keinerlei Weichmacher, Stabilisatoren oder Füllstoffe enthält, ist es der Standardwerkstoff für hochreine Medien in der Halbleiter-, Pharma- und Feinchemie sowie als Liner in GFK-Verbundbehältern.",
+    welding: "Heizelementstumpfschweißen, Warmgasziehschweißen",
+    color: "Naturfarben",
+    specialFeature: "Auf Grund besonderer Materialeigenschaften im Faserverbund (GFK) verarbeitbar",
+    desc: "High-Performance-Fluorpolymer für hochkonzentrierte Säuren bei gleichzeitig hohen Temperaturen. Geringe Leach-in und Leach-out Werte: ideal für Reinstmedien.",
+    longDesc: "Polyvinylidenfluorid (PVDF) verbindet höchste chemische Beständigkeit gegenüber konzentrierten Säuren, Halogenen, Oxidationsmitteln und organischen Lösemitteln mit herausragenden mechanischen Festigkeitswerten bei hohen Temperaturen. Da PVDF besonders diffusionsstabil ist, weist es besonders niedrige Leach-in und Leach-out Werte auf und ist Standardwerkstoff für hochreine Medien in der Halbleiter-, Pharma- und Feinchemie sowie als Liner in GFK-Verbundbehältern.",
     highlights: [
-      "Einsatztemperatur von -30 °C bis +140 °C bei höchster mechanischer Festigkeit unter allen Fluorpolymeren",
-      "Resistent gegen hochkonzentrierte Schwefelsäure (bis 98 %), Flusssäure, Salpetersäure und Brom",
-      "Reinstwerkstoff ohne Additive – keine Auslaugung in Ultra-Pure-Water (UPW) und Elektronikchemikalien",
-      "Extrem verschleißfest, UV-beständig und flammwidrig"
+      "Hohe Chemikalienbeständigkeit bei gleichzeitig hoher thermischer Widerstandsfähigkeit",
+      "Hohe Diffusionsstabilität",
+      "Besonders geeignet in Ultra-Pure-Water (UPW) Anwendungen – ideal für die Halbleiterindustrie"
     ],
-    applications: ["Hochreine Chemie & Halbleitertechnik", "Heißbeizbäder & Gemischtsäureanlagen", "Verbundbehälter mit PVDF-Inliner", "Hochdruck-Chemie-Rohrleitungen"],
+    applications: ["Hochreine Chemie & Halbleitertechnik", "Heißbeizbäder & Gemischtsäureanlagen", "Verbundbehälter mit PVDF-Inliner", "Chemie-Rohrleitungen"],
     image: `${R2_BASE}/weber-kunststofftechnik-rundbehaelter01.webp`,
     gallery: [
       `${R2_BASE}/weber-kunststofftechnik-rundbehaelter01.webp`,
@@ -882,21 +865,18 @@ export const WERKSTOFFE = [
   },
   {
     id: "ectfe",
-    code: "ECTFE (Halar®)",
+    code: "ECTFE",
     name: "Ethylen-Chlortrifluorethylen (ECTFE)",
-    temp: "-76 °C bis +150 °C",
     density: "1,68 g/cm³",
-    welding: "Heizelement-Stumpfschweißen, Warmgas- & Extruderschweißen (Liner-Technik)",
-    acids: "Exzellent",
-    alkalis: "Exzellent (pH 0 bis 14)",
-    solvents: "Exzellent",
-    color: "Natur / Transluzent",
-    desc: "Universelle Chemikalienbeständigkeit über den gesamten pH-Bereich (0–14) inklusive starker Laugen, Chlorgas, Bleichlauge und heißer Säuren.",
-    longDesc: "ECTFE (bekannt unter dem Handelsnamen Halar®) schließt die Lücke dort, wo PVDF bei stark alkalischen Medien (pH > 12) oder naszierendem Chlor an Grenzen stößt. Als alternierendes Copolymer aus Ethylen und Chlortrifluorethylen bietet ECTFE eine hervorragende Beständigkeit sowohl gegen hochkonzentrierte Säuren als auch gegen heiße, hochprozentige Laugen und Chlorbleichlauge – kombiniert mit einer extrem niedrigen Gas- und Flüssigkeitspermeation.",
+    welding: "Heizelementstumpfschweißen, Warmgasziehschweißen",
+    color: "Naturfarben",
+    specialFeature: "Auf Grund besonderer Materialeigenschaften im Faserverbund (GFK) verarbeitbar",
+    desc: "Überzeugt durch eine außergewöhnlich hohe Chemikalien- und Permeationsbeständigkeit und hält selbst starken Säuren, Laugen, Lösemitteln und Oxidationsmitteln zuverlässig stand und bleibt in weiten Temperaturbereichen stabil.",
+    longDesc: "ECTFE (Ethylen-Chlortrifluorethylen, häufig bekannt unter dem Handelsnamen Halar) ist ein teilkristalliner, schmelzverarbeitbarer Fluorkunststoff mit einer außergewöhnlich breiten Chemikalienbeständigkeit gegen starke Säuren, Laugen, Lösemittel und Oxidationsmittel. Seine extrem glatte, porenfreie Oberfläche verhindert wirksam Anhaftungen und sorgt gleichzeitig für eine sehr niedrige Gas- und Flüssigkeitspermeation. Mechanisch überzeugt der Werkstoff über einen weiten Temperaturbereich weit über 100 °C durch hohe Zähigkeit, Schlagfestigkeit und Abriebbeständigkeit. Dadurch eignet sich ECTFE hervorragend für anspruchsvolle Anwendungen im Chemie- und Anlagenbau, in der Halbleiterindustrie sowie für hochwertige Beschichtungen, Rohre und Behälterauskleidungen.",
     highlights: [
-      "Durchgehende Beständigkeit von pH 0 bis pH 14 (Säuren UND hochkonzentrierte Laugen)",
-      "Herausragende Diffusionsbarriere gegen Chlorgas, Salzsäure und aggressive Lösemittel",
-      "Oberfläche glatter als Edelstahl (elektropoliert) – verhindert Anbackungen und Kristallisation",
+      "Hohe Chemikalien- & Permeationsbeständigkeit",
+      "Besonders hohe thermische Widerstandsfähigkeit",
+      "Sehr glatte, abweisende Oberfläche",
       "Optimaler Inliner-Werkstoff für GFK-Verbundbehälter und Wäscherkolonnen"
     ],
     applications: ["Chlor-Alkali-Elektrolyse & Bleichlauge-Tanks", "GFK-Verbundbehälter mit ECTFE-Liner", "Hochtemperatur-Wäscherkolonnen", "Sonderapparate für Mischmedien"],
@@ -910,56 +890,26 @@ export const WERKSTOFFE = [
   },
   {
     id: "pfa",
-    code: "PFA (Perfluoralkoxy)",
+    code: "PFA",
     name: "Perfluoralkoxy-Polymer (PFA)",
-    temp: "-190 °C bis +260 °C",
     density: "2,15 g/cm³",
-    welding: "Thermisches Fluorpolymer-Schweißen, IR-Schweißen, Auskleidungstechnik",
-    acids: "Ultimativ",
-    alkalis: "Ultimativ",
-    solvents: "Ultimativ",
-    color: "Transluzent Klar",
-    desc: "Thermoplastisch schweißbares Vollfluorpolymer mit nahezu universeller chemischer Inertheit (analog PTFE) und Dauerbetriebstemperaturen bis +260 °C.",
-    longDesc: "Perfluoralkoxy-Polymere (PFA) bieten die gleiche universelle chemische Beständigkeit und den extremen Temperaturbereich (-190 °C bis +260 °C) wie PTFE, lassen sich jedoch im Gegensatz zu PTFE echt thermoplastisch verschweißen und verformen. PFA wird bei Weber für höchste Anforderungen in der Reinstchemie, Halbleitertechnik, Pharmaproduktion sowie als Hochleistungs-Auskleidung (Liner) für extrem korrosive Heißprozesse eingesetzt.",
+    welding: "Heizelementstumpfschweißen, Warmgasziehschweißen",
+    color: "Naturfarben",
+    specialFeature: "Auf Grund besonderer Materialeigenschaften im Faserverbund (GFK) verarbeitbar",
+    desc: "Thermoplastisch schweißbares Vollfluorpolymer mit nahezu universeller chemischer Inertheit und gleichzeitig besonders hoher thermischer Widerstandsfähigkeit im Dauertemperaturbereich.",
+    longDesc: "Perfluoralkoxy-Polymere (PFA) bieten die gleiche universelle chemische Beständigkeit und den extremen Temperaturbereich wie PTFE, lassen sich jedoch im Gegensatz zu PTFE echt thermoplastisch verschweißen und verformen. PFA wird bei Weber für höchste Anforderungen in der Reinstchemie, Halbleitertechnik, Pharmaproduktion sowie als Hochleistungs-Auskleidung (Liner) für extrem korrosive Heißprozesse eingesetzt.",
     highlights: [
       "Nahezu 100 % chemisch inert gegenüber allen industriellen Säuren, Laugen, Königswasser und Lösemitteln",
-      "Extremer thermischer Einsatzbereich von kryogenen -190 °C bis +260 °C",
+      "Extremer thermischer Einsatzbereich von kryogen bis weit über 200 °C",
       "Anti-adhäsive Oberfläche und höchste Reinheit für Semiconductor- und Pharma-Anwendungen",
       "Homogen verschweißbar für leckagefreie Liner und Reinstmedienleitungen"
     ],
-    applications: ["Reinstchemie- & Halbleiteranlagen", "Königswasser- & Flusssäure-Systeme", "Hochtemperatur-Auskleidungen", "Pharmazeutische Reaktoren & Vorlagen"],
+    applications: ["Reinstchemie- & Halbleiteranlagen", "Hochtemperatur-Auskleidungen", "Pharmazeutische Reaktoren & Vorlagen"],
     image: `${R2_BASE}/weber-kunststofftechnik-rundbehaelter04.webp`,
     gallery: [
       `${R2_BASE}/weber-kunststofftechnik-rundbehaelter04.webp`,
       `${R2_BASE}/weber-kunststofftechnik-rohrleitungsbau06.webp`,
       `${R2_BASE}/weber-kunststofftechnik-handelsware-doppelrohr07.webp`
-    ]
-  },
-  {
-    id: "mfa",
-    code: "MFA (Modifiziertes Fluoralkoxy)",
-    name: "Modifiziertes Fluoralkoxy (MFA)",
-    temp: "-100 °C bis +240 °C",
-    density: "2,14 g/cm³",
-    welding: "Wulstfreies Stumpf- und Warmgasschweißen, Dual-Laminate Verbundtechnik",
-    acids: "Ultimativ",
-    alkalis: "Ultimativ",
-    solvents: "Ultimativ",
-    color: "Transluzent",
-    desc: "Speziell für den chemischen Apparate- und Auskleidungsbau optimiertes Fluorpolymer mit exzellenter Schweißnahtfestigkeit, glatter Oberfläche und geringster Permeation.",
-    longDesc: "Modifiziertes Fluoralkoxy (MFA) ist eng mit PFA verwandt, zeichnet sich jedoch durch eine noch geringere Kristallinität, höhere Transparenz, reduzierte Permeationsrate und exzellente Biegewechselfestigkeit aus. Dadurch eignet sich MFA hervorragend für die Fertigung spannungsrissfreier Auskleidungen (Inliner) in Verbundbehältern, Kolonnenböden, Wärmetauscher-Komponenten und hochbeanspruchten Sonderbauteilen.",
-    highlights: [
-      "Überlegene Schweißbarkeit und hohe Schweißnahtfestigkeit im Apparate- und Linerbau",
-      "Noch geringere Gas- und Dampfpermeation als Standard-Fluorpolymere",
-      "Ausgezeichnete Spannungsrissbeständigkeit bei zyklischen Temperaturwechseln bis +240 °C",
-      "Universelle Beständigkeit im gesamten pH-Spektrum von 0 bis 14"
-    ],
-    applications: ["Dual-Laminate Verbundbehälter für Heißsäuren", "Kolonneneinbauten & Sonderapparate", "Chemische Prozess- & Reinstleitungen"],
-    image: `${R2_BASE}/weber-kunststofftechnik-tanklager06.webp`,
-    gallery: [
-      `${R2_BASE}/weber-kunststofftechnik-tanklager06.webp`,
-      `${R2_BASE}/weber-kunststofftechnik-rundbehaelter02.webp`,
-      `${R2_BASE}/produktion-zeichnung-behaelter.webp`
     ]
   }
 ];
@@ -1502,7 +1452,7 @@ export const INITIAL_AUSBILDUNGEN = [
 
 export const EMPLOYER_BENEFITS = [
   {
-    title: "Planbare Tagschicht",
+    title: "Planbare Tagschicht in der Produktion",
     desc: "38,5-Std.-Woche, freie Wochenenden und keine Rufbereitschaft."
   },
   {
@@ -1524,6 +1474,18 @@ export const EMPLOYER_BENEFITS = [
   {
     title: "Moderne 25.000 m² Werkhallen",
     desc: "Helle Hallen, 20-t-Krane, Top-Werkzeug und gestellte Arbeitskleidung."
+  },
+  {
+    title: "40 Std. Woche in der Verwaltung",
+    desc: "Flexible Arbeitszeiten durch ein Gleitzeitmodell."
+  },
+  {
+    title: "Corporate Benefits",
+    desc: "Zugang zu unserer Firmenkundenplattform, wo Mitarbeiterangebote von Top-Marken zu finden sind."
+  },
+  {
+    title: "Kantine",
+    desc: "Leckeres Frühstücks- und Mittagsangebot zu günstigen Konditionen."
   }
 ];
 
@@ -1533,28 +1495,40 @@ export const TEAM_TESTIMONIALS = [
     years: "seit 2017",
     role: "Fertigung & Behälterbau",
     quote: "Für mich ist es entscheidend, an einem festen Standort zu arbeiten – morgens hin, abends verlässlich daheim bei der Familie.",
-    image: IMAGES.mitarbeiterDominik
-  },
-  {
-    name: "Uwe",
-    years: "seit 1992",
-    role: "Senior Schweißfachkraft DVS",
-    quote: "Feste Arbeitszeiten, freie Wochenenden und ein absolut sicherer Arbeitgeber – das schätze ich hier seit über 30 Jahren.",
-    image: IMAGES.mitarbeiterUwe
+    image: IMAGES.mitarbeiterDominik,
+    wistiaId: "2ce7g9dem2"
   },
   {
     name: "Ivan",
     years: "seit 2021",
     role: "Thermoplastischer Apparatebau",
     quote: "Hier ist jeder Tag abwechslungsreich. Vom präzisen Zuschnitt bis zur fertigen Industrieanlage lernt man ständig Neues dazu.",
-    image: IMAGES.mitarbeiterIvan
+    image: IMAGES.mitarbeiterIvan,
+    wistiaId: "79cz9upy9c"
+  },
+  {
+    name: "Uwe",
+    years: "seit 1992",
+    role: "Senior Schweißfachkraft DVS",
+    quote: "Feste Arbeitszeiten, freie Wochenenden und ein absolut sicherer Arbeitgeber – das schätze ich hier seit über 30 Jahren.",
+    image: IMAGES.mitarbeiterUwe,
+    wistiaId: "q9k3o6h1ha"
   },
   {
     name: "Constantin",
     years: "seit 2008",
     role: "Produktion & Montage",
     quote: "Mit unserem modernen Maschinenpark und den Deckenkranen können wir hier in Minden wirklich alles direkt vor Ort fertigen.",
-    image: IMAGES.mitarbeiterConstantin
+    image: IMAGES.mitarbeiterConstantin,
+    wistiaId: "pq918a6vdg"
+  },
+  {
+    name: "Patrick",
+    years: "seit 2016",
+    role: "Fertigung & Anlagenbau",
+    quote: "Kurze Entscheidungswege, moderne Maschinen und ein starkes Team in der Halle – hier packt jeder mit an.",
+    image: IMAGES.mitarbeiterPatrick,
+    wistiaId: "ry11iqgy7x"
   }
 ];
 
@@ -1753,180 +1727,349 @@ export const CERTIFICATES_LIST = [
   }
 ];
 
-// Offizielle Richtwerte nach DVS 2205-1 Beiblatt 1 für Behälterwerkstoffe
+// Chemische Beständigkeitsdaten auf Basis der DIBt Medienlisten 40 (Ausgabe Juni 2025)
 export const DVS2205_CHEMICALS = [
   {
     name: "Salzsäure (HCl)",
-    conc: "bis 37 %",
+    conc: "≤ 20 %",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PP, PVC (im GFK-Verbund), PVDF · Typische Bauform: Zylindrischer Lagerbehälter / Beizbecken.",
     ratings: {
-      "pe-polyethylen": { grade: "A", note: "Beständig bis 40 °C" },
-      "pp-polypropylen": { grade: "A", note: "Beständig bis 60 °C" },
-      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 60 °C" },
-      "pvdf": { grade: "A", note: "Beständig bis 100 °C" },
-      "ectfe": { grade: "A", note: "Beständig bis 120 °C" },
-      "pfa": { grade: "A", note: "Beständig bis 150 °C" },
-      "mfa": { grade: "A", note: "Beständig bis 150 °C" },
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 40 °C (A₂ = 1,2/1,0 · WP, diffundiert)" },
+      "pp-polypropylen": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,75/1,2 · GFK/PP bis 60 °C)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 60 °C (PVC-U A₂ = 1,0) / 80 °C (PVC-C)" },
+      "pvdf": { grade: "A", note: "Beständig bis 100 °C (A₂ = 1,1 · WP, diffundiert)" },
+      "ectfe": { grade: "A", note: "Beständig (hohe Diffusionsbarriere im Verbundbau)" },
+      "pfa": { grade: "A", note: "Beständig (vollständig chemisch inert)" }
     }
   },
   {
-    name: "Schwefelsäure (H2SO4)",
-    conc: "bis 70 %",
+    name: "Salzsäure hochkonzentriert (HCl)",
+    conc: "≤ 37 %",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PVC (im GFK-Verbund), PVDF, ECTFE · Typische Bauform: Zylindrischer Lagertank mit Waschabsorber.",
     ratings: {
-      "pe-polyethylen": { grade: "A", note: "Beständig bis 50 °C" },
-      "pp-polypropylen": { grade: "A", note: "Beständig bis 60 °C" },
-      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 50 °C" },
-      "pvdf": { grade: "A", note: "Beständig bis 100 °C" },
-      "ectfe": { grade: "A", note: "Beständig bis 120 °C" },
-      "pfa": { grade: "A", note: "Beständig bis 150 °C" },
-      "mfa": { grade: "A", note: "Beständig bis 150 °C" },
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 40 °C (A₂ = 1,2/1,0 · WP, diffundiert)" },
+      "pp-polypropylen": { grade: "B", note: "GFK/PP beständig bis 40 °C (A₂ = 1,3 · diffundiert)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 60 °C (PVC-U A₂ = 1,0 · GFK/PVC-U bis 40 °C)" },
+      "pvdf": { grade: "A", note: "Beständig bis 100 °C (A₂ = 1,1 · WP, diffundiert)" },
+      "ectfe": { grade: "A", note: "Beständig (exzellente HCl-Barriere)" },
+      "pfa": { grade: "A", note: "Beständig (vollständig chemisch inert)" }
     }
   },
   {
-    name: "Schwefelsäure hochkonzentriert",
-    conc: "96 – 98 %",
+    name: "Schwefelsäure / Akkusäure (H₂SO₄)",
+    conc: "≤ 50 %",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PP, PVC, PVDF · Typische Bauform: Zylindrischer Lagerbehälter / Prozessbad.",
     ratings: {
-      "pe-polyethylen": { grade: "C", note: "Nicht beständig (starker oxidativer Abbau)" },
-      "pp-polypropylen": { grade: "C", note: "Nicht beständig (Versprödung)" },
-      "pvc-polyvinylchlorid": { grade: "B", note: "Bedingt (nur bis 20 °C)" },
-      "pvdf": { grade: "A", note: "Beständig bis 60 °C" },
-      "ectfe": { grade: "A", note: "Beständig bis 100 °C" },
-      "pfa": { grade: "A", note: "Beständig bis 150 °C" },
-      "mfa": { grade: "A", note: "Beständig bis 150 °C" },
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,0)" },
+      "pp-polypropylen": { grade: "A", note: "Beständig bis 60 °C (≤ 40 % A₂ = 1,0 · ≤ 51 % A₂ = 1,1)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 60 °C (PVC-U A₂ = 1,0) / 80 °C (PVC-C)" },
+      "pvdf": { grade: "A", note: "Beständig bis 100 °C (A₂ = 1,1)" },
+      "ectfe": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
     }
   },
   {
-    name: "Salpetersäure (HNO3)",
-    conc: "bis 65 %",
+    name: "Schwefelsäure (H₂SO₄)",
+    conc: "≤ 78 %",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PVDF, PVC (im GFK-Verbund) · Typische Bauform: Zylindrischer Lagertank nach DIBt.",
+    ratings: {
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,0)" },
+      "pp-polypropylen": { grade: "B", note: "Beständig bis 40 °C (A₂ = 1,4/1,3 · WP)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 40 °C (PVC-U A₂ = 1,1) / 80 °C (PVC-C ≤ 80 %)" },
+      "pvdf": { grade: "A", note: "Beständig bis 80 °C (A₂ = 1,3)" },
+      "ectfe": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
+    }
+  },
+  {
+    name: "Schwefelsäure hochkonzentriert (H₂SO₄)",
+    conc: "93 – 96 %",
+    recommendation: "Empfohlene Werkstoffe: PVC (im GFK-Verbund), PVDF, ECTFE, PFA · Typische Bauform: GFK-Verbundbehälter mit thermoplastischem Inliner.",
+    ratings: {
+      "pe-polyethylen": { grade: "C", note: "Nicht zulässig (> 78 % oxidativer Abbau)" },
+      "pp-polypropylen": { grade: "C", note: "Nicht zulässig (> 78 % Versprödung)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 40 °C (≤ 96 % · A₂ = 1,1 · WP, GFK/PVC-U)" },
+      "pvdf": { grade: "A", note: "Beständig bis 40 °C (≤ 93 % · A₂ = 1,3 · WP)" },
+      "ectfe": { grade: "A", note: "Beständig (Hochleistungs-Fluorpolymer)" },
+      "pfa": { grade: "A", note: "Beständig (vollständig inert)" }
+    }
+  },
+  {
+    name: "Natronlauge / Natriumhydroxid (NaOH)",
+    conc: "≤ 50 %",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PP, ECTFE · Typische Bauform: Zylindrischer Lagerbehälter (optional mit Isolierung & Begleitheizung).",
+    ratings: {
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,0)" },
+      "pp-polypropylen": { grade: "A", note: "Beständig bis 80 °C (A₂ = 2,0 · GFK/PP bis 40 °C)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 40 °C (A₂ = 1,0 · GFK/PVC-U bis 40 °C)" },
+      "pvdf": { grade: "C", note: "Nicht in DIBt 40-1.3 (Spannungsrissgefahr bei hohen pH-Werten)" },
+      "ectfe": { grade: "A", note: "Beständig (exzellente Laugenbeständigkeit pH 0–14)" },
+      "pfa": { grade: "A", note: "Beständig (vollständig inert)" }
+    }
+  },
+  {
+    name: "Kalilauge / Kaliumhydroxid (KOH)",
+    conc: "≤ 50 %",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PP, PVC-U, ECTFE · Typische Bauform: Zylindrischer Lager- und Dosierbehälter.",
+    ratings: {
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,0)" },
+      "pp-polypropylen": { grade: "A", note: "Beständig bis 80 °C (A₂ = 2,0 · GFK/PP bis 40 °C)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,0–1,2 · GFK/PVC-U bis 40 °C)" },
+      "pvdf": { grade: "C", note: "Nicht in DIBt 40-1.3 (stark alkalisch)" },
+      "ectfe": { grade: "A", note: "Beständig (pH 0–14 stabil)" },
+      "pfa": { grade: "A", note: "Beständig" }
+    }
+  },
+  {
+    name: "Salpetersäure (HNO₃)",
+    conc: "≤ 30 %",
+    recommendation: "Empfohlene Werkstoffe: PVC (im GFK-Verbund), PVDF, ECTFE, PFA · Typische Bauform: Verbundbehälter / Zylindrischer Prozessbehälter.",
+    ratings: {
+      "pe-polyethylen": { grade: "C", note: "Nicht in DIBt 40-1.1 (oxidierende Säure)" },
+      "pp-polypropylen": { grade: "C", note: "Nicht in DIBt 40-1.2 (oxidierende Säure)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 60 °C (PVC-U A₂ = 1,0 · WP, diffundiert)" },
+      "pvdf": { grade: "A", note: "Beständig bis 100 °C (A₂ = 1,1)" },
+      "ectfe": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
+    }
+  },
+  {
+    name: "Salpetersäure hochkonzentriert (HNO₃)",
+    conc: "53 – 65 %",
+    recommendation: "Empfohlene Werkstoffe: PVDF, PVC (bis 53 % im GFK-Verbund), ECTFE, PFA · Typische Bauform: Verbundbehälter (Dual-Laminate).",
     ratings: {
       "pe-polyethylen": { grade: "C", note: "Nicht beständig (stark oxidierend)" },
-      "pp-polypropylen": { grade: "C", note: "Nicht beständig" },
-      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 40 °C" },
-      "pvdf": { grade: "A", note: "Beständig bis 60 °C" },
-      "ectfe": { grade: "A", note: "Beständig bis 80 °C" },
-      "pfa": { grade: "A", note: "Beständig bis 120 °C" },
-      "mfa": { grade: "A", note: "Beständig bis 120 °C" },
+      "pp-polypropylen": { grade: "C", note: "Nicht beständig (stark oxidierend)" },
+      "pvc-polyvinylchlorid": { grade: "B", note: "Beständig bis 40 °C (≤ 53 % PVC-U A₂ = 1,3 · ≤ 65 % PVC-C)" },
+      "pvdf": { grade: "A", note: "Beständig bis 80 °C (≤ 53 %) bzw. 60 °C (≤ 65 % · A₂ = 1,1/1,4, WP)" },
+      "ectfe": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
     }
   },
   {
-    name: "Natronlauge (NaOH)",
-    conc: "bis 50 %",
+    name: "Natriumhypochlorit / Chlorbleichlauge (NaOCl)",
+    conc: "≤ 16 % Aktivchlor",
+    recommendation: "Empfohlene Werkstoffe: PVC (im GFK-Verbund), ECTFE, PVDF · Typische Bauform: UV-geschützter Verbund- oder Dosierbehälter.",
     ratings: {
-      "pe-polyethylen": { grade: "A", note: "Beständig bis 60 °C" },
-      "pp-polypropylen": { grade: "A", note: "Beständig bis 80 °C" },
-      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 40 °C" },
-      "pvdf": { grade: "B", note: "Bedingt (Laugenempfindlich bei pH > 12)" },
-      "ectfe": { grade: "A", note: "Exzellent (pH 0–14 resistent)" },
-      "pfa": { grade: "A", note: "Beständig bis 150 °C" },
-      "mfa": { grade: "A", note: "Beständig bis 150 °C" },
+      "pe-polyethylen": { grade: "C", note: "Nicht in DIBt 40-1.1 (Spannungsrissgefahr)" },
+      "pp-polypropylen": { grade: "C", note: "Nicht in DIBt 40-1.2 (oxidativer Abbau)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 40 °C (PVC-U A₂ = 1,1 · GFK/PVC-U bis 40 °C)" },
+      "pvdf": { grade: "A", note: "Beständig bis 80 °C (Chlorwasser A₂ = 1,1)" },
+      "ectfe": { grade: "A", note: "Beständig (herausragende Chlor-Diffusionsbarriere)" },
+      "pfa": { grade: "A", note: "Beständig" }
     }
   },
   {
     name: "Flusssäure (HF)",
-    conc: "bis 40 %",
+    conc: "≤ 40 – 85 %",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PP (≤ 40 %), PVDF (≤ 85 %), PFA · Typische Bauform: Thermoplast- oder Dual-Laminate-Behälter.",
     ratings: {
-      "pe-polyethylen": { grade: "A", note: "Beständig bis 40 °C" },
-      "pp-polypropylen": { grade: "A", note: "Beständig bis 50 °C" },
-      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 40 °C" },
-      "pvdf": { grade: "A", note: "Beständig bis 80 °C" },
-      "ectfe": { grade: "A", note: "Beständig bis 100 °C" },
-      "pfa": { grade: "A", note: "Beständig bis 150 °C" },
-      "mfa": { grade: "A", note: "Beständig bis 150 °C" },
-    }
-  },
-  {
-    name: "Natriumhypochlorit (Bleichlauge)",
-    conc: "12 – 15 % Aktivchlor",
-    ratings: {
-      "pe-polyethylen": { grade: "B", note: "Bedingt (Spannungsrissgefahr)" },
-      "pp-polypropylen": { grade: "C", note: "Nicht empfohlen" },
-      "pvc-polyvinylchlorid": { grade: "A", note: "Industriestandard für Bleichlauge" },
-      "pvdf": { grade: "A", note: "Beständig bis 60 °C" },
-      "ectfe": { grade: "A", note: "Exzellente Chlor-Diffusionsbarriere" },
-      "pfa": { grade: "A", note: "Beständig" },
-      "mfa": { grade: "A", note: "Beständig" },
-    }
-  },
-  {
-    name: "Eisen-III-Chlorid (FeCl3)",
-    conc: "wässrig gesättigt",
-    ratings: {
-      "pe-polyethylen": { grade: "A", note: "Beständig bis 60 °C" },
-      "pp-polypropylen": { grade: "A", note: "Beständig bis 80 °C" },
-      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 60 °C" },
-      "pvdf": { grade: "A", note: "Beständig" },
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 40 °C (≤ 75 % · A₂ = 1,4/1,0 · WP, diffundiert)" },
+      "pp-polypropylen": { grade: "A", note: "Beständig bis 40 °C (≤ 40 % · A₂ = 1,4/1,0 · WP, diffundiert)" },
+      "pvc-polyvinylchlorid": { grade: "B", note: "Nur bis ≤ 10 % beständig bis 40 °C (A₂ = 1,0 · WP)" },
+      "pvdf": { grade: "A", note: "Beständig bis 60 °C (≤ 85 % · A₂ = 1,1–1,2 · WP, diffundiert)" },
       "ectfe": { grade: "A", note: "Beständig" },
-      "pfa": { grade: "A", note: "Beständig" },
-      "mfa": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
     }
   },
   {
-    name: "Chromsäure (H2CrO4)",
-    conc: "bis 20 %",
+    name: "Phosphorsäure (H₃PO₄)",
+    conc: "≤ 85 – 95 %",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PP, PVC, PVDF · Typische Bauform: Zylindrischer Lagerbehälter nach DIBt.",
     ratings: {
-      "pe-polyethylen": { grade: "C", note: "Nicht beständig (Oxidation)" },
-      "pp-polypropylen": { grade: "C", note: "Nicht beständig" },
-      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 40 °C (Galvanik)" },
-      "pvdf": { grade: "A", note: "Beständig bis 70 °C" },
-      "ectfe": { grade: "A", note: "Beständig bis 90 °C" },
-      "pfa": { grade: "A", note: "Beständig" },
-      "mfa": { grade: "A", note: "Beständig" },
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 40 °C (≤ 95 % · A₂ = 1,2)" },
+      "pp-polypropylen": { grade: "A", note: "Beständig bis 40 °C (≤ 95 % · A₂ = 1,2 · GFK/PP bis 40 °C)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 60 °C (≤ 60 %) bzw. 40 °C (≤ 95 % · A₂ = 1,2)" },
+      "pvdf": { grade: "A", note: "Beständig bis 100 °C (≤ 85 % · A₂ = 1,0)" },
+      "ectfe": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
     }
   },
   {
-    name: "Phosphorsäure (H3PO4)",
-    conc: "bis 85 %",
+    name: "Eisen(III)-chlorid (FeCl₃)",
+    conc: "≤ GL (gesättigt)",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PP, PVC, PVDF · Typische Bauform: Abwasser- und Fällungsmitteltank.",
     ratings: {
-      "pe-polyethylen": { grade: "A", note: "Beständig bis 60 °C" },
-      "pp-polypropylen": { grade: "A", note: "Beständig bis 80 °C" },
-      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 50 °C" },
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,0)" },
+      "pp-polypropylen": { grade: "A", note: "Beständig bis 80 °C (A₂ = 1,0)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 60 °C (PVC-U) / 80 °C (PVC-C)" },
+      "pvdf": { grade: "A", note: "Beständig bis 100 °C (A₂ = 1,0)" },
+      "ectfe": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
+    }
+  },
+  {
+    name: "Eisen(III)-Aluminiumchloridmischung (Flockungsmittel)",
+    conc: "≤ GL (gesättigt)",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PP, PVC-U · Typische Bauform: Zylindrischer Dosier- und Lagertank.",
+    ratings: {
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,2)" },
+      "pp-polypropylen": { grade: "A", note: "Beständig bis 80 °C (A₂ = 1,1)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,0)" },
+      "pvdf": { grade: "A", note: "Beständig bis 100 °C (A₂ = 1,0)" },
+      "ectfe": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
+    }
+  },
+  {
+    name: "Aluminiumchlorid / Aluminiumsulfat",
+    conc: "≤ GL (gesättigt)",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PP, PVC, PVDF · Typische Bauform: Zylindrischer Lagerbehälter.",
+    ratings: {
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,0)" },
+      "pp-polypropylen": { grade: "A", note: "Beständig bis 80 °C (A₂ = 1,0)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 60 °C (PVC-U) / 80 °C (PVC-C)" },
+      "pvdf": { grade: "A", note: "Beständig bis 100 °C (A₂ = 1,0)" },
+      "ectfe": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
+    }
+  },
+  {
+    name: "Ameisensäure (HCOOH)",
+    conc: "≤ 60 – 85 %",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PP (≤ 60 %), PVC-U (≤ 60 %), PVDF · Typische Bauform: Zylindrischer Lagerbehälter.",
+    ratings: {
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 40 °C (≤ 60 % A₂ = 1,1 · ≤ 85 % A₂ = 1,4/1,1, WP)" },
+      "pp-polypropylen": { grade: "A", note: "Beständig bis 60 °C (≤ 10 %) bzw. 40 °C (≤ 60 % · A₂ = 1,4/1,2)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 40 °C (≤ 60 % · A₂ = 1,3–1,4 · WP)" },
+      "pvdf": { grade: "A", note: "Beständig bis 100 °C (≤ 10 %) bzw. 60 °C (≤ 60 % · A₂ = 1,3)" },
+      "ectfe": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
+    }
+  },
+  {
+    name: "Essigsäure (CH₃COOH)",
+    conc: "≤ 50 – 80 %",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PP, PVDF, ECTFE · Typische Bauform: Zylindrischer Lager- und Prozessbehälter.",
+    ratings: {
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 40 °C (≤ 60 % A₂ = 1,2/1,1 · ≤ 80 % A₂ = 1,6/1,1, WP)" },
+      "pp-polypropylen": { grade: "A", note: "Beständig bis 60 °C (≤ 10 %) bzw. 40 °C (≤ 80 % · A₂ = 1,4/1,2)" },
+      "pvc-polyvinylchlorid": { grade: "B", note: "Beständig bis 60 °C (≤ 50 % A₂ = 1,4 · GFK/PVC-U bis 30 °C)" },
+      "pvdf": { grade: "A", note: "Beständig bis 80 °C (≤ 10 %), 60 °C (≤ 50 %), 30 °C (≤ 80 %)" },
+      "ectfe": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
+    }
+  },
+  {
+    name: "Ammoniakwasser (NH₄OH)",
+    conc: "≤ GL (gesättigt)",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PP, PVC-U · Typische Bauform: Geschlossener Rundbehälter mit Abluftwäscher.",
+    ratings: {
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,0 · Siedepunkt beachten)" },
+      "pp-polypropylen": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,0 · GFK/PP mit Kaschierung)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,0 · Siedepunkt beachten)" },
+      "pvdf": { grade: "B", note: "Bedingt (in DIBt 40-1.3 nur für Ammoniumsalze gelistet)" },
+      "ectfe": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
+    }
+  },
+  {
+    name: "Wasserstoffperoxid (H₂O₂)",
+    conc: "≤ 30 – 70 %",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PVC-U, PVDF, PFA · Typische Bauform: Lagerbehälter mit Entlüftung.",
+    ratings: {
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 30 °C (≤ 70 % · A₂ = 1,4 · WP)" },
+      "pp-polypropylen": { grade: "C", note: "Nicht in DIBt 40-1.2 gelistet" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 40 °C (≤ 70 % PVC-U A₂ = 1,0 · PVC-C ≤ 30 % bis 30 °C)" },
+      "pvdf": { grade: "A", note: "Beständig (Standardwerkstoff für High-Purity H₂O₂)" },
+      "ectfe": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
+    }
+  },
+  {
+    name: "Chromsäure (H₂CrO₄)",
+    conc: "≤ 30 – 50 %",
+    recommendation: "Empfohlene Werkstoffe: PVC (im GFK-Verbund), PVDF, ECTFE, PFA · Typische Bauform: Galvanik- und Prozessbehälter.",
+    ratings: {
+      "pe-polyethylen": { grade: "C", note: "Nicht in DIBt 40-1.1 (stark oxidierend)" },
+      "pp-polypropylen": { grade: "C", note: "Nicht in DIBt 40-1.2 (stark oxidierend)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 60 °C (≤ 10 % A₂ = 1,1 · ≤ 30 % A₂ = 1,3)" },
+      "pvdf": { grade: "A", note: "Beständig bis 40 °C (≤ 50 % · A₂ = 1,2)" },
+      "ectfe": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
+    }
+  },
+  {
+    name: "Citronensäure",
+    conc: "≤ 10 % / ≤ GL",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PP, PVC-U, PVDF · Typische Bauform: Lager- und Dosierbehälter.",
+    ratings: {
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 60 °C (≤ 10 % · A₂ = 1,0)" },
+      "pp-polypropylen": { grade: "A", note: "Beständig bis 80 °C (≤ 10 % · A₂ = 1,0)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 60 °C (≤ 10 %) bzw. 40 °C (≤ GL · A₂ = 1,0)" },
       "pvdf": { grade: "A", note: "Beständig bis 100 °C" },
       "ectfe": { grade: "A", note: "Beständig" },
-      "pfa": { grade: "A", note: "Beständig" },
-      "mfa": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
     }
   },
   {
-    name: "Essigsäure (CH3COOH)",
-    conc: "bis 80 %",
+    name: "Harnstofflösung / AdBlue (CO(NH₂)₂)",
+    conc: "≤ GL (32,5 %)",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PP, PVC-U, PVDF · Typische Bauform: Zylindrischer Lagertank.",
     ratings: {
-      "pe-polyethylen": { grade: "A", note: "Beständig bis 40 °C" },
-      "pp-polypropylen": { grade: "A", note: "Beständig bis 50 °C" },
-      "pvc-polyvinylchlorid": { grade: "B", note: "Bedingt beständig (Quellung)" },
-      "pvdf": { grade: "A", note: "Beständig bis 80 °C" },
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,0)" },
+      "pp-polypropylen": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,0)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 60 °C (PVC-U A₂ = 1,0) / 80 °C (PVC-C)" },
+      "pvdf": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,3)" },
       "ectfe": { grade: "A", note: "Beständig" },
-      "pfa": { grade: "A", note: "Beständig" },
-      "mfa": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
     }
   },
   {
-    name: "Aceton / Organische Lösemittel",
-    conc: "rein (100 %)",
+    name: "Formaldehyd (HCHO)",
+    conc: "≤ 40 %",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PP, PVC-U · Typische Bauform: Geschlossener Lagerbehälter.",
     ratings: {
-      "pe-polyethylen": { grade: "B", note: "Bedingt (Permeation & Quellung)" },
-      "pp-polypropylen": { grade: "B", note: "Bedingt (Quellung)" },
-      "pvc-polyvinylchlorid": { grade: "C", note: "Nicht beständig (Lösemittelangriff)" },
-      "pvdf": { grade: "B", note: "Bedingt (Quellung bei Ketonen)" },
-      "ectfe": { grade: "A", note: "Hervorragende Barrierewirkung" },
-      "pfa": { grade: "A", note: "Vollständig inert" },
-      "mfa": { grade: "A", note: "Vollständig inert" },
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 40 °C (A₂ = 1,6/1,3 · WP, diffundiert)" },
+      "pp-polypropylen": { grade: "A", note: "Beständig bis 40 °C (A₂ = 1,6/1,3 · WP, diffundiert)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 30 °C (A₂ = 1,1 · GFK/PVC-U bis 30 °C)" },
+      "pvdf": { grade: "A", note: "Beständig" },
+      "ectfe": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
+    }
+  },
+  {
+    name: "Meerwasser / Salzsole (NaCl, CaCl₂, MgCl₂)",
+    conc: "≤ GL (gesättigt)",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PP, PVC, PVDF · Typische Bauform: Zylindrischer Lagertank / Solebehälter.",
+    ratings: {
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,0)" },
+      "pp-polypropylen": { grade: "A", note: "Beständig bis 80 °C (A₂ = 1,0)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 60 °C (PVC-U) / 80 °C (PVC-C · A₂ = 1,0)" },
+      "pvdf": { grade: "A", note: "Beständig bis 100 °C (A₂ = 1,0)" },
+      "ectfe": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
+    }
+  },
+  {
+    name: "Glykolsäure / Ethylenglykol",
+    conc: "TR / ≤ GL",
+    recommendation: "Empfohlene Werkstoffe: PE 100 RC, PP, PVC-U, PVDF · Typische Bauform: Prozess- und Wärmeträgerbehälter.",
+    ratings: {
+      "pe-polyethylen": { grade: "A", note: "Beständig bis 40 °C (A₂ = 1,1)" },
+      "pp-polypropylen": { grade: "A", note: "Beständig bis 40 °C (A₂ = 1,1)" },
+      "pvc-polyvinylchlorid": { grade: "A", note: "Beständig bis 60 °C (A₂ = 1,0)" },
+      "pvdf": { grade: "A", note: "Beständig bis 100 °C (A₂ = 1,1/1,4)" },
+      "ectfe": { grade: "A", note: "Beständig" },
+      "pfa": { grade: "A", note: "Beständig" }
     }
   }
 ];
 
 // Chemikalien-Datenbank für die intelligente Sofortsuche
 export const CHEMICAL_DATABASE = [
-  { name: "Salzsäure (HCl)", concentration: "bis 37%", empfohlenerWerkstoff: "PE-HD, PP-H, PVDF", behälter: "Rundbehälter Flachboden / Beizbecken", beständig: "Ja (vollständig)", targetRoute: "/anwendungsgebiete/chemie-tanklaeger" },
-  { name: "Schwefelsäure (H2SO4)", concentration: "bis 70%", empfohlenerWerkstoff: "PE-HD, PP-H", behälter: "Standzargenbehälter DIBt", beständig: "Ja (bis 60°C)", targetRoute: "/produkte/lager-prozessbehaelter-rund" },
-  { name: "Schwefelsäure hochkonzentriert", concentration: "70% bis 98%", empfohlenerWerkstoff: "PVDF, ECTFE, PFA", behälter: "Verbundbehälter mit Fluorpolymer-Liner", beständig: "Ja", targetRoute: "/produkte/verbundbehaelter" },
-  { name: "Natronlauge (NaOH)", concentration: "bis 50%", empfohlenerWerkstoff: "PE 100, PP-H, ECTFE", behälter: "Rundbehälter isoliert mit Begleitheizung", beständig: "Ja (kristallisationssicher)", targetRoute: "/anwendungsgebiete/chemie-tanklaeger" },
-  { name: "Salpetersäure (HNO3)", concentration: "bis 65%", empfohlenerWerkstoff: "PVDF, PVC-U, PFA", behälter: "Sonderbehälter DIBt / Verbundbau", beständig: "Ja (oxidationsstabil)", targetRoute: "/werkstoffe/pvdf" },
-  { name: "Flusssäure (HF)", concentration: "bis 40%", empfohlenerWerkstoff: "PE-HD, PVDF, PFA", behälter: "Rundbehälter mit Leckageüberwachung", beständig: "Ja (kein Glasfaser-Kontakt)", targetRoute: "/anwendungsgebiete/hochreine-chemie" },
-  { name: "Eisen-III-Chlorid", concentration: "wässrig", empfohlenerWerkstoff: "PE 100, PP-H, PVC", behälter: "Abwasser-Fällungstank", beständig: "Ja", targetRoute: "/anwendungsgebiete/abwasserbehandlung" },
-  { name: "Natriumhypochlorit (Bleichlauge)", concentration: "12-15% Aktivchlor", empfohlenerWerkstoff: "PVC-U, PVDF, ECTFE", behälter: "UV-geschützter Lager- & Dosierbehälter", beständig: "Ja", targetRoute: "/werkstoffe/ectfe" },
-  { name: "Phosphorsäure", concentration: "bis 85%", empfohlenerWerkstoff: "PE 100, PP-H", behälter: "DIBt-Lagerbehälter Rund", beständig: "Ja bis 60°C", targetRoute: "/produkte/lager-prozessbehaelter-rund" },
-  { name: "Ammoniakwasser", concentration: "bis 25%", empfohlenerWerkstoff: "PE-HD, PP-H", behälter: "Rundbehälter gasdicht mit Abluftwäscher", beständig: "Ja", targetRoute: "/produkte/abluftwaescher" },
-  { name: "Wasserstoffperoxid", concentration: "bis 35%", empfohlenerWerkstoff: "PE-HD Reinstqualität, PVDF", behälter: "Lagerbehälter mit Entlüfter", beständig: "Ja", targetRoute: "/anwendungsgebiete/hochreine-chemie" },
-  { name: "Galvanikbäder (Chrom / Nickel)", concentration: "Prozessmischung", empfohlenerWerkstoff: "PP-H, PVC-U, PVDF", behälter: "Rechteckbad mit Stahlarmierung", beständig: "Ja", targetRoute: "/anwendungsgebiete/galvanotechnik" }
+  { name: "Salzsäure (HCl)", concentration: "bis 37%", empfohlenerWerkstoff: "PE 100 RC, PP, PVDF", behälter: "Zylindrischer Lagerbehälter / Beizbecken", beständig: "Ja (vollständig)", targetRoute: "/anwendungsgebiete/chemie-tanklaeger" },
+  { name: "Schwefelsäure (H2SO4)", concentration: "bis 78%", empfohlenerWerkstoff: "PE 100 RC, PP, PVDF", behälter: "Zylindrischer Lagerbehälter DIBt", beständig: "Ja (bis 60°C)", targetRoute: "/produkte/lager-prozessbehaelter-rund" },
+  { name: "Schwefelsäure hochkonzentriert", concentration: "93% bis 98%", empfohlenerWerkstoff: "PVC (GFK-Verbund), PVDF, ECTFE, PFA", behälter: "Verbundbehälter mit thermoplastischem Liner", beständig: "Ja", targetRoute: "/produkte/verbundbehaelter" },
+  { name: "Natronlauge (NaOH)", concentration: "bis 50%", empfohlenerWerkstoff: "PE 100 RC, PP, ECTFE", behälter: "Zylindrischer Lagerbehälter isoliert mit Begleitheizung", beständig: "Ja (kristallisationssicher)", targetRoute: "/anwendungsgebiete/chemie-tanklaeger" },
+  { name: "Salpetersäure (HNO3)", concentration: "bis 65%", empfohlenerWerkstoff: "PVDF, PVC-U, ECTFE, PFA", behälter: "Sonderbehälter DIBt / Verbundbau", beständig: "Ja (oxidationsstabil)", targetRoute: "/werkstoffe/pvdf" },
+  { name: "Flusssäure (HF)", concentration: "bis 85%", empfohlenerWerkstoff: "PE 100 RC, PVDF, PFA", behälter: "Zylindrischer Lagerbehälter mit Leckageüberwachung", beständig: "Ja", targetRoute: "/anwendungsgebiete/hochreine-chemie" },
+  { name: "Eisen-III-Chlorid", concentration: "wässrig gesättigt", empfohlenerWerkstoff: "PE 100 RC, PP, PVC, PVDF", behälter: "Abwasser-Fällungstank", beständig: "Ja", targetRoute: "/anwendungsgebiete/abwasserbehandlung" },
+  { name: "Natriumhypochlorit (Bleichlauge)", concentration: "≤ 16% Aktivchlor", empfohlenerWerkstoff: "PVC-U (GFK-Verbund), PVDF, ECTFE", behälter: "UV-geschützter Lager- & Dosierbehälter", beständig: "Ja", targetRoute: "/werkstoffe/ectfe" },
+  { name: "Phosphorsäure", concentration: "bis 95%", empfohlenerWerkstoff: "PE 100 RC, PP, PVC, PVDF", behälter: "DIBt-Lagerbehälter zylindrisch", beständig: "Ja", targetRoute: "/produkte/lager-prozessbehaelter-rund" },
+  { name: "Ammoniakwasser", concentration: "≤ GL", empfohlenerWerkstoff: "PE 100 RC, PP, PVC-U", behälter: "Zylindrischer Behälter gasdicht mit Abluftwäscher", beständig: "Ja", targetRoute: "/produkte/abluftwaescher" },
+  { name: "Wasserstoffperoxid", concentration: "bis 70%", empfohlenerWerkstoff: "PE 100 RC, PVC-U, PVDF, PFA", behälter: "Lagerbehälter mit Entlüfter", beständig: "Ja", targetRoute: "/anwendungsgebiete/hochreine-chemie" },
+  { name: "Galvanikbäder (Chrom / Nickel)", concentration: "Prozessmischung", empfohlenerWerkstoff: "PP, PVC, PVDF", behälter: "Rechteckbehälter mit äußerer Verstärkung", beständig: "Ja", targetRoute: "/anwendungsgebiete/galvanotechnik" }
 ];
 
 export const TRUST_FACTORS = [

@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef, useEffect } from 'react';
+import React, { useState, useMemo, useRef, useEffect, lazy, Suspense } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowLeft,
@@ -18,13 +18,14 @@ import {
   Sparkles,
   Phone,
   Mail,
-  X,
-  ChevronRight
+  X
 } from 'lucide-react';
 import { useCms } from '../data/cmsStore';
-import { COMPANY_FACTS, IMAGES, CHEMICAL_DATABASE, DVS2205_CHEMICALS } from '../data/weberData';
+import { COMPANY_FACTS, IMAGES } from '../data/weberData';
 import SpecialCtaButton from '../components/SpecialCtaButton';
 import ClosingCtaSection from '../components/ClosingCtaSection';
+
+const DibtResistanceCheck = lazy(() => import('../components/DibtResistanceCheck'));
 
 // ============================================================================
 // SPEZIFISCHE SEITEN-KONFIGURATION FÜR PRODUKTE, ANWENDUNGSGEBIETE & WERKSTOFFE
@@ -32,9 +33,9 @@ import ClosingCtaSection from '../components/ClosingCtaSection';
 const PAGE_CONFIG = {
   produkte: {
     breadcrumb: 'Produkte & Leistungen',
-    heroTitle: 'Maßgefertigter Behälter-, Apparate- und Anlagenbau.',
+    heroTitle: 'Maßgefertigte thermoplastische Behälter und Apparate für den chemischen Anlagenbau',
     heroLead:
-      'Von bauartzugelassenen Lager- und Prozessbehältern bis 100 m³ über stahlarmierte Beizbecken und TA-Luft-Abluftwäscher bis zur schlüsselfertigen Vor-Ort-Montage: Alle Weber-Produktbereiche im Überblick.',
+      'Von bauartzugelassenen Lagerbehältern und individuellen Prozessbehältern über chemische Tauchbecken und zugehörigen Abluftanlagen fertigen wir auch abgeschlossene Gesamtanlagen und montieren vor Ort: Alle Weber-Produktbereiche im Überblick.',
     heroBg: IMAGES.rundbehaelter,
     primaryCta: 'Projekt anfragen',
     secondaryCta: 'Alle Produkte ansehen',
@@ -42,41 +43,41 @@ const PAGE_CONFIG = {
     consultTitle: 'Technische Projektauslegung',
     consultSubtitle: 'Konstruktion & Vertrieb · Standort Minden',
     consultText:
-      'Sie benötigen einen Behälter nach Maß, eine Sonderkonstruktion oder Ersatzteile? Unsere Projektingenieure beraten Sie direkt zu Bauform, Statik und Werkstoffwahl.',
+      'Sie benötigen eine individuelle Behälterlösung? Unsere Projektingenieure beraten Sie direkt zu mechanischer Stabilität, chemischer Beständigkeit und richtiger Materialwahl.',
     benefitsEyebrow: 'Warum Weber Produkte',
-    benefitsTitle: 'Fertigungstiefe und Sicherheit aus einer Hand.',
+    benefitsTitle: 'Fertigungstiefe und Sicherheit im Inhouse Engineering.',
     benefitsLead:
-      'Konstruktion, Bauartzulassung, Fertigung und Montage – direkt aus unserem Stammwerk in Minden.',
+      'Individuelle Auslegung, Fertigung und Einbringung – alles aus einer Hand.',
     benefits: [
       {
         icon: Ruler,
-        title: 'Maßanfertigung bis 100 m³',
-        desc: 'Rund-, Rechteck- und Verbundbehälter exakt nach Ihren Einbaumaßen.'
+        title: 'Individuelle Fertigung und Herstellung',
+        desc: 'Rund-, Rechteck- und Verbundbehälter exakt nach Ihren Vorstellungen.'
       },
       {
         icon: ShieldCheck,
-        title: 'DIBt-Zulassung & § 62 AwSV',
-        desc: 'Bauaufsichtliche Zulassungen (Z-40.21 / Z-40.22) und WHG-Fachbetrieb.'
+        title: 'Zertifizierter Fachbetrieb',
+        desc: 'WHG-Fachbetrieb, Bauaufsichtliche Zulassungen, ISO 9001 Qualitätssystem, ISO 45001 Arbeitssicherheitssystem.'
       },
       {
         icon: FileCheck2,
-        title: 'Prüffähige Statik (DVS 2205)',
-        desc: 'Hauseigene 3D-CAD-Konstruktion und Berechnung nach DIN EN 12573.'
+        title: 'Fertigung nach DVS Standard',
+        desc: 'Auslegung, Fertigung und Schweißqualifikationen nach Standards des Deutschen Verbands für Schweißtechnik (DVS).'
       },
       {
         icon: Factory,
-        title: '25.000 m² Werk in Minden',
-        desc: 'Eigene Wickelrohranlagen, CNC-Technik und DVS-2212-Schweißer.'
+        title: 'Hohe Fertigungstiefe',
+        desc: 'Mit 35.000 m² Produktionsfläche: Europas größte Fertigung für thermoplastische Kunststoffbehälter und Apparate.'
       },
       {
         icon: Truck,
-        title: 'Eigener Schwerlasttransport',
-        desc: 'Direkte Tieflader-Anlieferung bis Ø 4.000 mm ohne Umladerisiko.'
+        title: 'Transportmanagement inhouse',
+        desc: 'Eigene LKW-Flotte, Inhouse Distribution und Logistikabwicklung.'
       },
       {
         icon: Wrench,
-        title: '25+ eigene Montagefachkräfte',
-        desc: 'Kraneinbringung, Verrohrung und Inbetriebnahme durch eigenes Personal.'
+        title: 'Montage aus einer Hand',
+        desc: 'Flexibles Team aus über 30 Monteuren für Montagen vor Ort.'
       }
     ],
     catalogEyebrow: 'Gesamtes Produktprogramm',
@@ -187,72 +188,82 @@ const PAGE_CONFIG = {
 
   werkstoffe: {
     breadcrumb: 'Konstruktionswerkstoffe',
-    heroTitle: 'Hochleistungsthermoplaste & Verbundwerkstoffe.',
+    heroTitle: 'Thermoplasten – Chemiebeständigkeit nach Maß',
     heroLead:
-      'Die Lebensdauer eines Behälters oder Rohrleitungssystems entscheidet sich bei der Werkstoffwahl. Wir verarbeiten geprüfte Thermoplaste, Fluorpolymere und GFK-Verbunde exakt passend zu Ihrem Medium.',
+      'Die Lebensdauer eines Behälters oder Rohrleitungssystems entscheidet sich bei der Werkstoffwahl. Wir prüfen die chemische Kompatibilität des Systems – abhängig von Temperatur und Konzentration.',
     heroBg: `${IMAGES.rohrleitungen || IMAGES.rundbehaelter}`,
     primaryCta: 'Projekt anfragen',
     secondaryCta: 'Werkstoffe & Medien-Check',
-    requestPrefill: 'Werkstoffberatung & Beständigkeitsprüfung (DVS 2205)',
+    requestPrefill: 'Werkstoffberatung & Beständigkeitsprüfung',
     consultTitle: 'Kostenlose Beständigkeitsprüfung',
-    consultSubtitle: 'Werkstofftechnik · DVS 2205 / 2201',
+    consultSubtitle: '',
     consultText:
       'Unsicher bei Mischsäuren, hohen Temperaturen oder speziellen Konzentrationen? Senden Sie uns Ihr Sicherheitsdatenblatt (SDB) – wir bestimmen den optimalen Werkstoff.',
     benefitsEyebrow: 'Werkstoffkompetenz bei Weber',
     benefitsTitle: 'Kompromisslose Materialqualität und Verarbeitung.',
     benefitsLead:
-      'Herstellerunabhängige Auswahl zertifizierter Marken-Halbzeuge nach strengen DVS-Richtlinien.',
+      'Herstellerunabhängige Auswahl zertifizierter Marken-Halbzeuge.',
     benefits: [
       {
         icon: FlaskConical,
-        title: 'Auslegung nach DVS 2205',
-        desc: 'Exakte Abstimmung auf Medium, Konzentration und Betriebstemperatur.'
+        title: '60 Jahre Erfahrung',
+        desc: 'Langjährige Erfahrungswerte im Bereich der Materialwahl.'
       },
       {
         icon: ShieldCheck,
-        title: '3.1-Marken-Halbzeuge',
-        desc: 'Zertifizierte Platten und Rohre mit lückenloser Chargenrückverfolgung.'
+        title: 'Laboranalyse',
+        desc: 'Enge Zusammenarbeit mit zertifizierten Laboren.'
       },
       {
         icon: Thermometer,
-        title: 'Einsatzbereich -40 bis +150 °C',
-        desc: 'Von PE 100 und PP-H bis zu Fluorpolymeren (PVDF, ECTFE, PFA).'
+        title: 'Nachweis für Endkunden',
+        desc: 'Dokumentierte Materialwahl – nachvollziehbar und transparent.'
       },
       {
         icon: Layers,
-        title: 'Thermoplast & GFK-Verbundbau',
-        desc: 'Chemische Inliner kombiniert mit hochfestem GFK-Außenmantel.'
+        title: 'Vermeidung von Over-Engineering',
+        desc: 'Wirtschaftlichkeit durch korrekte Materialwahl.'
       },
       {
         icon: Sparkles,
-        title: 'ATEX (el) & Brandschutz (PP-s)',
-        desc: 'Elektrisch leitfähige und schwerentflammbare Sonderausführungen.'
+        title: 'Übereinstimmung mit behördlichen Vorgaben',
+        desc: 'Prüfung chemischer Beständigkeit in Übereinstimmung mit Vorgaben des Deutschen Instituts für Bautechnik DIBt.'
       },
       {
         icon: FileCheck2,
-        title: 'Geprüfte DVS-2212-Schweißer',
-        desc: 'Spannungsarme Extruder-, Stumpf- und IR-Schweißnähte nach DVS 2207.'
+        title: 'Transparente Kommunikation',
+        desc: 'Begründungen: für und gegen bestimmte Material- und Chemiekombinationen.'
       }
     ],
     catalogEyebrow: 'Werkstoff-Portfolio & Technische Daten',
     catalogTitle: 'Unsere Konstruktionswerkstoffe im Vergleich',
-    searchPlaceholder: 'Werkstoff, Kurzzeichen oder Eigenschaft suchen (z. B. PVDF, PE 100, +100 °C, ATEX)...',
+    searchPlaceholder: 'Werkstoff, Kurzzeichen oder Eigenschaft suchen (z. B. PVDF, PE 100 RC, GFK)...',
     categories: [
       { id: 'alle', label: 'Alle Werkstoffe' },
       {
         id: 'polyolefine',
-        label: 'Standard-Thermoplaste (PE / PP / PVC)',
-        match: ['pe-polyethylen', 'pp-polypropylen', 'pvc-polyvinylchlorid']
+        label: 'Polyolefine (PE 100 RC / PP)',
+        match: ['pe-polyethylen', 'pp-polypropylen']
+      },
+      {
+        id: 'amorphe',
+        label: 'Amorphe Thermoplasten (PVC)',
+        match: ['pvc-polyvinylchlorid']
       },
       {
         id: 'fluorpolymere',
-        label: 'Fluorpolymere & High-Purity (PVDF / ECTFE / PFA / MFA)',
-        match: ['pvdf', 'ectfe', 'pfa', 'mfa']
+        label: 'Fluorpolymere (PVDF / ECTFE / PFA)',
+        match: ['pvdf', 'ectfe', 'pfa']
+      },
+      {
+        id: 'teilkristalline',
+        label: 'Teilkristalline Thermoplasten (PE 100 RC / PP / PVDF / ECTFE / PFA)',
+        match: ['pe-polyethylen', 'pp-polypropylen', 'pvdf', 'ectfe', 'pfa']
       }
     ],
     galleryEyebrow: 'Werkstoffverarbeitung & Fertigung',
     galleryTitle: 'Präzisionsverarbeitung von Thermoplasten & GFK.',
-    galleryLead: 'Einblicke in CNC-Bearbeitung, Wickelrohrfertigung, Extrusionsschweißen und Verbundbau in Minden.'
+    galleryLead: 'Einblicke und Anwendungsfelder.'
   }
 };
 
@@ -269,10 +280,6 @@ export default function CatalogOverviewPage({ type = 'produkte', routeSearch = '
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('alle');
   const [sortBy, setSortBy] = useState('default');
-
-  // Chemical Resistance Interactive Lookup state (for /werkstoffe)
-  const [chemQuery, setChemQuery] = useState('');
-  const [selectedMedium, setSelectedMedium] = useState(DVS2205_CHEMICALS[0]);
 
   const config = PAGE_CONFIG[type] || PAGE_CONFIG.produkte;
 
@@ -374,7 +381,7 @@ export default function CatalogOverviewPage({ type = 'produkte', routeSearch = '
       list = list.filter((item) => {
         const title = (item.title || item.name || '').toLowerCase();
         const code = (item.code || '').toLowerCase();
-        const sub = (item.subtitle || item.norm || item.temp || '').toLowerCase();
+        const sub = (item.subtitle || item.norm || item.welding || item.density || item.specialFeature || '').toLowerCase();
         const desc = (item.desc || item.shortDesc || item.longDesc || item.description || '').toLowerCase();
         const specsStr = Array.isArray(item.specs)
           ? item.specs.join(' ').toLowerCase()
@@ -407,38 +414,6 @@ export default function CatalogOverviewPage({ type = 'produkte', routeSearch = '
 
     return list;
   }, [rawItems, selectedCategory, searchQuery, sortBy, config.categories]);
-
-  const filteredChemicals = useMemo(() => {
-    if (!chemQuery.trim()) return DVS2205_CHEMICALS;
-    const q = chemQuery.toLowerCase();
-    return DVS2205_CHEMICALS.filter(
-      (c) =>
-        (c.name || '').toLowerCase().includes(q) ||
-        (c.conc || '').toLowerCase().includes(q)
-    );
-  }, [chemQuery]);
-
-  const getRatingBadge = (grade) => {
-    if (grade === 'A') {
-      return {
-        label: 'Sehr gut beständig (Stufe A)',
-        bg: 'bg-emerald-50 border-emerald-200 text-emerald-950',
-        dot: 'bg-emerald-600'
-      };
-    }
-    if (grade === 'B') {
-      return {
-        label: 'Bedingt beständig (Stufe B)',
-        bg: 'bg-amber-50 border-amber-200 text-amber-950',
-        dot: 'bg-amber-500'
-      };
-    }
-    return {
-      label: 'Nicht empfohlen (Stufe C)',
-      bg: 'bg-neutral-100 border-neutral-200 text-slate-500',
-      dot: 'bg-slate-400'
-    };
-  };
 
   return (
     <div className="bg-[#FBF9F5] min-h-screen">
@@ -828,34 +803,33 @@ export default function CatalogOverviewPage({ type = 'produkte', routeSearch = '
                           />
                         </div>
                         <div className="sm:col-span-7 p-6 flex flex-col justify-center">
-                          <span className="text-xs font-mono font-bold text-[#1c5f2e] block mb-1">
-                            {mat.code}
-                          </span>
                           <h3 className="text-xl font-extrabold text-slate-900 group-hover:text-[#1c5f2e] transition-colors">
                             {mat.name}
                           </h3>
-                          <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed line-clamp-3">
+                          <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
                             {mat.desc}
                           </p>
                         </div>
                       </div>
 
-                      {/* Technical Key Values */}
+                      {/* Technical Key Values (Verarbeitungsverfahren, Dichte, Lieferbare Farben, Besonderheit) */}
                       <div className="p-6 space-y-4">
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-[#FBF9F5] border border-neutral-200/70 text-xs">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 p-4 rounded-xl bg-[#FBF9F5] border border-neutral-200/70 text-xs">
                           <div>
-                            <span className="text-[11px] font-mono text-slate-400 block">Temperaturbereich</span>
-                            <span className="font-bold text-slate-900">{mat.temp || '—'}</span>
+                            <span className="text-[11px] font-mono text-slate-400 block">Verarbeitungsverfahren</span>
+                            <span className="font-bold text-slate-900 leading-snug block mt-0.5">{mat.welding || '—'}</span>
                           </div>
                           <div>
                             <span className="text-[11px] font-mono text-slate-400 block">Dichte</span>
-                            <span className="font-bold text-slate-900">{mat.density || '—'}</span>
+                            <span className="font-bold text-slate-900 leading-snug block mt-0.5">{mat.density || '—'}</span>
                           </div>
-                          <div className="col-span-2 sm:col-span-1">
-                            <span className="text-[11px] font-mono text-slate-400 block">Säuren / Laugen</span>
-                            <span className="font-bold text-[#1c5f2e]">
-                              {mat.acids || 'Sehr gut'} / {mat.alkalis || 'Sehr gut'}
-                            </span>
+                          <div>
+                            <span className="text-[11px] font-mono text-slate-400 block">Lieferbare Farben</span>
+                            <span className="font-bold text-slate-900 leading-snug block mt-0.5">{mat.color || '—'}</span>
+                          </div>
+                          <div>
+                            <span className="text-[11px] font-mono text-slate-400 block">Besonderheit</span>
+                            <span className="font-bold text-[#1c5f2e] leading-snug block mt-0.5">{mat.specialFeature || '—'}</span>
                           </div>
                         </div>
 
@@ -864,7 +838,7 @@ export default function CatalogOverviewPage({ type = 'produkte', routeSearch = '
                             {mat.highlights.slice(0, 3).map((hl, idx) => (
                               <li key={idx} className="flex items-start gap-2 text-xs text-slate-700">
                                 <CheckCircle2 className="w-3.5 h-3.5 text-[#1c5f2e] shrink-0 mt-0.5" />
-                                <span className="line-clamp-1">{hl}</span>
+                                <span>{hl}</span>
                               </li>
                             ))}
                           </ul>
@@ -883,7 +857,7 @@ export default function CatalogOverviewPage({ type = 'produkte', routeSearch = '
                           e.stopPropagation();
                           if (onOpenRequestModal) {
                             onOpenRequestModal({
-                              title: `${mat.code} – ${mat.name}`,
+                              title: mat.name,
                               type: 'werkstoffe'
                             });
                           }
@@ -897,151 +871,22 @@ export default function CatalogOverviewPage({ type = 'produkte', routeSearch = '
                 ))}
               </div>
 
-              {/* Interaktiver DVS 2205 Chemikalien- & Medien-Check auf der Werkstoff-Unterseite */}
-              <div id="medien-check" className="bg-white rounded-3xl border border-neutral-200/90 p-6 sm:p-10 shadow-sm scroll-mt-28">
-                <div className="max-w-3xl mb-8">
-                  <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#1c5f2e] block mb-2">
-                    DVS 2205-1 Beiblatt 1 · Medien-Datenbank
-                  </span>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                    Interaktiver Beständigkeits-Check nach Medium
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                    Wählen Sie ein typisches Industriemedium aus, um die chemische Beständigkeit unserer 7 Konstruktionswerkstoffe nach DVS 2205-1 inkl. Temperaturgrenze direkt zu vergleichen.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  {/* Left: Chemical Selector */}
-                  <div className="lg:col-span-5 bg-[#FBF9F5] rounded-2xl border border-neutral-200/90 p-5 space-y-4">
-                    <div className="relative">
-                      <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                      <input
-                        type="text"
-                        value={chemQuery}
-                        onChange={(e) => setChemQuery(e.target.value)}
-                        placeholder="Medium oder Formel suchen (z. B. HCl, NaOH, H2SO4)..."
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-neutral-300 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-[#1c5f2e]"
-                      />
-                    </div>
-
-                    <div className="space-y-1.5 max-h-[380px] overflow-y-auto pr-1">
-                      {filteredChemicals.map((item) => {
-                        const isSelected = selectedMedium?.name === item.name;
-                        return (
-                          <button
-                            key={item.name}
-                            type="button"
-                            onClick={() => setSelectedMedium(item)}
-                            className={`w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 cursor-pointer ${
-                              isSelected
-                                ? 'bg-[#0d2a14] text-white shadow-xs border border-[#1c5f2e]'
-                                : 'bg-white hover:bg-emerald-50/50 text-slate-900 border border-neutral-200/80 hover:border-[#1c5f2e]/40'
-                            }`}
-                          >
-                            <span className="text-xs sm:text-sm font-extrabold truncate">
-                              {item.name}
-                            </span>
-                            <span
-                              className={`px-2.5 py-0.5 rounded-md text-[11px] font-mono font-bold shrink-0 ${
-                                isSelected ? 'bg-emerald-400/20 text-emerald-200 border border-emerald-400/30' : 'bg-[#FBF9F5] text-slate-600 border border-neutral-200'
-                              }`}
-                            >
-                              {item.conc}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
+              {/* Interaktiver Beständigkeits-Check nach Medium (vollständige DIBt Medienliste 40, lazy-loaded) */}
+              <Suspense
+                fallback={
+                  <div
+                    id="medien-check"
+                    className="bg-white rounded-3xl border border-neutral-200/90 p-8 sm:p-10 text-xs font-mono text-slate-500"
+                  >
+                    Lade DIBt Medienliste 40 …
                   </div>
-
-                  {/* Right: Evaluation Matrix */}
-                  <div className="lg:col-span-7 bg-[#FBF9F5] rounded-2xl border border-neutral-200/90 p-6 sm:p-7 space-y-6">
-                    <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-neutral-200">
-                      <div>
-                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#1c5f2e]">
-                          Ausgewähltes Medium · Konzentration: {selectedMedium?.conc}
-                        </span>
-                        <h4 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
-                          {selectedMedium?.name}
-                        </h4>
-                      </div>
-                      <span className="px-3 py-1.5 rounded-lg bg-[#0d2a14] text-emerald-300 text-xs font-mono font-bold">
-                        Richtwerte nach DVS 2205-1
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                      {[
-                        { key: 'pe-polyethylen', name: 'PE 100 / PE-HD', slug: 'pe-polyethylen', temp: 'bis +60 °C' },
-                        { key: 'pp-polypropylen', name: 'PP-H / PP-B', slug: 'pp-polypropylen', temp: 'bis +100 °C' },
-                        { key: 'pvc-polyvinylchlorid', name: 'PVC-U / PVC-C', slug: 'pvc-polyvinylchlorid', temp: 'bis +60/+80 °C' },
-                        { key: 'pvdf', name: 'PVDF (Fluorpolymer)', slug: 'pvdf', temp: 'bis +140 °C' },
-                        { key: 'ectfe', name: 'ECTFE (Halar®)', slug: 'ectfe', temp: 'bis +150 °C' },
-                        { key: 'pfa', name: 'PFA / MFA (High-Purity)', slug: 'pfa', temp: 'bis +260 °C' }
-                      ].map((m) => {
-                        const ratingObj = selectedMedium?.ratings?.[m.key] || { grade: 'A', note: 'Beständig' };
-                        const badge = getRatingBadge(ratingObj.grade);
-                        return (
-                          <div
-                            key={m.key}
-                            onClick={() => onNavigate(`/werkstoffe/${m.slug}`)}
-                            className={`p-4 rounded-xl border ${badge.bg} flex flex-col justify-between gap-2 cursor-pointer hover:shadow-md transition-all`}
-                          >
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="font-extrabold text-sm">{m.name}</span>
-                              <span className="text-[11px] font-mono opacity-80">{m.temp}</span>
-                            </div>
-                            <div className="flex items-center justify-between gap-2 mt-0.5">
-                              <div className="flex items-center gap-2 min-w-0">
-                                <span className={`w-2 h-2 rounded-full shrink-0 ${badge.dot}`} />
-                                <span className="text-xs font-bold truncate">{ratingObj.note || badge.label}</span>
-                              </div>
-                              <ChevronRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-
-                    {(() => {
-                      const matchedDb = CHEMICAL_DATABASE.find((d) =>
-                        selectedMedium?.name?.toLowerCase().includes(d.name.split(' ')[0].toLowerCase())
-                      );
-                      return (
-                        <div className="p-4 sm:p-5 rounded-xl bg-white border border-neutral-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                          <div className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                            <strong className="text-slate-900 block mb-0.5">
-                              Empfehlung unserer Werkstofftechnik:
-                            </strong>
-                            {matchedDb ? (
-                              <span>
-                                Empfohlene Werkstoffe: <strong className="text-[#1c5f2e]">{matchedDb.empfohlenerWerkstoff}</strong> · Typische Bauform: <strong>{matchedDb.behälter}</strong>.
-                              </span>
-                            ) : (
-                              <span>
-                                Verbindliche Auslegung nach DVS 2205 auf Basis Ihres Sicherheitsdatenblatts (SDB), exakter Betriebstemperatur und Aufstellbedingungen.
-                              </span>
-                            )}
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onOpenRequestModal &&
-                              onOpenRequestModal({
-                                title: `Werkstoff- & Behälterauslegung für ${selectedMedium?.name} (${selectedMedium?.conc})`
-                              })
-                            }
-                            className="px-4 py-2.5 rounded-xl bg-[#0d2a14] hover:bg-[#1c5f2e] text-white font-bold text-xs whitespace-nowrap transition-colors cursor-pointer shrink-0"
-                          >
-                            Medium anfragen →
-                          </button>
-                        </div>
-                      );
-                    })()}
-                  </div>
-                </div>
-              </div>
+                }
+              >
+                <DibtResistanceCheck
+                  onNavigate={onNavigate}
+                  onOpenRequestModal={onOpenRequestModal}
+                />
+              </Suspense>
             </div>
           ) : (
             /* =============================================================== */

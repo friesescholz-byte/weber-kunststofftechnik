@@ -94,7 +94,7 @@ export default function MaterialsSection({ onNavigate }) {
               onClick={goToOverview}
               className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/15 hover:bg-white text-white hover:text-[#071a0c] border border-white/40 font-extrabold text-xs sm:text-sm transition-all duration-200 shadow-xs cursor-pointer"
             >
-              <span>Alle {werkstoffe?.length || 7} Werkstoffe ansehen</span>
+              <span>Alle {werkstoffe?.length || 6} Werkstoffe ansehen</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
@@ -129,14 +129,14 @@ export default function MaterialsSection({ onNavigate }) {
           })}
         </div>
 
-        {/* 3. Harmonious Callout Bar to the Interactive DVS 2205 Media Check Database */}
+        {/* 3. Harmonious Callout Bar to the Interactive Media Check Database */}
         <div className="mt-7 p-4 sm:p-5 rounded-2xl bg-[#071a0c]/15 backdrop-blur-xs border border-dashed border-white/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-xs sm:text-sm text-white font-semibold">
             <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
               <FlaskConical className="w-4 h-4 text-white" />
             </div>
             <span>
-              Welcher Werkstoff (PE, PP, PVC, PVDF, ECTFE, PFA, MFA) eignet sich für Ihre Säure oder Lauge?
+              Welcher Werkstoff (PE 100 RC, PP, PVC, PVDF, ECTFE, PFA) eignet sich für Ihre Säure oder Lauge?
             </span>
           </div>
           <button

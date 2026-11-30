@@ -190,7 +190,7 @@ function AppRouter() {
   } else if (firstSeg === 'downloads') {
     pageContent = <DownloadsPage onNavigate={navigate} />;
   } else if (firstSeg === 'karriere') {
-    pageContent = <CareerPage onNavigate={navigate} />;
+    pageContent = <CareerPage subView={secondSeg} onNavigate={navigate} />;
   } else if (firstSeg === 'admin') {
     pageContent = <AdminDashboard onNavigate={navigate} />;
   } else if (firstSeg === 'impressum' || firstSeg === 'datenschutz' || firstSeg === 'agb') {
