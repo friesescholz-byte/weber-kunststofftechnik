@@ -9,6 +9,9 @@
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
   </IfModule>
 
+  # Direkten Zugriff auf interne JSON-Daten auf Plesk sperren
+  RewriteRule ^api/data/ - [F,L]
+
   # API-Endpunkte auf Plesk an PHP-Skripte weiterleiten
   RewriteRule ^api/contact/?$ api/contact.php [L,QSA]
   RewriteRule ^api/login/?$ api/login.php [L,QSA]
