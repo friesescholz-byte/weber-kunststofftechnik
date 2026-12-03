@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, UploadCloud, FileCheck } from 'lucide-react';
 import { COMPANY_FACTS } from '../data/weberData';
+import TurnstileWidget from './TurnstileWidget';
+import { readAttachmentFile } from '../utils/fileAttachment';
 
 export default function RequestSection({ prefilledData }) {
   const [formData, setFormData] = useState({
@@ -10,11 +12,14 @@ export default function RequestSection({ prefilledData }) {
     phone: '',
     project: prefilledData?.title || '',
     message: '',
-    fileName: ''
+    fileName: '',
+    attachment: null
   });
 
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
 
   React.useEffect(() => {
     if (prefilledData) {
@@ -26,22 +31,53 @@ export default function RequestSection({ prefilledData }) {
     }
   }, [prefilledData]);
 
-  const handleFileChange = (e) => {
-    if (e.target.files && e.target.files[0]) {
+  const handleFileChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setSubmitError('');
+    try {
+      const attachment = await readAttachmentFile(file);
       setFormData(prev => ({
         ...prev,
-        fileName: e.target.files[0].name
+        fileName: file.name,
+        attachment
       }));
+    } catch (err) {
+      setSubmitError(err.message);
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setSubmitError('');
+
+    try {
+      const domToken =
+        document.querySelector('#request-section-turnstile [name="cf-turnstile-response"]')?.value ||
+        turnstileToken;
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'projektanfrage',
+          ...formData,
+          'cf-turnstile-response': domToken
+        })
+      });
+
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setSubmitError(data.error || 'Die Anfrage konnte nicht übermittelt werden.');
+      }
+    } catch {
+      // Lokale Vite-Vorschau ohne Worker
       setSubmitted(true);
-    }, 400);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -213,11 +249,21 @@ export default function RequestSection({ prefilledData }) {
                   />
                 </div>
 
+                {submitError && (
+                  <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
+                    {submitError}
+                  </div>
+                )}
+
+                <div id="request-section-turnstile">
+                  <TurnstileWidget onToken={setTurnstileToken} onError={setSubmitError} />
+                </div>
+
                 <div className="pt-2">
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3 bg-weber-600 hover:bg-weber-700 text-white font-semibold text-xs sm:text-sm rounded-lg transition-colors flex items-center justify-center gap-2"
+                    className="w-full py-3 bg-weber-600 hover:bg-weber-700 text-white font-semibold text-xs sm:text-sm rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                   >
                     <span>{isSubmitting ? 'Wird gesendet...' : 'Anfrage senden'}</span>
                     <ArrowRight className="w-4 h-4" />

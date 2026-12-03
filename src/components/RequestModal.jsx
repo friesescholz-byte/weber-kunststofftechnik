@@ -1,6 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2, UploadCloud, FileCheck, ArrowRight } from 'lucide-react';
 import { useCms } from '../data/cmsStore';
+import TurnstileWidget from './TurnstileWidget';
+import { readAttachmentFile } from '../utils/fileAttachment';
 
 function getSimplePrefillTopic(prefill, produkte = [], anwendungsgebiete = [], werkstoffe = []) {
   const path = typeof window !== 'undefined' ? window.location.pathname : '/';
@@ -28,13 +30,11 @@ function getSimplePrefillTopic(prefill, produkte = [], anwendungsgebiete = [], w
   if (path.startsWith('/werkstoffe')) {
     const slug = path.replace('/werkstoffe/', '').replace('/werkstoffe', '').replace(/\/$/, '');
     const found = slug ? werkstoffe.find((w) => w.id === slug) : null;
-    return found ? `${found.code} – ${found.name}` : 'Werkstoffberatung & Beständigkeitsprüfung (DVS 2205)';
+    return found ? `${found.code} – ${found.name}` : 'Werkstoffberatung & Beständigkeitsprüfung (DIBt 40)';
   }
 
   return 'Allgemeine Projekt- & Angebotsanfrage';
 }
-
-const TURNSTILE_SITEKEY = '0x4AAAAAAFlh0mSR0eMxTxR9';
 
 export default function RequestModal({ isOpen, onClose, prefill }) {
   const { produkte = [], anwendungsgebiete = [], werkstoffe = [] } = useCms();
@@ -46,19 +46,21 @@ export default function RequestModal({ isOpen, onClose, prefill }) {
     phone: '',
     project: '',
     message: '',
-    fileName: ''
+    fileName: '',
+    attachment: null
   });
 
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');
-  const turnstileRef = useRef(null);
 
   useEffect(() => {
     if (isOpen) {
       setSubmitted(false);
       setIsSubmitting(false);
+      setSubmitError('');
+      setTurnstileToken('');
       const topic = getSimplePrefillTopic(prefill, produkte, anwendungsgebiete, werkstoffe);
       setFormData((prev) => ({
         ...prev,
@@ -82,60 +84,21 @@ export default function RequestModal({ isOpen, onClose, prefill }) {
     }
   }, [isOpen, onClose]);
 
-  // Render official Cloudflare Turnstile widget inside modal (Explicit Mode)
-  useEffect(() => {
-    if (!isOpen) return;
-    let widgetId = null;
-    let isCancelled = false;
-
-    const renderWidget = () => {
-      if (isCancelled || !turnstileRef.current) return;
-      if (window.turnstile) {
-        turnstileRef.current.innerHTML = '';
-        try {
-          widgetId = window.turnstile.render(turnstileRef.current, {
-            sitekey: TURNSTILE_SITEKEY,
-            theme: 'light',
-            callback: (token) => {
-              setTurnstileToken(token);
-              setSubmitError('');
-            },
-            'error-callback': (code) => {
-              console.warn('Turnstile Challenge Status:', code);
-            },
-            'expired-callback': () => {
-              setTurnstileToken('');
-            }
-          });
-        } catch (e) {
-          console.warn('Turnstile render warning:', e);
-        }
-      }
-    };
-
-    const timer = setTimeout(renderWidget, 150);
-
-    return () => {
-      isCancelled = true;
-      clearTimeout(timer);
-      if (widgetId && window.turnstile) {
-        try {
-          window.turnstile.remove(widgetId);
-        } catch {
-          // ignore
-        }
-      }
-    };
-  }, [isOpen]);
-
   if (!isOpen) return null;
 
-  const handleFileChange = (e) => {
-    if (e.target.files && e.target.files[0]) {
+  const handleFileChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setSubmitError('');
+    try {
+      const attachment = await readAttachmentFile(file);
       setFormData((prev) => ({
         ...prev,
-        fileName: e.target.files[0].name
+        fileName: file.name,
+        attachment
       }));
+    } catch (err) {
+      setSubmitError(err.message);
     }
   };
 
@@ -145,11 +108,14 @@ export default function RequestModal({ isOpen, onClose, prefill }) {
     setSubmitError('');
 
     try {
-      const domToken = document.querySelector('#request-modal-turnstile [name="cf-turnstile-response"]')?.value || turnstileToken;
+      const domToken =
+        document.querySelector('#request-modal-turnstile [name="cf-turnstile-response"]')?.value ||
+        turnstileToken;
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          type: 'projektanfrage',
           ...formData,
           'cf-turnstile-response': domToken
         })
@@ -159,11 +125,7 @@ export default function RequestModal({ isOpen, onClose, prefill }) {
         setSubmitted(true);
       } else {
         const data = await res.json().catch(() => ({}));
-        if (data.error && data.error.includes('Turnstile')) {
-          setSubmitError(data.error);
-        } else {
-          setSubmitted(true);
-        }
+        setSubmitError(data.error || 'Die Anfrage konnte nicht übermittelt werden.');
       }
     } catch {
       // In local dev without workers runtime, gracefully proceed
@@ -350,12 +312,9 @@ export default function RequestModal({ isOpen, onClose, prefill }) {
                 </div>
               )}
 
-              {/* Cloudflare Turnstile Sicherheitsüberprüfung (Explicit Container) */}
-              <div className="flex justify-center" id="request-modal-turnstile">
-                <div
-                  ref={turnstileRef}
-                  className="min-h-[55px] flex items-center justify-center"
-                />
+              {/* Cloudflare Turnstile Sicherheitsüberprüfung */}
+              <div id="request-modal-turnstile">
+                <TurnstileWidget onToken={setTurnstileToken} onError={setSubmitError} />
               </div>
 
               {/* Submit */}

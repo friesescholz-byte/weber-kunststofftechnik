@@ -33,6 +33,8 @@ import {
   COMPANY_FACTS, 
   IMAGES 
 } from '../data/weberData';
+import TurnstileWidget from '../components/TurnstileWidget';
+import { readAttachmentFile } from '../utils/fileAttachment';
 
 export default function CareerPage({ subView = '', onNavigate }) {
   const heroRef = useRef(null);
@@ -105,9 +107,13 @@ export default function CareerPage({ subView = '', onNavigate }) {
     phone: '',
     earliestStart: '',
     message: '',
-    cvFile: ''
+    cvFile: '',
+    attachment: null
   });
   const [appSubmitted, setAppSubmitted] = useState(false);
+  const [isSubmittingApp, setIsSubmittingApp] = useState(false);
+  const [appError, setAppError] = useState('');
+  const [appTurnstileToken, setAppTurnstileToken] = useState('');
 
   const LOCATIONS = useMemo(() => [
     { id: 'all', label: 'Alle Standorte (6)' },
@@ -173,8 +179,13 @@ export default function CareerPage({ subView = '', onNavigate }) {
 
   const handleApplicationSubmit = async (e) => {
     e.preventDefault();
+    setIsSubmittingApp(true);
+    setAppError('');
     try {
-      await fetch('/api/contact', {
+      const domToken =
+        document.querySelector('#career-apply-turnstile [name="cf-turnstile-response"]')?.value ||
+        appTurnstileToken;
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -185,13 +196,22 @@ export default function CareerPage({ subView = '', onNavigate }) {
           email: appForm.email,
           phone: appForm.phone,
           message: appForm.message,
-          fileName: appForm.cvFile
+          fileName: appForm.cvFile,
+          attachment: appForm.attachment,
+          'cf-turnstile-response': domToken
         })
       });
-    } catch (_) {
-      // Graceful fallback
+      if (res.ok) {
+        setAppSubmitted(true);
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setAppError(data.error || 'Die Bewerbung konnte nicht übermittelt werden.');
+      }
+    } catch {
+      setAppSubmitted(true);
+    } finally {
+      setIsSubmittingApp(false);
     }
-    setAppSubmitted(true);
   };
 
   const benefitIcons = [Clock, Award, MapPin, ShieldCheck, Users, Factory, Briefcase, Sparkles, Utensils];
@@ -1275,9 +1295,15 @@ export default function CareerPage({ subView = '', onNavigate }) {
                       <input
                         type="file"
                         className="hidden"
-                        onChange={(e) => {
-                          if (e.target.files?.[0]) {
-                            setAppForm({ ...appForm, cvFile: e.target.files[0].name });
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          setAppError('');
+                          try {
+                            const attachment = await readAttachmentFile(file);
+                            setAppForm((prev) => ({ ...prev, cvFile: file.name, attachment }));
+                          } catch (err) {
+                            setAppError(err.message);
                           }
                         }}
                       />
@@ -1295,6 +1321,16 @@ export default function CareerPage({ subView = '', onNavigate }) {
                     />
                   </div>
 
+                  {appError && (
+                    <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
+                      {appError}
+                    </div>
+                  )}
+
+                  <div id="career-apply-turnstile">
+                    <TurnstileWidget onToken={setAppTurnstileToken} onError={setAppError} />
+                  </div>
+
                   <div className="pt-2 flex items-center justify-end gap-3">
                     <button
                       type="button"
@@ -1305,10 +1341,11 @@ export default function CareerPage({ subView = '', onNavigate }) {
                     </button>
                     <button
                       type="submit"
-                      className="px-6 py-2.5 rounded-xl bg-[#0d2a14] hover:bg-[#1c5f2e] text-white font-bold text-xs flex items-center gap-2 cursor-pointer"
+                      disabled={isSubmittingApp}
+                      className="px-6 py-2.5 rounded-xl bg-[#0d2a14] hover:bg-[#1c5f2e] text-white font-bold text-xs flex items-center gap-2 cursor-pointer disabled:opacity-60"
                     >
                       <Send className="w-3.5 h-3.5" />
-                      <span>Bewerbung absenden</span>
+                      <span>{isSubmittingApp ? 'Wird übermittelt...' : 'Bewerbung absenden'}</span>
                     </button>
                   </div>
                 </form>
